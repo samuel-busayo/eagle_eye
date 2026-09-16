@@ -1,4 +1,7 @@
-import React, { useEffect } from 'react';
+'use client';
+
+import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 
 interface ModalProps {
@@ -18,39 +21,76 @@ export function Modal({
   children,
   maxWidth = 'max-w-3xl',
 }: ModalProps) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape') onClose();
     }
     if (isOpen) {
       document.body.style.overflow = 'hidden';
+      const mainScroll = document.getElementById('main-scroll-container');
+      if (mainScroll) mainScroll.style.overflow = 'hidden';
       window.addEventListener('keydown', handleKeyDown);
     }
     return () => {
       document.body.style.overflow = 'unset';
+      const mainScroll = document.getElementById('main-scroll-container');
+      if (mainScroll) mainScroll.style.overflow = 'auto';
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
+  if (!isOpen || !mounted) return null;
 
-  return (
-    <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-      {/* Backdrop */}
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[999999] flex items-center justify-center p-4 sm:p-6 md:p-8"
+      style={{
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        width: '100vw',
+        height: '100vh',
+        boxSizing: 'border-box',
+        overflow: 'hidden',
+      }}
+    >
+      {/* Full-screen Backdrop */}
       <div
-        className="fixed inset-0 bg-[#070B12]/85 backdrop-blur-md transition-opacity"
+        className="fixed inset-0 bg-[#060B14]/85 backdrop-blur-md transition-opacity"
         onClick={onClose}
+        style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          width: '100vw',
+          height: '100vh',
+        }}
       />
 
-      {/* Dialog Box */}
+      {/* Dialog Box - Vertically and Horizontally Centered */}
       <div
-        className={`relative w-full ${maxWidth} bg-[linear-gradient(145deg,#111d31_0%,#090f1c_100%)] border border-[#294362] shadow-[0_28px_90px_rgba(0,0,0,0.72)] overflow-hidden z-10 animate-command-fade`}
-        style={{ borderRadius: '20px', margin: 'auto' }}
+        className={`relative w-full ${maxWidth} bg-[linear-gradient(145deg,#111d31_0%,#090f1c_100%)] border border-[#294362] shadow-[0_28px_90px_rgba(0,0,0,0.85)] z-10 flex flex-col`}
+        style={{
+          borderRadius: '20px',
+          maxHeight: 'min(90vh, calc(100vh - 48px))',
+          display: 'flex',
+          flexDirection: 'column',
+          margin: 'auto',
+          overflow: 'hidden',
+        }}
       >
-        {/* Header */}
+        {/* Header - Fixed at Top of Modal */}
         <div
-          className="flex items-center justify-between border-b border-[#294362] bg-white/[0.025]"
-          style={{ padding: '22px 28px' }}
+          className="flex items-center justify-between border-b border-[#294362] bg-white/[0.025] shrink-0"
+          style={{ padding: '20px 28px' }}
         >
           <div>
             <h3 className="text-base font-bold text-[#F3F6FC] tracking-wide flex items-center gap-2.5">
@@ -77,14 +117,15 @@ export function Modal({
           </button>
         </div>
 
-        {/* Scrollable Body */}
+        {/* Scrollable Body - Only scrolls if content exceeds available height */}
         <div
-          className="max-h-[75vh] overflow-y-auto custom-scrollbar"
-          style={{ padding: '26px 28px' }}
+          className="flex-1 min-h-0 overflow-y-auto custom-scrollbar"
+          style={{ padding: '24px 28px' }}
         >
           {children}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
