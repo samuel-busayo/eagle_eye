@@ -7,7 +7,7 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "turbo run dev",
+    "dev": "turbo run dev --filter=api --filter=web",
     "build": "turbo run build",
     "dev:api": "turbo run dev --filter=api",
     "dev:web": "turbo run dev --filter=web",
@@ -17,5 +17,7 @@
   "devDependencies": {
     "turbo": "^2.0.0",
     "typescript": "^5.4.0"
-  }
+  },
+  "packageManager": "npm@10.8.2"
 }
+

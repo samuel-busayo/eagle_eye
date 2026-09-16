@@ -82,7 +82,7 @@ export default function VoteBarChart({ summary, loading }: Props) {
           <LabelList
             dataKey="percentage"
             position="top"
-            formatter={(v: number) => v > 0 ? `${v}%` : ''}
+            formatter={(v: any) => (Number(v) > 0 ? `${v}%` : '')}
             style={{ fill: 'var(--color-text-muted)', fontSize: 11 }}
           />
         </Bar>

@@ -39,12 +39,16 @@ export async function login(email: string, password: string) {
   const data = await res.json();
   localStorage.setItem('eagle_token', data.access_token);
   localStorage.setItem('eagle_user', JSON.stringify(data.user));
+  // Set a session cookie so middleware can enforce server-side protection
+  document.cookie = `eagle_auth=1; path=/; SameSite=Lax`;
   return data;
 }
 
 export function logout() {
   localStorage.removeItem('eagle_token');
   localStorage.removeItem('eagle_user');
+  // Clear the auth cookie
+  document.cookie = 'eagle_auth=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax';
   window.location.href = '/login';
 }
 
@@ -57,6 +61,7 @@ export function getUser() {
 export function isAuthenticated(): boolean {
   return !!getToken();
 }
+
 
 // ── Dashboard ─────────────────────────────────────────────────────────────────
 

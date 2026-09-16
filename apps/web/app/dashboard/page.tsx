@@ -1,201 +1,241 @@
 'use client';
-import { useState, useCallback, useEffect } from 'react';
-import { fetchSummary, fetchWards, fetchActivity, resetDemo, DashboardLevel } from '@/lib/api';
-import { useResultsSocket } from '@/hooks/useResultsSocket';
-import VoteBarChart from '@/components/VoteBarChart';
-import VoteSharePieChart from '@/components/VoteSharePieChart';
-import WardTable from '@/components/WardTable';
-import NarrativePanel from '@/components/NarrativePanel';
-import ReportingIndicator from '@/components/ReportingIndicator';
-import ActivityPanel from '@/components/ActivityPanel';
-import WardMap from '@/components/WardMap';
 
-type ViewState = {
-  level: DashboardLevel;
-  id?: string;
-  name?: string;
-};
+import React, { useState, useEffect, useCallback } from 'react';
+import { useRouter } from 'next/navigation';
+import { fetchSummary, fetchWards, fetchActivity } from '@/lib/api';
+import { useResultsSocket } from '@/hooks/useResultsSocket';
+import { demoSimulator, CommandCentreState } from '@/lib/demo-simulator';
+import { MissionBrief } from '@/components/dashboard/MissionBrief';
+import { OperationalStatusStrip } from '@/components/dashboard/OperationalStatusStrip';
+import { LiveMap } from '@/components/dashboard/LiveMap';
+import { LiveOperationsFeed } from '@/components/dashboard/LiveOperationsFeed';
+import { QuickInsights } from '@/components/dashboard/QuickInsights';
+import { ResultsOverview } from '@/components/dashboard/ResultsOverview';
+import { LgaPerformance } from '@/components/dashboard/LgaPerformance';
+import { TopWards } from '@/components/dashboard/TopWards';
+import { RecentIncidents } from '@/components/dashboard/RecentIncidents';
+import { CampaignPerformance } from '@/components/dashboard/CampaignPerformance';
+import { EagleBannerCard } from '@/components/dashboard/EagleBannerCard';
+import { ResultEvidenceModal } from '@/components/results/ResultEvidenceModal';
+import { DemoControlsModal } from '@/components/shell/DemoControlsModal';
+import { SAMPLE_EVIDENCE, ActivityEvent, IncidentItem } from '@/lib/mock-data';
 
 export default function DashboardPage() {
-  const [view, setView] = useState<ViewState>({ level: 'district' });
-  const [summary, setSummary] = useState<any>(null);
-  const [wards, setWards] = useState<any>(null);
-  const [activity, setActivity] = useState<any>(null);
-  const [activeTab, setActiveTab] = useState<'results' | 'campaign'>('results');
-  const [loading, setLoading] = useState(true);
-  const [lastUpdate, setLastUpdate] = useState<Date | null>(null);
-  const [flashUpdate, setFlashUpdate] = useState(false);
+  const router = useRouter();
+  const [simState, setSimState] = useState<CommandCentreState>(demoSimulator.getState());
+  const [isEvidenceModalOpen, setIsEvidenceModalOpen] = useState(false);
+  const [isSimulatorOpen, setIsSimulatorOpen] = useState(false);
+  const [selectedEvidence, setSelectedEvidence] = useState(SAMPLE_EVIDENCE);
 
-  const loadData = useCallback(async () => {
-    try {
-      const lgaId = view.level === 'lga' ? view.id : view.level === 'ward' ? undefined : undefined;
-      const [s, w, a] = await Promise.all([
-        fetchSummary(view.level, view.id),
-        fetchWards(lgaId),
-        fetchActivity(lgaId),
-      ]);
-      setSummary(s);
-      setWards(w);
-      setActivity(a);
-      setLastUpdate(new Date());
-    } catch (err) {
-      console.error('Failed to load dashboard data', err);
-    } finally {
-      setLoading(false);
-    }
-  }, [view]);
-
-  // Initial load + on view change
+  // Subscribe to the Demo Simulator store
   useEffect(() => {
-    setLoading(true);
-    loadData();
-  }, [loadData]);
+    const unsubscribe = demoSimulator.subscribe((newState) => {
+      setSimState(newState);
+    });
+    return () => unsubscribe();
+  }, []);
 
-  // Live feed — refetch on socket event + flash animation
-  const handleSocketUpdate = useCallback(() => {
-    loadData();
-    setFlashUpdate(true);
-    setTimeout(() => setFlashUpdate(false), 800);
-  }, [loadData]);
+  // Fetch from existing API backend to keep real backend integrated
+  const loadBackendData = useCallback(async () => {
+    try {
+      const [summary] = await Promise.all([
+        fetchSummary('district'),
+        fetchWards(),
+        fetchActivity(),
+      ]);
 
-  useResultsSocket(handleSocketUpdate);
+      if (summary?.tallies?.length) {
+        const updated = simState.candidates.map((cand) => {
+          const match = summary.tallies.find(
+            (t: any) => t.party?.short_code === cand.partyCode || t.party_code === cand.partyCode
+          );
+          return match ? { ...cand, votes: match.votes, percentage: match.percentage } : cand;
+        });
+        simState.candidates = updated;
+      }
+    } catch {
+      // Graceful fallback to rich mock data if offline
+    }
+  }, [simState]);
 
-  function drillDown(level: DashboardLevel, id: string, name: string) {
-    setView({ level, id, name });
+  useEffect(() => {
+    loadBackendData();
+  }, [loadBackendData]);
+
+  // Socket.io integration: on real socket event, trigger simulated update and refetch
+  useResultsSocket(() => {
+    demoSimulator.triggerEvent('RESULT_RECEIVED');
+    loadBackendData();
+  });
+
+  // Handlers
+  function handleSelectLga(lgaId: string | null) {
+    demoSimulator.setSelectedLga(lgaId);
   }
 
-  function drillUp() {
-    if (view.level === 'ward') setView({ level: 'lga', id: undefined });
-    else if (view.level === 'lga') setView({ level: 'district' });
+  function handleDrillDown(level: 'lga' | 'ward' | 'pu', id: string) {
+    if (level === 'pu') {
+      setIsEvidenceModalOpen(true);
+    } else {
+      router.push(`/dashboard/results?level=${level}&id=${id}`);
+    }
   }
 
-  const isLowReporting = summary && summary.reportingPct < 25;
+  function handleActivityClick(event: ActivityEvent) {
+    if (event.type === 'reconciliation_flag' || event.type === 'result_submitted') {
+      setIsEvidenceModalOpen(true);
+    }
+  }
+
+  function handleIncidentClick(incident: IncidentItem) {
+    if (incident.puId || incident.wardId) {
+      setSelectedEvidence({
+        ...SAMPLE_EVIDENCE,
+        puId: incident.puId || SAMPLE_EVIDENCE.puId,
+        lgaName: incident.lga,
+      });
+      setIsEvidenceModalOpen(true);
+    } else {
+      router.push('/dashboard/incidents');
+    }
+  }
+
+  function handleViewAllResults() {
+    router.push('/dashboard/results');
+  }
+
+  function handleKpiClick(type: string) {
+    if (type === 'incidents') {
+      router.push('/dashboard/incidents');
+    } else if (type === 'completeness' || type === 'votes') {
+      router.push('/dashboard/results');
+    } else if (type === 'pollingUnits') {
+      setIsEvidenceModalOpen(true);
+    } else if (type === 'risk') {
+      router.push('/dashboard/analytics');
+    }
+  }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+    <div className="space-y-4 md:space-y-5 lg:space-y-6 max-w-[1920px] mx-auto animate-command-fade pb-12 w-full min-w-0">
+      {/* ── ROW 0: Hero Command Directive (Behance SOC Style) ── */}
+      <MissionBrief
+        state={simState}
+        onSituationRoom={() => router.push('/dashboard/situation-room')}
+        onGenerateReport={() => router.push('/dashboard/reports')}
+        onRunSimulator={() => setIsSimulatorOpen(true)}
+      />
 
-      {/* ── Header row: Breadcrumb + Level filter + Reset ── */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
-        {/* Breadcrumb */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <button
-            onClick={() => setView({ level: 'district' })}
-            style={{
-              background: 'none', border: 'none', cursor: 'pointer', padding: 0,
-              color: view.level === 'district' ? 'var(--color-gold)' : 'var(--color-text-muted)',
-              fontWeight: 700, fontSize: '0.9rem',
+      {/* ── ROW 1: 5-Card SOC Metric Strip ── */}
+      <OperationalStatusStrip
+        state={simState}
+        onKpiClick={handleKpiClick}
+      />
+
+      {/* ── ROW 2: Command & Control Deck (Map + Feed + Insights) ── */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-4.5">
+        {/* Geo Intel Map — dominant 6 cols */}
+        <div className="lg:col-span-6 command-card overflow-hidden min-h-[575px] lg:min-h-[615px]">
+          <LiveMap
+            selectedLga={simState.selectedLga}
+            onSelectLga={handleSelectLga}
+            onDrillDown={handleDrillDown}
+          />
+        </div>
+
+        {/* Live Operations Feed — 3 cols */}
+        <div className="lg:col-span-3 command-card p-5 sm:p-6 overflow-hidden flex flex-col justify-between min-h-[575px] lg:min-h-[615px]">
+          <LiveOperationsFeed
+            events={simState.activityFeed}
+            onViewAll={handleViewAllResults}
+            onEventClick={handleActivityClick}
+          />
+        </div>
+
+        {/* Tactical Intel Advisory — 3 cols */}
+        <div className="lg:col-span-3 command-card p-5 sm:p-6 overflow-hidden flex flex-col justify-between min-h-[575px] lg:min-h-[615px]">
+          <QuickInsights
+            insights={simState.quickInsights}
+            onItemClick={(item) => {
+              const matched = simState.lgas.find((l) =>
+                item.lga.toLowerCase().includes(l.name.toLowerCase())
+              );
+              handleSelectLga(matched ? matched.id : null);
             }}
-          >
-            Abia South District
-          </button>
-          {view.level !== 'district' && (
-            <>
-              <span style={{ color: 'var(--color-text-dim)' }}>/</span>
-              <button
-                onClick={drillUp}
-                style={{
-                  background: 'none', border: 'none', cursor: 'pointer', padding: 0,
-                  color: view.level === 'lga' ? 'var(--color-gold)' : 'var(--color-text-muted)',
-                  fontWeight: 600, fontSize: '0.9rem',
-                }}
-              >
-                {view.name ?? view.id}
-              </button>
-            </>
-          )}
-          {flashUpdate && (
-            <span className="badge badge-green animate-fade-in" style={{ marginLeft: '0.5rem' }}>
-              ↑ Updated
-            </span>
-          )}
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-          {/* Level tabs */}
-          <div className="tab-bar" style={{ fontSize: '0.78rem' }}>
-            {(['district', 'lga', 'ward'] as DashboardLevel[]).map((l) => (
-              <button
-                key={l}
-                className={`tab-btn ${view.level === l ? 'active' : ''}`}
-                onClick={() => setView({ level: l })}
-                style={{ textTransform: 'capitalize', minWidth: 64 }}
-              >
-                {l === 'district' ? 'District' : l.toUpperCase()}
-              </button>
-            ))}
-          </div>
-          <button
-            className="btn-ghost"
-            style={{ fontSize: '0.75rem', padding: '0.4rem 0.875rem' }}
-            onClick={async () => { setLoading(true); await resetDemo(); await loadData(); }}
-          >
-            ↺ Reset Demo
-          </button>
+            onViewDetailedReport={() => router.push('/dashboard/analytics')}
+          />
         </div>
       </div>
 
-      {/* ── Narrative + Reporting ── */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '1rem', alignItems: 'start' }}>
-        <NarrativePanel summary={summary} loading={loading} />
-        <ReportingIndicator summary={summary} loading={loading} />
+      {/* ── ROW 3: Analytics & Collation Deck (Responsive 3 Columns) ── */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-4.5">
+        {/* Vote Distribution (Donut Chart & Breakdown) */}
+        <div className="command-card p-5 sm:p-6 flex flex-col justify-between min-h-[400px]">
+          <ResultsOverview
+            candidates={simState.candidates}
+            totalVotes={simState.candidates.reduce((acc, c) => acc + c.votes, 0)}
+            onViewResults={handleViewAllResults}
+          />
+        </div>
+
+        {/* LGA Node Collation Status Table */}
+        <div className="command-card p-5 sm:p-6 flex flex-col justify-between min-h-[400px]">
+          <LgaPerformance
+            lgas={simState.lgas}
+            onSelectLga={handleSelectLga}
+            onViewAll={handleViewAllResults}
+          />
+        </div>
+
+        {/* Submission Velocity Table */}
+        <div className="md:col-span-2 lg:col-span-1 command-card p-5 sm:p-6 flex flex-col justify-between min-h-[400px]">
+          <TopWards
+            wards={simState.topWards}
+            onSelectWard={(wId) => router.push(`/dashboard/results?ward=${wId}`)}
+            onViewAll={handleViewAllResults}
+          />
+        </div>
       </div>
 
-      {/* ── Tab: Results / Campaign ── */}
-      <div className="tab-bar" style={{ maxWidth: 320 }}>
-        <button className={`tab-btn ${activeTab === 'results' ? 'active' : ''}`} onClick={() => setActiveTab('results')}>
-          📊 Live Results
-        </button>
-        <button className={`tab-btn ${activeTab === 'campaign' ? 'active' : ''}`} onClick={() => setActiveTab('campaign')}>
-          🗓 Campaign
-        </button>
+      {/* ── ROW 4: Incident Response & Operational Health (Responsive 3 Columns) ── */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-4.5">
+        {/* Incident Management Table — 12 cols on mobile/tablet, 5 cols on desktop */}
+        <div className="lg:col-span-12 xl:col-span-5 command-card p-5 sm:p-6 flex flex-col justify-between min-h-[325px]">
+          <RecentIncidents
+            incidents={simState.incidents}
+            onIncidentClick={handleIncidentClick}
+            onViewAll={() => router.push('/dashboard/incidents')}
+          />
+        </div>
+
+        {/* Operations Health Index — 6 cols on tablet, 4 cols on desktop */}
+        <div className="lg:col-span-6 xl:col-span-4 command-card p-5 sm:p-6 flex flex-col justify-between min-h-[325px]">
+          <CampaignPerformance
+            data={simState.campaign}
+            onViewAll={() => router.push('/dashboard/campaign')}
+          />
+        </div>
+
+        {/* Eagle Eye Platform Callout — 6 cols on tablet, 3 cols on desktop */}
+        <div className="lg:col-span-6 xl:col-span-3 command-card overflow-hidden min-h-[325px]">
+          <EagleBannerCard
+            onActionClick={() => router.push('/dashboard/situation-room')}
+          />
+        </div>
       </div>
 
-      {activeTab === 'results' ? (
-        <>
-          {/* ── Charts row ── */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
-            gap: '1.25rem',
-          }}>
-            <div className={`card ${isLowReporting ? 'low-reporting' : ''}`}>
-              <p className="section-label" style={{ marginBottom: '1rem' }}>Vote Count by Party</p>
-              <VoteBarChart summary={summary} loading={loading} />
-            </div>
-            <div className={`card ${isLowReporting ? 'low-reporting' : ''}`}>
-              <p className="section-label" style={{ marginBottom: '1rem' }}>Vote Share</p>
-              <VoteSharePieChart summary={summary} loading={loading} />
-            </div>
-          </div>
+      {/* ── Result Evidence & Cryptographic Verification Modal ── */}
+      <ResultEvidenceModal
+        isOpen={isEvidenceModalOpen}
+        onClose={() => setIsEvidenceModalOpen(false)}
+        evidence={selectedEvidence}
+      />
 
-          {/* ── Map + Table row ── */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'minmax(340px, 1fr) minmax(340px, 1fr)',
-            gap: '1.25rem',
-          }}>
-            <div className="card" style={{ minHeight: 420 }}>
-              <p className="section-label" style={{ marginBottom: '1rem' }}>Ward Map</p>
-              <WardMap wards={wards} onDrillDown={drillDown} />
-            </div>
-            <div className="card" style={{ minHeight: 420, overflow: 'auto' }}>
-              <p className="section-label" style={{ marginBottom: '1rem' }}>Ward Rankings</p>
-              <WardTable wards={wards} onDrillDown={drillDown} />
-            </div>
-          </div>
-        </>
-      ) : (
-        <div className="card">
-          <ActivityPanel activity={activity} loading={loading} />
-        </div>
-      )}
-
-      {/* Last update timestamp */}
-      {lastUpdate && (
-        <div style={{ textAlign: 'right', fontSize: '0.7rem', color: 'var(--color-text-dim)', marginTop: '-0.5rem' }}>
-          Last updated: {lastUpdate.toLocaleTimeString()}
-        </div>
-      )}
+      {/* ── Scenario Simulator Modal ── */}
+      <DemoControlsModal
+        isOpen={isSimulatorOpen}
+        onClose={() => setIsSimulatorOpen(false)}
+      />
     </div>
   );
 }
