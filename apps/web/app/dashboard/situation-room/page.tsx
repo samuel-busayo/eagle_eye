@@ -336,13 +336,19 @@ export default function SituationRoomPage() {
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-bold text-xs text-[#F3F6FC] tracking-wide">{inc.type}</span>
                     <span
-                      className={`font-mono text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-md tracking-wider ${
+                      className={`inline-flex items-center justify-center font-mono text-[11px] font-extrabold uppercase tracking-wider ${
                         inc.status === 'Resolved'
                           ? 'bg-[#22C55E]/15 text-[#22C55E] border border-[#22C55E]/30'
                           : inc.severity === 'Critical'
                           ? 'bg-[#EF4444]/15 text-[#EF4444] border border-[#EF4444]/30'
                           : 'bg-[#F5B72B]/15 text-[#F5B72B] border border-[#F5B72B]/30'
                       }`}
+                      style={{
+                        padding: '6px 14px',
+                        borderRadius: '8px',
+                        minHeight: '28px',
+                        lineHeight: 1,
+                      }}
                     >
                       {inc.status === 'Resolved' ? 'RESOLVED' : inc.severity}
                     </span>
@@ -427,11 +433,17 @@ export default function SituationRoomPage() {
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-bold text-xs text-[#F3F6FC] tracking-wide">{item.name}</span>
                     <span
-                      className={`font-mono text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-md tracking-wider ${
+                      className={`inline-flex items-center justify-center font-mono text-[11px] font-extrabold uppercase tracking-wider ${
                         item.status === 'verified'
                           ? 'bg-[#22C55E]/15 text-[#22C55E] border border-[#22C55E]/30'
                           : 'bg-[#3B82F6]/15 text-[#3B82F6] border border-[#3B82F6]/30'
                       }`}
+                      style={{
+                        padding: '6px 14px',
+                        borderRadius: '8px',
+                        minHeight: '28px',
+                        lineHeight: 1,
+                      }}
                     >
                       {item.status === 'verified' ? 'VERIFIED' : `OCR: ${item.ocrScore}%`}
                     </span>
@@ -512,7 +524,13 @@ export default function SituationRoomPage() {
                   <div className="text-[11px] text-[#EF4444] font-medium mt-1">Discrepancy: +282 votes (5.84%)</div>
                 </div>
                 <span 
-                  className="font-mono text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-md tracking-wider bg-[#EF4444]/15 text-[#EF4444] border border-[#EF4444]/30"
+                  className="inline-flex items-center justify-center font-mono text-[11px] font-extrabold uppercase tracking-wider bg-[#EF4444]/15 text-[#EF4444] border border-[#EF4444]/30"
+                  style={{
+                    padding: '6px 14px',
+                    borderRadius: '8px',
+                    minHeight: '28px',
+                    lineHeight: 1,
+                  }}
                 >
                   Flagged
                 </span>
@@ -535,7 +553,13 @@ export default function SituationRoomPage() {
                   <div className="text-[11px] text-[#22C55E] font-medium mt-1">Variance: 0.00% (Matched)</div>
                 </div>
                 <span 
-                  className="font-mono text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-md tracking-wider bg-[#22C55E]/15 text-[#22C55E] border border-[#22C55E]/30"
+                  className="inline-flex items-center justify-center font-mono text-[11px] font-extrabold uppercase tracking-wider bg-[#22C55E]/15 text-[#22C55E] border border-[#22C55E]/30"
+                  style={{
+                    padding: '6px 14px',
+                    borderRadius: '8px',
+                    minHeight: '28px',
+                    lineHeight: 1,
+                  }}
                 >
                   Reconciled
                 </span>
@@ -558,7 +582,13 @@ export default function SituationRoomPage() {
                   <div className="text-[11px] text-[#22C55E] font-medium mt-1">Variance: 0.00% (Matched)</div>
                 </div>
                 <span 
-                  className="font-mono text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-md tracking-wider bg-[#22C55E]/15 text-[#22C55E] border border-[#22C55E]/30"
+                  className="inline-flex items-center justify-center font-mono text-[11px] font-extrabold uppercase tracking-wider bg-[#22C55E]/15 text-[#22C55E] border border-[#22C55E]/30"
+                  style={{
+                    padding: '6px 14px',
+                    borderRadius: '8px',
+                    minHeight: '28px',
+                    lineHeight: 1,
+                  }}
                 >
                   Reconciled
                 </span>

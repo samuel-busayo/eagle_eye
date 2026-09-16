@@ -300,7 +300,12 @@ export function TacticalRadarMap({
               >
                 <div className="flex items-center justify-between text-[#EF4444] font-bold text-xs tracking-wide">
                   <span>Ohafia Ward 7 (Asaga)</span>
-                  <span className="font-mono font-extrabold bg-[#EF4444]/15 px-2 py-0.5 rounded text-[11px]">+282 votes</span>
+                  <span
+                    className="inline-flex items-center justify-center font-mono font-extrabold bg-[#EF4444]/15 text-[#EF4444] border border-[#EF4444]/30"
+                    style={{ padding: '5px 12px', borderRadius: '8px', fontSize: '11px', lineHeight: 1 }}
+                  >
+                    +282 votes
+                  </span>
                 </div>
                 <p className="text-[12px] text-[#8B9AB5] mt-2 leading-relaxed">
                   Over-reporting on Ward collation EC8B sheet. Field PU physical forms verified.
@@ -317,7 +322,12 @@ export function TacticalRadarMap({
               >
                 <div className="flex items-center justify-between text-[#F5B72B] font-bold text-xs tracking-wide">
                   <span>Arochukwu Ward 12</span>
-                  <span className="font-mono font-extrabold bg-[#F5B72B]/15 px-2 py-0.5 rounded text-[11px]">Delayed PU</span>
+                  <span
+                    className="inline-flex items-center justify-center font-mono font-extrabold bg-[#F5B72B]/15 text-[#F5B72B] border border-[#F5B72B]/30"
+                    style={{ padding: '5px 12px', borderRadius: '8px', fontSize: '11px', lineHeight: 1 }}
+                  >
+                    Delayed PU
+                  </span>
                 </div>
                 <p className="text-[12px] text-[#8B9AB5] mt-2 leading-relaxed">
                   Mountain mesh packet retrying transmission.
@@ -340,7 +350,10 @@ export function TacticalRadarMap({
                   <Car size={16} />
                   <span>{activeDispatch.unitCallsign} Dispatched</span>
                 </div>
-                <span className="font-mono text-xs font-extrabold text-[#22C55E] bg-[#22C55E]/15 px-2.5 py-1 rounded-md border border-[#22C55E]/30">
+                <span
+                  className="inline-flex items-center justify-center font-mono text-xs font-extrabold text-[#22C55E] bg-[#22C55E]/15 border border-[#22C55E]/30"
+                  style={{ padding: '5px 12px', borderRadius: '8px', lineHeight: 1 }}
+                >
                   ETA ~{activeDispatch.etaMinutes}m
                 </span>
               </div>

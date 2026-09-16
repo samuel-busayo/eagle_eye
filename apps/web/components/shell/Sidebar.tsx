@@ -253,7 +253,7 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
                     Campaign Posture
                   </span>
                 </div>
-                <span className="inline-flex items-center justify-center text-[10px] font-black px-2.5 py-1 rounded-md leading-none min-w-[24px]" style={{ background: 'rgba(0,229,153,0.12)', color: '#00E599', border: '1px solid rgba(0,229,153,0.25)' }}>
+                <span className="inline-flex items-center justify-center text-[10px] font-black leading-none min-w-[24px]" style={{ background: 'rgba(0,229,153,0.12)', color: '#00E599', border: '1px solid rgba(0,229,153,0.25)', padding: '5px 12px', borderRadius: '8px' }}>
                   A+
                 </span>
               </div>

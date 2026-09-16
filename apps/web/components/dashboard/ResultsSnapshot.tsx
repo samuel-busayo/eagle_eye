@@ -83,11 +83,13 @@ export function ResultsSnapshot({
               </span>
             </div>
             <div
-              className="text-[10px] font-bold px-2.5 py-1 rounded-md leading-normal"
+              className="text-[10px] font-bold leading-normal inline-flex items-center justify-center"
               style={{
                 background: `${leader.color}18`,
                 color: leader.color,
                 border: `1px solid ${leader.color}30`,
+                padding: '5px 12px',
+                borderRadius: '8px',
               }}
             >
               +{marginPct}%

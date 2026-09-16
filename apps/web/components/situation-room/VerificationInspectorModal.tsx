@@ -116,7 +116,7 @@ export function VerificationInspectorModal({
                           ? 'bg-[#22C55E]/10 text-[#22C55E] border border-[#22C55E]/40'
                           : 'bg-[#F5B72B]/10 text-[#F5B72B] border border-[#F5B72B]/40'
                       }`}
-                      style={{ padding: '3px 8px', borderRadius: '5px' }}
+                      style={{ padding: '6px 14px', borderRadius: '8px', minHeight: '26px' }}
                     >
                       {item.status === 'verified' ? 'VERIFIED' : `OCR: ${item.ocrScore}%`}
                     </span>
