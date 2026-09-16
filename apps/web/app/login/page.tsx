@@ -61,10 +61,10 @@ export default function LoginPage() {
     >
       {/* ═══════════════════════════════════════════════════════════
           LEFT COLUMN — Solid Dark Sentinel Container
-          Elevated luxury spacing, generous padding, and breathing room
+          Elevated luxury spacing, generous margins, and breathing room
          ═══════════════════════════════════════════════════════════ */}
       <section
-        className="relative z-20 flex min-h-screen w-full flex-col justify-between overflow-y-auto bg-[#060B14] p-8 sm:p-12 lg:w-[520px] xl:w-[560px] lg:p-14 xl:p-16 shadow-[28px_0_60px_-10px_rgba(0,0,0,0.85)] border-r border-white/[0.08] custom-scrollbar"
+        className="relative z-20 flex min-h-screen w-full flex-col justify-between overflow-y-auto bg-[#060B14] p-6 sm:p-10 lg:w-[540px] xl:w-[580px] lg:p-12 xl:p-14 shadow-[28px_0_60px_-10px_rgba(0,0,0,0.85)] border-r border-white/[0.08] custom-scrollbar"
         style={{
           opacity: mounted ? 1 : 0,
           transform: mounted ? 'translateX(0)' : 'translateX(-24px)',
@@ -72,10 +72,10 @@ export default function LoginPage() {
         }}
       >
         {/* Top: Official Brand Logo & Identity */}
-        <div className="flex items-center justify-between pb-6">
+        <div className="flex items-center justify-between mb-8 sm:mb-10 pb-6 border-b border-white/[0.06]">
           <div className="flex items-center gap-4 group cursor-default">
             <div
-              className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#F5B72B]/35 p-1.5 transition-transform duration-300 group-hover:scale-105"
+              className="relative flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl border border-[#F5B72B]/35 p-1.5 transition-transform duration-300 group-hover:scale-105"
               style={{
                 background:
                   'linear-gradient(135deg, rgba(245,183,43,0.18) 0%, rgba(6,11,20,0.85) 100%)',
@@ -101,10 +101,16 @@ export default function LoginPage() {
           </div>
         </div>
 
-        {/* Center: Main Login Content Box */}
-        <div className="my-auto w-full max-w-[420px] mx-auto py-10">
+        {/* Center: Main Elevated Login Card with Generous Margins & Padding */}
+        <div
+          className="my-auto w-full max-w-[460px] mx-auto rounded-3xl border border-white/[0.1] p-8 sm:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.65)]"
+          style={{
+            background: 'linear-gradient(180deg, rgba(14,23,40,0.78) 0%, rgba(8,14,26,0.92) 100%)',
+            backdropFilter: 'blur(20px)',
+          }}
+        >
           {/* Header & Subtitle */}
-          <div className="mb-9">
+          <div className="mb-8">
             <div
               className="mb-3.5 inline-flex items-center gap-2 rounded-xl border border-[#00F0FF]/30 px-3.5 py-1.5 text-[11px] font-black tracking-[0.16em] text-[#00F0FF]"
               style={{ background: 'rgba(0,240,255,0.08)' }}
@@ -120,7 +126,7 @@ export default function LoginPage() {
             </p>
           </div>
 
-          {/* Form */}
+          {/* Form with generous margins */}
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Email field */}
             <div className="space-y-2">
@@ -197,12 +203,12 @@ export default function LoginPage() {
               </div>
             )}
 
-            {/* Sign in button */}
+            {/* Sign in button with elevated golden gradient */}
             <button
               type="submit"
               id="login-submit-btn"
               disabled={loading}
-              className="mt-3 flex w-full h-[54px] items-center justify-center gap-3 rounded-xl text-[14px] font-black tracking-[0.14em] text-[#050812] transition-all duration-200 active:scale-[0.98] disabled:opacity-70 cursor-pointer"
+              className="mt-6 flex w-full h-[54px] items-center justify-center gap-3 rounded-xl text-[14px] font-black tracking-[0.14em] text-[#050812] transition-all duration-200 active:scale-[0.98] disabled:opacity-70 cursor-pointer"
               style={{
                 background: 'linear-gradient(135deg, #F5B72B 0%, #FFCA4B 60%, #E5A51E 100%)',
                 boxShadow: '0 10px 28px rgba(245,183,43,0.32)',
@@ -219,11 +225,11 @@ export default function LoginPage() {
             </button>
           </form>
 
-          {/* Quick Demo Credentials Autofill Card */}
+          {/* Quick Demo Credentials Autofill Card with generous padding & margins */}
           <div
-            className="mt-8 flex items-center justify-between rounded-2xl border border-white/[0.1] p-5 transition-all duration-200 hover:border-white/[0.16]"
+            className="mt-7 flex items-center justify-between rounded-2xl border border-white/[0.1] p-4.5 sm:p-5 transition-all duration-200 hover:border-white/[0.18]"
             style={{
-              background: 'linear-gradient(135deg, rgba(14,23,42,0.85) 0%, rgba(10,18,32,0.95) 100%)',
+              background: 'linear-gradient(135deg, rgba(18,29,51,0.85) 0%, rgba(12,20,36,0.95) 100%)',
               boxShadow: '0 8px 24px rgba(0,0,0,0.35)',
             }}
           >
@@ -254,8 +260,8 @@ export default function LoginPage() {
           </div>
         </div>
 
-        {/* Bottom: Node & Compliance Info */}
-        <div className="flex items-center justify-between border-t border-white/[0.08] pt-6 text-[10px] font-bold tracking-[0.14em] text-[#5A6D88]">
+        {/* Bottom: Node & Compliance Info with top margin and border */}
+        <div className="flex items-center justify-between mt-8 sm:mt-10 border-t border-white/[0.08] pt-6 text-[10px] font-bold tracking-[0.14em] text-[#5A6D88]">
           <span className="flex items-center gap-2">
             <Radio size={12} className="text-[#00E599]" />
             ABIA OPERATIONS NODE 01
@@ -278,7 +284,7 @@ export default function LoginPage() {
           style={{ backgroundImage: "url('/eagle_hero.jpg')" }}
         />
 
-        {/* Sentinel-grade cinematic gradient overlay (no grid lines) */}
+        {/* Sentinel-grade cinematic gradient overlay */}
         <div
           className="absolute inset-0"
           style={{
@@ -287,8 +293,8 @@ export default function LoginPage() {
           }}
         />
 
-        {/* Top Right Live Badge */}
-        <div className="relative z-10 p-10 xl:p-14 flex justify-end">
+        {/* Top Right Live Badge with margins */}
+        <div className="relative z-10 m-8 xl:m-12 flex justify-end">
           <div
             className="inline-flex items-center gap-2.5 rounded-xl border border-[#00F0FF]/40 px-5 py-2.5 text-[11px] font-black tracking-[0.16em] text-[#00F0FF] leading-normal"
             style={{
@@ -302,8 +308,8 @@ export default function LoginPage() {
           </div>
         </div>
 
-        {/* Bottom-Anchored Headline & Live Stats */}
-        <div className="relative z-10 p-12 xl:p-16 max-w-3xl">
+        {/* Bottom-Anchored Headline & Live Stats with generous margins */}
+        <div className="relative z-10 m-8 xl:m-14 pb-4 max-w-3xl">
           <h2
             className="font-black leading-[1.02] tracking-tight text-white"
             style={{
@@ -330,8 +336,8 @@ export default function LoginPage() {
             the 2027 Abia North Senatorial District election.
           </p>
 
-          {/* Sentinel-styled 3-Metric Bottom Deck with generous luxury padding */}
-          <div className="mt-10 grid grid-cols-3 gap-5">
+          {/* Sentinel-styled 3-Metric Bottom Deck with generous luxury margins and padding */}
+          <div className="mt-9 grid grid-cols-3 gap-5">
             {[
               {
                 icon: Globe,
