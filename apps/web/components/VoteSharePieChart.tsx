@@ -14,8 +14,14 @@ const renderCustomLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent
   const x = cx + radius * Math.cos(-midAngle * RADIAN);
   const y = cy + radius * Math.sin(-midAngle * RADIAN);
   return (
-    <text x={x} y={y} fill="#fff" textAnchor="middle" dominantBaseline="central"
-      style={{ fontSize: 12, fontWeight: 700 }}>
+    <text
+      x={x}
+      y={y}
+      fill="#fff"
+      textAnchor="middle"
+      dominantBaseline="central"
+      style={{ fontSize: 12, fontWeight: 700 }}
+    >
       {`${percentage.toFixed(1)}%`}
     </text>
   );
@@ -25,11 +31,14 @@ const CustomTooltip = ({ active, payload }: any) => {
   if (!active || !payload?.length) return null;
   const d = payload[0].payload;
   return (
-    <div style={{
-      background: 'var(--color-surface-2)',
-      border: '1px solid var(--color-border)',
-      borderRadius: 8, padding: '0.6rem 0.875rem',
-    }}>
+    <div
+      style={{
+        background: 'var(--color-surface-2)',
+        border: '1px solid var(--color-border)',
+        borderRadius: 8,
+        padding: '0.6rem 0.875rem',
+      }}
+    >
       <div style={{ fontWeight: 700, fontSize: '0.85rem', color: d.party.color_hex }}>
         {d.party.short_code}
       </div>
@@ -53,10 +62,12 @@ export default function VoteSharePieChart({ summary, loading }: Props) {
     );
   }
 
-  const data = summary.tallies.filter((t: any) => t.votes > 0).map((t: any) => ({
-    ...t,
-    fill: t.party.color_hex,
-  }));
+  const data = summary.tallies
+    .filter((t: any) => t.votes > 0)
+    .map((t: any) => ({
+      ...t,
+      fill: t.party.color_hex,
+    }));
 
   if (data.length === 0) {
     return (

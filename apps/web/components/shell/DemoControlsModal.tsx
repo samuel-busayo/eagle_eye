@@ -42,7 +42,8 @@ export function DemoControlsModal({ isOpen, onClose }: DemoControlsModalProps) {
               <span>Raise Reconciliation Flag</span>
             </div>
             <p className="text-[11px] text-[#8B9AB5] mt-1">
-              Simulates a 5.84% discrepancy in Ward 7 Ohafia. Updates map to critical red, inserts warning activity, and increments incident count.
+              Simulates a 5.84% discrepancy in Ward 7 Ohafia. Updates map to critical red, inserts
+              warning activity, and increments incident count.
             </p>
             <span className="text-[10px] text-[#F5B72B] font-semibold mt-2.5 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
               Trigger Event <ArrowRight size={12} />
@@ -60,7 +61,8 @@ export function DemoControlsModal({ isOpen, onClose }: DemoControlsModalProps) {
               <span>Submit New Result (PU-0312)</span>
             </div>
             <p className="text-[11px] text-[#8B9AB5] mt-1">
-              Simulates a new incoming result from Bende LGA. Increments reporting PU count, total votes, and adds to live feed.
+              Simulates a new incoming result from Bende LGA. Increments reporting PU count, total
+              votes, and adds to live feed.
             </p>
             <span className="text-[10px] text-[#F5B72B] font-semibold mt-2.5 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
               Trigger Event <ArrowRight size={12} />
@@ -106,9 +108,7 @@ export function DemoControlsModal({ isOpen, onClose }: DemoControlsModalProps) {
 
         {/* Reset */}
         <div className="pt-3 border-t border-[#1D304A] flex justify-between items-center">
-          <span className="text-[11px] text-[#53627A]">
-            Reset simulation to baseline state
-          </span>
+          <span className="text-[11px] text-[#53627A]">Reset simulation to baseline state</span>
           <button
             type="button"
             onClick={handleReset}

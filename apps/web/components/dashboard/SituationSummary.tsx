@@ -42,18 +42,34 @@ const MOCK_INCIDENTS = [
 ];
 
 const SEVERITY_STYLES = {
-  critical: { label: 'CRITICAL', bg: 'rgba(239,68,68,0.12)', color: '#F87171', border: 'rgba(239,68,68,0.25)' },
-  high:     { label: 'HIGH',     bg: 'rgba(245,158,11,0.12)', color: '#FCD34D', border: 'rgba(245,158,11,0.25)' },
-  medium:   { label: 'MEDIUM',   bg: 'rgba(59,130,246,0.12)', color: '#93C5FD', border: 'rgba(59,130,246,0.25)' },
+  critical: {
+    label: 'CRITICAL',
+    bg: 'rgba(239,68,68,0.12)',
+    color: '#F87171',
+    border: 'rgba(239,68,68,0.25)',
+  },
+  high: {
+    label: 'HIGH',
+    bg: 'rgba(245,158,11,0.12)',
+    color: '#FCD34D',
+    border: 'rgba(245,158,11,0.25)',
+  },
+  medium: {
+    label: 'MEDIUM',
+    bg: 'rgba(59,130,246,0.12)',
+    color: '#93C5FD',
+    border: 'rgba(59,130,246,0.25)',
+  },
 };
 
 export function SituationSummary({ state }: SituationSummaryProps) {
   const { kpis, candidates } = state;
   const [activeFilter, setActiveFilter] = useState<Filter>('all');
 
-  const filtered = activeFilter === 'all'
-    ? MOCK_INCIDENTS
-    : MOCK_INCIDENTS.filter(i => i.severity === activeFilter);
+  const filtered =
+    activeFilter === 'all'
+      ? MOCK_INCIDENTS
+      : MOCK_INCIDENTS.filter((i) => i.severity === activeFilter);
 
   return (
     <div className="flex flex-col h-full">
@@ -63,11 +79,17 @@ export function SituationSummary({ state }: SituationSummaryProps) {
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="pulse-dot-red" />
-              <span className="text-[10px] font-bold tracking-[0.12em] uppercase" style={{ color: '#4B5C72' }}>
+              <span
+                className="text-[10px] font-bold tracking-[0.12em] uppercase"
+                style={{ color: '#4B5C72' }}
+              >
                 Live
               </span>
             </div>
-            <h3 className="font-display font-bold" style={{ fontSize: '1.125rem', color: '#F1F5FB', letterSpacing: '-0.01em' }}>
+            <h3
+              className="font-display font-bold"
+              style={{ fontSize: '1.125rem', color: '#F1F5FB', letterSpacing: '-0.01em' }}
+            >
               Incident feed
             </h3>
             <p style={{ fontSize: '12px', color: '#6B7A90', marginTop: '2px' }}>
@@ -77,7 +99,7 @@ export function SituationSummary({ state }: SituationSummaryProps) {
 
           {/* Filter pills */}
           <div className="flex items-center gap-1.5 flex-wrap justify-end">
-            {(['all', 'critical', 'high', 'medium'] as Filter[]).map(f => (
+            {(['all', 'critical', 'high', 'medium'] as Filter[]).map((f) => (
               <button
                 key={f}
                 type="button"
@@ -86,7 +108,11 @@ export function SituationSummary({ state }: SituationSummaryProps) {
                 style={
                   activeFilter === f
                     ? { background: '#00D4FF', color: '#060B14', fontWeight: 700 }
-                    : { background: 'rgba(255,255,255,0.05)', color: '#6B7A90', border: '1px solid rgba(255,255,255,0.07)' }
+                    : {
+                        background: 'rgba(255,255,255,0.05)',
+                        color: '#6B7A90',
+                        border: '1px solid rgba(255,255,255,0.07)',
+                      }
                 }
               >
                 {f.charAt(0).toUpperCase() + f.slice(1)}
@@ -108,8 +134,12 @@ export function SituationSummary({ state }: SituationSummaryProps) {
                 background: 'rgba(255,255,255,0.025)',
                 border: '1px solid rgba(255,255,255,0.05)',
               }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.04)'; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.025)'; }}
+              onMouseEnter={(e) => {
+                (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.04)';
+              }}
+              onMouseLeave={(e) => {
+                (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.025)';
+              }}
             >
               {/* Severity badge */}
               <span
@@ -125,9 +155,14 @@ export function SituationSummary({ state }: SituationSummaryProps) {
                   {inc.title}
                 </div>
                 <div className="flex items-center gap-2 mt-0.5">
-                  <span className="text-[11px]" style={{ color: '#4B5C72' }}>{inc.src}</span>
+                  <span className="text-[11px]" style={{ color: '#4B5C72' }}>
+                    {inc.src}
+                  </span>
                   <span style={{ color: '#2B3B50' }}>·</span>
-                  <span className="flex items-center gap-1 text-[11px]" style={{ color: '#4B5C72' }}>
+                  <span
+                    className="flex items-center gap-1 text-[11px]"
+                    style={{ color: '#4B5C72' }}
+                  >
                     <Clock size={10} />
                     {inc.time}
                   </span>
@@ -140,8 +175,12 @@ export function SituationSummary({ state }: SituationSummaryProps) {
         {filtered.length === 0 && (
           <div className="flex flex-col items-center justify-center py-8 text-center">
             <CheckCircle size={24} style={{ color: '#00E599' }} className="mb-2" />
-            <div className="text-[13px] font-semibold" style={{ color: '#F1F5FB' }}>No {activeFilter} incidents</div>
-            <div className="text-[11px] mt-1" style={{ color: '#4B5C72' }}>All clear at this severity level</div>
+            <div className="text-[13px] font-semibold" style={{ color: '#F1F5FB' }}>
+              No {activeFilter} incidents
+            </div>
+            <div className="text-[11px] mt-1" style={{ color: '#4B5C72' }}>
+              All clear at this severity level
+            </div>
           </div>
         )}
       </div>

@@ -28,9 +28,14 @@ export default function AnalyticsPage() {
           </h3>
           <div className="space-y-2 text-xs">
             {INITIAL_LGAS.map((lga) => (
-              <div key={lga.id} className="p-2.5 rounded bg-[#111B2B] border border-[#1D304A] flex justify-between items-center">
+              <div
+                key={lga.id}
+                className="p-2.5 rounded bg-[#111B2B] border border-[#1D304A] flex justify-between items-center"
+              >
                 <span className="font-bold text-[#F3F6FC]">{lga.name}</span>
-                <span className="font-mono text-xs font-bold text-[#22C55E]">{lga.reportingPct}% Reporting</span>
+                <span className="font-mono text-xs font-bold text-[#22C55E]">
+                  {lga.reportingPct}% Reporting
+                </span>
               </div>
             ))}
           </div>
@@ -42,12 +47,22 @@ export default function AnalyticsPage() {
           </h3>
           <div className="space-y-2 text-xs">
             {INITIAL_CANDIDATES.map((cand) => (
-              <div key={cand.id} className="p-2.5 rounded bg-[#111B2B] border border-[#1D304A] flex justify-between items-center">
+              <div
+                key={cand.id}
+                className="p-2.5 rounded bg-[#111B2B] border border-[#1D304A] flex justify-between items-center"
+              >
                 <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: cand.color }} />
-                  <span className="font-bold text-[#F3F6FC]">{cand.name} ({cand.partyCode})</span>
+                  <span
+                    className="w-2.5 h-2.5 rounded-full"
+                    style={{ backgroundColor: cand.color }}
+                  />
+                  <span className="font-bold text-[#F3F6FC]">
+                    {cand.name} ({cand.partyCode})
+                  </span>
                 </div>
-                <span className="font-mono text-xs font-bold text-[#F3F6FC]">{cand.votes.toLocaleString()} ({cand.percentage}%)</span>
+                <span className="font-mono text-xs font-bold text-[#F3F6FC]">
+                  {cand.votes.toLocaleString()} ({cand.percentage}%)
+                </span>
               </div>
             ))}
           </div>

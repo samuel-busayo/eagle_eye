@@ -2,7 +2,16 @@
 
 import React, { useState } from 'react';
 import { ActivityEvent } from '@/lib/mock-data';
-import { Radio, ArrowUpRight, MapPin, Clock, FileWarning, CheckCircle2, AlertTriangle, ShieldAlert } from 'lucide-react';
+import {
+  Radio,
+  ArrowUpRight,
+  MapPin,
+  Clock,
+  FileWarning,
+  CheckCircle2,
+  AlertTriangle,
+  ShieldAlert,
+} from 'lucide-react';
 
 interface LiveOperationsFeedProps {
   events: ActivityEvent[];
@@ -21,9 +30,12 @@ export function LiveOperationsFeed({
 
   const filteredEvents = events.filter((evt) => {
     if (filter === 'All') return true;
-    if (filter === 'Critical') return evt.severity === 'critical' || evt.type === 'incident_created';
-    if (filter === 'Flagged') return evt.type === 'reconciliation_flag' || evt.severity === 'warning';
-    if (filter === 'Verified') return evt.type === 'result_verified' || evt.type === 'result_submitted';
+    if (filter === 'Critical')
+      return evt.severity === 'critical' || evt.type === 'incident_created';
+    if (filter === 'Flagged')
+      return evt.type === 'reconciliation_flag' || evt.severity === 'warning';
+    if (filter === 'Verified')
+      return evt.type === 'result_verified' || evt.type === 'result_submitted';
     return true;
   });
 

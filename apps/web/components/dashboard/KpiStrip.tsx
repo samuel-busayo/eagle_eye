@@ -1,7 +1,15 @@
 'use client';
 
 import React from 'react';
-import { MapPin, Network, FileText, AlertTriangle, TrendingUp, TrendingDown, Minus } from 'lucide-react';
+import {
+  MapPin,
+  Network,
+  FileText,
+  AlertTriangle,
+  TrendingUp,
+  TrendingDown,
+  Minus,
+} from 'lucide-react';
 import { CommandCentreState } from '@/lib/demo-simulator';
 
 interface KpiStripProps {
@@ -52,7 +60,11 @@ export function KpiStrip({ state, onKpiClick }: KpiStripProps) {
       eyebrow: 'Wards',
       stat: kpis.wards.count,
       sub: kpis.wards.issuesCount > 0 ? `${kpis.wards.issuesCount} with issues` : 'All verified',
-      trend: { value: kpis.wards.issuesCount > 0 ? `+${kpis.wards.issuesCount}` : 'Clear', direction: kpis.wards.issuesCount > 0 ? 'up' as const : 'stable' as const, color: kpis.wards.issuesCount > 0 ? '#F5B72B' : '#00E599' },
+      trend: {
+        value: kpis.wards.issuesCount > 0 ? `+${kpis.wards.issuesCount}` : 'Clear',
+        direction: kpis.wards.issuesCount > 0 ? ('up' as const) : ('stable' as const),
+        color: kpis.wards.issuesCount > 0 ? '#F5B72B' : '#00E599',
+      },
     },
     {
       id: 'pollingUnits',
@@ -63,7 +75,11 @@ export function KpiStrip({ state, onKpiClick }: KpiStripProps) {
       eyebrow: 'Polling Units',
       stat: kpis.pollingUnits.count,
       sub: `${kpis.pollingUnits.reportingCount} reporting`,
-      trend: { value: `+${Math.max(0, kpis.pollingUnits.reportingCount - 10)}`, direction: 'up' as const, color: '#00E599' },
+      trend: {
+        value: `+${Math.max(0, kpis.pollingUnits.reportingCount - 10)}`,
+        direction: 'up' as const,
+        color: '#00E599',
+      },
     },
     {
       id: 'completeness',
@@ -87,7 +103,11 @@ export function KpiStrip({ state, onKpiClick }: KpiStripProps) {
       eyebrow: 'Active Incidents',
       stat: kpis.activeIncidents.count,
       sub: `${kpis.activeIncidents.critical} critical · ${kpis.activeIncidents.warnings} warnings`,
-      trend: { value: `+${kpis.activeIncidents.critical}`, direction: 'up' as const, color: '#F87171' },
+      trend: {
+        value: `+${kpis.activeIncidents.critical}`,
+        direction: 'up' as const,
+        color: '#F87171',
+      },
     },
   ];
 
@@ -101,7 +121,10 @@ export function KpiStrip({ state, onKpiClick }: KpiStripProps) {
         >
           {/* Eyebrow + trend row */}
           <div className="flex items-center justify-between mb-3">
-            <span className="text-[10px] font-bold tracking-[0.1em] uppercase" style={{ color: card.iconColor }}>
+            <span
+              className="text-[10px] font-bold tracking-[0.1em] uppercase"
+              style={{ color: card.iconColor }}
+            >
               {card.eyebrow}
             </span>
             <TrendBadge {...card.trend} />
@@ -144,7 +167,12 @@ export function KpiStrip({ state, onKpiClick }: KpiStripProps) {
             <div>
               <div
                 className="font-mono-num leading-none"
-                style={{ fontSize: '2rem', fontWeight: 700, letterSpacing: '-0.04em', color: '#F1F5FB' }}
+                style={{
+                  fontSize: '2rem',
+                  fontWeight: 700,
+                  letterSpacing: '-0.04em',
+                  color: '#F1F5FB',
+                }}
               >
                 {card.stat}
               </div>

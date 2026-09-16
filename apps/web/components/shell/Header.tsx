@@ -35,8 +35,13 @@ export function Header({ currentArea = 'Abia North', onToggleSidebar }: HeaderPr
 
     const updateTime = () => {
       const now = new Date();
-      setTimeString(now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false }));
-      setDateString(now.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) + ' 2027');
+      setTimeString(
+        now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false })
+      );
+      setDateString(
+        now.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) +
+          ' 2027'
+      );
     };
     updateTime();
     const interval = setInterval(updateTime, 10000);
@@ -54,7 +59,12 @@ export function Header({ currentArea = 'Abia North', onToggleSidebar }: HeaderPr
   }
 
   const roleInitials = user?.name
-    ? user.name.split(' ').map((n: string) => n[0]).join('').slice(0, 2).toUpperCase()
+    ? user.name
+        .split(' ')
+        .map((n: string) => n[0])
+        .join('')
+        .slice(0, 2)
+        .toUpperCase()
     : 'CO';
 
   return (
@@ -75,9 +85,17 @@ export function Header({ currentArea = 'Abia North', onToggleSidebar }: HeaderPr
             type="button"
             onClick={onToggleSidebar}
             className="lg:hidden flex items-center justify-center w-8 h-8 rounded-lg transition-all cursor-pointer"
-            style={{ color: '#4B5C72', border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.04)' }}
-            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = '#F1F5FB'; }}
-            onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = '#4B5C72'; }}
+            style={{
+              color: '#4B5C72',
+              border: '1px solid rgba(255,255,255,0.08)',
+              background: 'rgba(255,255,255,0.04)',
+            }}
+            onMouseEnter={(e) => {
+              (e.currentTarget as HTMLElement).style.color = '#F1F5FB';
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLElement).style.color = '#4B5C72';
+            }}
             aria-label="Toggle navigation menu"
           >
             <Menu size={15} />
@@ -89,11 +107,16 @@ export function Header({ currentArea = 'Abia North', onToggleSidebar }: HeaderPr
             <ChevronRight size={12} style={{ color: '#2B3B50' }} />
             <span style={{ color: '#4B5C72' }}>Eagle Eye</span>
             <ChevronRight size={12} style={{ color: '#2B3B50' }} />
-            <span className="font-semibold" style={{ color: '#F1F5FB' }}>{currentArea}</span>
+            <span className="font-semibold" style={{ color: '#F1F5FB' }}>
+              {currentArea}
+            </span>
           </nav>
 
           {/* Mobile: just show area name */}
-          <span className="sm:hidden text-[13px] font-semibold truncate" style={{ color: '#F1F5FB' }}>
+          <span
+            className="sm:hidden text-[13px] font-semibold truncate"
+            style={{ color: '#F1F5FB' }}
+          >
             {currentArea}
           </span>
         </div>
@@ -135,11 +158,16 @@ export function Header({ currentArea = 'Abia North', onToggleSidebar }: HeaderPr
             <span className="text-[13px] font-bold font-mono-num" style={{ color: '#F1F5FB' }}>
               {timeString}
             </span>
-            <span className="text-[10px]" style={{ color: '#4B5C72' }}>{dateString}</span>
+            <span className="text-[10px]" style={{ color: '#4B5C72' }}>
+              {dateString}
+            </span>
           </div>
 
           {/* Divider */}
-          <div className="hidden lg:block w-px h-5" style={{ background: 'rgba(255,255,255,0.08)' }} />
+          <div
+            className="hidden lg:block w-px h-5"
+            style={{ background: 'rgba(255,255,255,0.08)' }}
+          />
 
           {/* Encrypted badge */}
           <div
@@ -147,7 +175,9 @@ export function Header({ currentArea = 'Abia North', onToggleSidebar }: HeaderPr
             style={{ background: 'rgba(0,229,153,0.07)', border: '1px solid rgba(0,229,153,0.15)' }}
           >
             <Shield size={11} style={{ color: '#00E599' }} />
-            <span className="text-[10px] font-semibold tracking-wide" style={{ color: '#00E599' }}>Encrypted</span>
+            <span className="text-[10px] font-semibold tracking-wide" style={{ color: '#00E599' }}>
+              Encrypted
+            </span>
           </div>
 
           {/* Simulator */}
@@ -179,9 +209,19 @@ export function Header({ currentArea = 'Abia North', onToggleSidebar }: HeaderPr
           <button
             type="button"
             className="relative flex items-center justify-center w-8 h-8 rounded-lg cursor-pointer transition-all"
-            style={{ color: '#4B5C72', border: '1px solid rgba(255,255,255,0.07)', background: 'rgba(255,255,255,0.03)' }}
-            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = '#F1F5FB'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.12)'; }}
-            onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = '#4B5C72'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.07)'; }}
+            style={{
+              color: '#4B5C72',
+              border: '1px solid rgba(255,255,255,0.07)',
+              background: 'rgba(255,255,255,0.03)',
+            }}
+            onMouseEnter={(e) => {
+              (e.currentTarget as HTMLElement).style.color = '#F1F5FB';
+              (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.12)';
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLElement).style.color = '#4B5C72';
+              (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.07)';
+            }}
             title="Alerts"
           >
             <Bell size={14} />
@@ -198,9 +238,19 @@ export function Header({ currentArea = 'Abia North', onToggleSidebar }: HeaderPr
             type="button"
             onClick={toggleFullscreen}
             className="hidden sm:flex items-center justify-center w-8 h-8 rounded-lg cursor-pointer transition-all"
-            style={{ color: '#4B5C72', border: '1px solid rgba(255,255,255,0.07)', background: 'rgba(255,255,255,0.03)' }}
-            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = '#F1F5FB'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.12)'; }}
-            onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = '#4B5C72'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.07)'; }}
+            style={{
+              color: '#4B5C72',
+              border: '1px solid rgba(255,255,255,0.07)',
+              background: 'rgba(255,255,255,0.03)',
+            }}
+            onMouseEnter={(e) => {
+              (e.currentTarget as HTMLElement).style.color = '#F1F5FB';
+              (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.12)';
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLElement).style.color = '#4B5C72';
+              (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.07)';
+            }}
           >
             {isFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
           </button>
@@ -226,7 +276,10 @@ export function Header({ currentArea = 'Abia North', onToggleSidebar }: HeaderPr
                 {roleInitials}
               </div>
               <div className="text-left hidden sm:block">
-                <div className="text-[12.5px] font-semibold leading-none" style={{ color: '#F1F5FB' }}>
+                <div
+                  className="text-[12.5px] font-semibold leading-none"
+                  style={{ color: '#F1F5FB' }}
+                >
                   {user?.name || 'Chinedu Okafor'}
                 </div>
                 <div className="text-[10px] mt-0.5" style={{ color: '#4B5C72' }}>
@@ -246,17 +299,28 @@ export function Header({ currentArea = 'Abia North', onToggleSidebar }: HeaderPr
                   boxShadow: '0 16px 48px rgba(0,0,0,0.6)',
                 }}
               >
-                <div className="px-4 py-3" style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-                  <div className="text-[12.5px] font-semibold" style={{ color: '#F1F5FB' }}>{user?.name}</div>
-                  <div className="text-[10px] mt-0.5" style={{ color: '#F5B72B' }}>{user?.role}</div>
+                <div
+                  className="px-4 py-3"
+                  style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}
+                >
+                  <div className="text-[12.5px] font-semibold" style={{ color: '#F1F5FB' }}>
+                    {user?.name}
+                  </div>
+                  <div className="text-[10px] mt-0.5" style={{ color: '#F5B72B' }}>
+                    {user?.role}
+                  </div>
                 </div>
                 <button
                   type="button"
                   onClick={logout}
                   className="w-full text-left px-4 py-2.5 text-[12.5px] flex items-center gap-2.5 cursor-pointer transition-colors"
                   style={{ color: '#EF4444' }}
-                  onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(239,68,68,0.06)'; }}
-                  onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = 'transparent'; }}
+                  onMouseEnter={(e) => {
+                    (e.currentTarget as HTMLElement).style.background = 'rgba(239,68,68,0.06)';
+                  }}
+                  onMouseLeave={(e) => {
+                    (e.currentTarget as HTMLElement).style.background = 'transparent';
+                  }}
                 >
                   <LogOut size={13} />
                   <span className="font-medium">Sign Out</span>
@@ -267,10 +331,7 @@ export function Header({ currentArea = 'Abia North', onToggleSidebar }: HeaderPr
         </div>
       </header>
 
-      <DemoControlsModal
-        isOpen={isDemoModalOpen}
-        onClose={() => setIsDemoModalOpen(false)}
-      />
+      <DemoControlsModal isOpen={isDemoModalOpen} onClose={() => setIsDemoModalOpen(false)} />
     </>
   );
 }

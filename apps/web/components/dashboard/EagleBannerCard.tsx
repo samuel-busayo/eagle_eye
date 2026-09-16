@@ -14,7 +14,8 @@ export function EagleBannerCard({ onActionClick, className = '' }: EagleBannerCa
     <div
       className={`relative overflow-hidden p-5 flex items-center justify-between h-full select-none ${className}`}
       style={{
-        background: 'linear-gradient(135deg, rgba(14, 23, 40, 0.98) 0%, rgba(9, 15, 27, 0.99) 100%)',
+        background:
+          'linear-gradient(135deg, rgba(14, 23, 40, 0.98) 0%, rgba(9, 15, 27, 0.99) 100%)',
         border: '1px solid rgba(255, 255, 255, 0.08)',
         boxShadow: '0 8px 24px rgba(0,0,0,0.4)',
       }}
@@ -32,8 +33,10 @@ export function EagleBannerCard({ onActionClick, className = '' }: EagleBannerCa
       <div className="relative z-10 max-w-[55%] sm:max-w-[58%] flex flex-col justify-between h-full py-0.5">
         <div>
           <h4 className="text-xs sm:text-sm font-bold text-[#EEF2FA] leading-snug tracking-tight font-display">
-            Accurate data.<br />
-            Faster decisions.<br />
+            Accurate data.
+            <br />
+            Faster decisions.
+            <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F5B72B] via-[#FFD768] to-[#00F0FF] font-black">
               A stronger democracy.
             </span>
@@ -61,7 +64,8 @@ export function EagleBannerCard({ onActionClick, className = '' }: EagleBannerCa
         <div
           className="absolute inset-0 z-10"
           style={{
-            background: 'linear-gradient(to right, rgba(9, 15, 27, 1) 0%, rgba(9, 15, 27, 0.6) 35%, transparent 100%)',
+            background:
+              'linear-gradient(to right, rgba(9, 15, 27, 1) 0%, rgba(9, 15, 27, 0.6) 35%, transparent 100%)',
           }}
         />
         <div className="relative w-full h-full">

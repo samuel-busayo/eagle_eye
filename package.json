@@ -12,12 +12,13 @@
     "dev:api": "turbo run dev --filter=api",
     "dev:web": "turbo run dev --filter=web",
     "seed": "turbo run seed --filter=seed-data",
-    "lint": "turbo run lint"
+    "lint": "turbo run lint",
+    "format": "prettier --write \"apps/web/**/*.{ts,tsx,css}\""
   },
   "devDependencies": {
+    "prettier": "^3.9.6",
     "turbo": "^2.0.0",
     "typescript": "^5.4.0"
   },
   "packageManager": "npm@10.8.2"
 }
-

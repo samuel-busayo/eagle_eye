@@ -58,13 +58,9 @@ export function AuditTimeline({ events = SAMPLE_EVIDENCE.auditTrail }: AuditTime
                   <span className="text-[11px] font-black uppercase tracking-wider text-[#F3F6FC]">
                     {evt.action}
                   </span>
-                  <span className="text-[10px] font-mono-num text-[#53627A]">
-                    {evt.time}
-                  </span>
+                  <span className="text-[10px] font-mono-num text-[#53627A]">{evt.time}</span>
                 </div>
-                <p className="text-[11px] text-[#8B9AB5] mt-1 leading-relaxed">
-                  {evt.detail}
-                </p>
+                <p className="text-[11px] text-[#8B9AB5] mt-1 leading-relaxed">{evt.detail}</p>
               </div>
             </div>
           );

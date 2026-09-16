@@ -45,7 +45,9 @@ export default function ResourcesPage() {
             <span>Legal Observers</span>
           </div>
           <div className="text-2xl font-black text-[#F3F6FC] font-mono-num">18 Lawyers</div>
-          <div className="text-xs text-[#3B82F6] font-semibold">Active at LGA Collation Centers</div>
+          <div className="text-xs text-[#3B82F6] font-semibold">
+            Active at LGA Collation Centers
+          </div>
         </div>
       </div>
     </div>

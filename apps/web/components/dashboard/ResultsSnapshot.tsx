@@ -46,7 +46,13 @@ export function ResultsSnapshot({
           type="button"
           onClick={onViewResults}
           className="flex items-center gap-1 cursor-pointer transition-opacity hover:opacity-70"
-          style={{ color: '#F5B72B', fontSize: '0.625rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase' }}
+          style={{
+            color: '#F5B72B',
+            fontSize: '0.625rem',
+            fontWeight: 700,
+            letterSpacing: '0.1em',
+            textTransform: 'uppercase',
+          }}
         >
           Full Analytics
           <ChevronRight size={10} />
@@ -78,7 +84,11 @@ export function ResultsSnapshot({
             </div>
             <div
               className="text-[8px] font-bold px-2 py-0.5 rounded-full"
-              style={{ background: `${leader.color}18`, color: leader.color, border: `1px solid ${leader.color}30` }}
+              style={{
+                background: `${leader.color}18`,
+                color: leader.color,
+                border: `1px solid ${leader.color}30`,
+              }}
             >
               +{marginPct}%
             </div>
@@ -90,17 +100,11 @@ export function ResultsSnapshot({
             >
               {leader.votes.toLocaleString()}
             </span>
-            <span
-              className="text-[10px] font-bold"
-              style={{ color: leader.color }}
-            >
+            <span className="text-[10px] font-bold" style={{ color: leader.color }}>
               {leader.percentage}%
             </span>
           </div>
-          <div
-            className="text-[10px] font-semibold mt-0.5 truncate"
-            style={{ color: '#8A9BB8' }}
-          >
+          <div className="text-[10px] font-semibold mt-0.5 truncate" style={{ color: '#8A9BB8' }}>
             {leader.name}
           </div>
         </div>
@@ -112,10 +116,7 @@ export function ResultsSnapshot({
           <div key={cand.id}>
             <div className="flex items-center justify-between mb-1.5">
               <div className="flex items-center gap-2 min-w-0">
-                <div
-                  className="w-2 h-2 rounded-full shrink-0"
-                  style={{ background: cand.color }}
-                />
+                <div className="w-2 h-2 rounded-full shrink-0" style={{ background: cand.color }} />
                 <span
                   className="text-[10px] font-semibold truncate"
                   style={{ color: idx === 0 ? '#EEF2FA' : '#8A9BB8' }}
@@ -146,9 +147,10 @@ export function ResultsSnapshot({
                 className="h-full rounded-full transition-all duration-1000"
                 style={{
                   width: `${cand.percentage}%`,
-                  background: idx === 0
-                    ? `linear-gradient(90deg, ${cand.color}CC, ${cand.color})`
-                    : `${cand.color}80`,
+                  background:
+                    idx === 0
+                      ? `linear-gradient(90deg, ${cand.color}CC, ${cand.color})`
+                      : `${cand.color}80`,
                   boxShadow: idx === 0 ? `0 0 8px ${cand.color}60` : 'none',
                 }}
               />
@@ -169,10 +171,7 @@ export function ResultsSnapshot({
           >
             Total Valid Votes
           </div>
-          <div
-            className="font-mono-num text-[13px] font-black mt-0.5"
-            style={{ color: '#EEF2FA' }}
-          >
+          <div className="font-mono-num text-[13px] font-black mt-0.5" style={{ color: '#EEF2FA' }}>
             {totalVotes.toLocaleString()}
           </div>
         </div>
@@ -181,10 +180,7 @@ export function ResultsSnapshot({
           style={{ background: 'rgba(34,197,94,0.08)', border: '1px solid rgba(34,197,94,0.2)' }}
         >
           <TrendingUp size={11} style={{ color: '#22C55E' }} />
-          <span
-            className="text-[9px] font-bold"
-            style={{ color: '#22C55E' }}
-          >
+          <span className="text-[9px] font-bold" style={{ color: '#22C55E' }}>
             +2.4% since last hour
           </span>
         </div>

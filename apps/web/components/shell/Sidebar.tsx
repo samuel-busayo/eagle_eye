@@ -41,9 +41,7 @@ interface SidebarProps {
 const NAV_SECTIONS: NavSection[] = [
   {
     title: 'Overview',
-    items: [
-      { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
-    ],
+    items: [{ name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard }],
   },
   {
     title: 'Intelligence',
@@ -72,9 +70,7 @@ const NAV_SECTIONS: NavSection[] = [
   },
   {
     title: 'System',
-    items: [
-      { name: 'Settings', href: '/dashboard/settings', icon: Settings },
-    ],
+    items: [{ name: 'Settings', href: '/dashboard/settings', icon: Settings }],
   },
 ];
 
@@ -108,33 +104,32 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
             style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}
           >
             <div className="flex items-center gap-3">
-              {/* Eagle Eye logo mark */}
+              {/* Eagle Eye official logo */}
               <div
-                className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
+                className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 p-0.5 overflow-hidden"
                 style={{
-                  background: 'linear-gradient(135deg, rgba(245,183,43,0.25) 0%, rgba(245,183,43,0.08) 100%)',
+                  background: 'rgba(245,183,43,0.08)',
                   border: '1px solid rgba(245,183,43,0.3)',
                 }}
               >
-                <svg className="w-4.5 h-4.5" width="18" height="18" viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M12 3C8 3 4 5 2 9C4.5 8 8 8.5 10 10C8 11.5 5 13 4 17C7 16 10 15 12 17C14 15 17 16 20 17C19 13 16 11.5 14 10C16 8.5 19.5 8 22 9C20 5 16 3 12 3Z"
-                    fill="url(#sidebar-eagle-grad)"
-                  />
-                  <defs>
-                    <linearGradient id="sidebar-eagle-grad" x1="2" y1="3" x2="22" y2="17" gradientUnits="userSpaceOnUse">
-                      <stop stopColor="#FFC947" />
-                      <stop offset="1" stopColor="#D99616" />
-                    </linearGradient>
-                  </defs>
-                </svg>
+                <img
+                  src="/logo.png"
+                  alt="Eagle Eye Logo"
+                  className="w-full h-full object-contain"
+                />
               </div>
 
               <div>
-                <div className="text-[13px] font-black tracking-[0.1em] leading-none" style={{ color: '#F1F5FB' }}>
+                <div
+                  className="text-[13px] font-black tracking-[0.1em] leading-none"
+                  style={{ color: '#F1F5FB' }}
+                >
                   Eagle Eye
                 </div>
-                <div className="text-[9px] font-semibold tracking-[0.14em] mt-0.5 uppercase" style={{ color: '#4B5C72' }}>
+                <div
+                  className="text-[9px] font-semibold tracking-[0.14em] mt-0.5 uppercase"
+                  style={{ color: '#4B5C72' }}
+                >
                   2027 · Campaign Intel
                 </div>
               </div>
@@ -145,8 +140,14 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
               onClick={onClose}
               className="lg:hidden p-1.5 rounded-md transition-colors"
               style={{ color: '#4B5C72' }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = '#F1F5FB'; (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.06)'; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = '#4B5C72'; (e.currentTarget as HTMLElement).style.background = 'transparent'; }}
+              onMouseEnter={(e) => {
+                (e.currentTarget as HTMLElement).style.color = '#F1F5FB';
+                (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.06)';
+              }}
+              onMouseLeave={(e) => {
+                (e.currentTarget as HTMLElement).style.color = '#4B5C72';
+                (e.currentTarget as HTMLElement).style.background = 'transparent';
+              }}
               aria-label="Close menu"
             >
               <X size={15} />
@@ -180,7 +181,8 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
                           }}
                           onMouseEnter={(e) => {
                             if (!isActive) {
-                              (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.04)';
+                              (e.currentTarget as HTMLElement).style.background =
+                                'rgba(255,255,255,0.04)';
                               (e.currentTarget as HTMLElement).style.color = '#C4CDD9';
                             }
                           }}
@@ -243,7 +245,10 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-1.5">
                 <Shield size={12} style={{ color: '#00D4FF' }} />
-                <span className="text-[10px] font-bold tracking-widest uppercase" style={{ color: '#4B5C72' }}>
+                <span
+                  className="text-[10px] font-bold tracking-widest uppercase"
+                  style={{ color: '#4B5C72' }}
+                >
                   Campaign Posture
                 </span>
               </div>
@@ -260,7 +265,10 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
             </div>
 
             {/* Grade display */}
-            <div className="text-[24px] font-black leading-none mb-1" style={{ color: '#00E599', fontFamily: 'var(--font-mono, monospace)' }}>
+            <div
+              className="text-[24px] font-black leading-none mb-1"
+              style={{ color: '#00E599', fontFamily: 'var(--font-mono, monospace)' }}
+            >
               A+
             </div>
             <div className="text-[13px] font-semibold" style={{ color: '#F1F5FB' }}>
@@ -271,10 +279,17 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
             </div>
 
             {/* Status row */}
-            <div className="flex items-center gap-2 mt-3 pt-3" style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+            <div
+              className="flex items-center gap-2 mt-3 pt-3"
+              style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}
+            >
               <span className="pulse-dot-green" />
-              <span className="text-[10px] font-bold" style={{ color: '#00E599' }}>ONLINE</span>
-              <span className="text-[10px] ml-auto" style={{ color: '#2B3B50' }}>Eagle Eye 2027</span>
+              <span className="text-[10px] font-bold" style={{ color: '#00E599' }}>
+                ONLINE
+              </span>
+              <span className="text-[10px] ml-auto" style={{ color: '#2B3B50' }}>
+                Eagle Eye 2027
+              </span>
             </div>
           </div>
         </div>

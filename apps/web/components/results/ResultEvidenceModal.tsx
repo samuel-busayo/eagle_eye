@@ -5,7 +5,16 @@ import { Modal } from '@/components/shared/Modal';
 import { ReconciliationCard } from './ReconciliationCard';
 import { AuditTimeline } from './AuditTimeline';
 import { SAMPLE_EVIDENCE, ResultEvidenceData } from '@/lib/mock-data';
-import { CheckCircle2, XCircle, FileText, ShieldCheck, MapPin, Clock, Wifi, UserCheck } from 'lucide-react';
+import {
+  CheckCircle2,
+  XCircle,
+  FileText,
+  ShieldCheck,
+  MapPin,
+  Clock,
+  Wifi,
+  UserCheck,
+} from 'lucide-react';
 
 interface ResultEvidenceModalProps {
   isOpen: boolean;
@@ -126,7 +135,9 @@ export function ResultEvidenceModal({
                   <div className="flex items-center gap-1.5 text-[#8B9AB5]">
                     <MapPin size={13} className="text-[#F5B72B]" />
                     <span>GPS:</span>
-                    <strong className="text-[#F3F6FC] font-mono-num">{evidence.gpsCoordinates}</strong>
+                    <strong className="text-[#F3F6FC] font-mono-num">
+                      {evidence.gpsCoordinates}
+                    </strong>
                   </div>
                   <div className="flex items-center gap-1.5 text-[#8B9AB5]">
                     <Clock size={13} className="text-[#F5B72B]" />
@@ -155,7 +166,9 @@ export function ResultEvidenceModal({
                         ) : (
                           <XCircle size={14} className="text-[#EF4444] shrink-0" />
                         )}
-                        <span className={chk.passed ? 'text-[#F3F6FC]' : 'text-[#EF4444] font-semibold'}>
+                        <span
+                          className={chk.passed ? 'text-[#F3F6FC]' : 'text-[#EF4444] font-semibold'}
+                        >
                           {chk.label}
                         </span>
                       </div>
@@ -174,10 +187,7 @@ export function ResultEvidenceModal({
       {/* Tab 2: Reconciliation */}
       {activeTab === 'reconciliation' && (
         <div className="space-y-4">
-          <ReconciliationCard
-            data={evidence.reconciliation}
-            wardName={evidence.wardName}
-          />
+          <ReconciliationCard data={evidence.reconciliation} wardName={evidence.wardName} />
         </div>
       )}
 

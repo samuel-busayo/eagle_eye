@@ -96,9 +96,7 @@ export function CampaignPerformance({
           </div>
 
           <div>
-            <div className="text-xs font-bold text-[#EEF2FA] leading-tight">
-              Readiness Score
-            </div>
+            <div className="text-xs font-bold text-[#EEF2FA] leading-tight">Readiness Score</div>
             <div className="text-[10.5px] font-semibold text-[#00E599] flex items-center gap-1 mt-1">
               <TrendingUp size={12} />
               <span>{data.weeklyGrowth}</span>
@@ -147,9 +145,7 @@ export function CampaignPerformance({
               <span className="text-[#8A9BB8] text-[11px] font-medium">Field Engagement</span>
             </div>
             <div className="flex items-center gap-2 font-mono-num">
-              <span className="font-black text-[#EEF2FA] text-xs">
-                {data.engagementRate.rate}
-              </span>
+              <span className="font-black text-[#EEF2FA] text-xs">{data.engagementRate.rate}</span>
               <span className="text-[9.5px] font-bold text-[#00E599] px-1 py-0.2 rounded bg-[#00E599]/10">
                 {data.engagementRate.change}
               </span>

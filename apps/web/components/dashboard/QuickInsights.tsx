@@ -1,7 +1,15 @@
 'use client';
 
 import React from 'react';
-import { Lightbulb, AlertTriangle, AlertCircle, CheckCircle2, TrendingUp, ChevronRight, Shield } from 'lucide-react';
+import {
+  Lightbulb,
+  AlertTriangle,
+  AlertCircle,
+  CheckCircle2,
+  TrendingUp,
+  ChevronRight,
+  Shield,
+} from 'lucide-react';
 import { QuickInsightItem } from '@/lib/mock-data';
 
 interface QuickInsightsProps {

@@ -53,7 +53,9 @@ export function LgaPerformance({
               <th className="py-2 px-2 text-[8.5px] whitespace-nowrap">LGA Node</th>
               <th className="py-2 px-2 text-[8.5px] whitespace-nowrap">Transmitted</th>
               <th className="py-2 px-2 text-[8.5px] whitespace-nowrap">Units</th>
-              <th className="py-2 px-2 text-[8.5px] text-right whitespace-nowrap">Lead Candidate</th>
+              <th className="py-2 px-2 text-[8.5px] text-right whitespace-nowrap">
+                Lead Candidate
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -98,7 +100,10 @@ export function LgaPerformance({
                           }}
                         />
                       </div>
-                      <span className="font-mono-num text-[11px] font-black" style={{ color: textColor }}>
+                      <span
+                        className="font-mono-num text-[11px] font-black"
+                        style={{ color: textColor }}
+                      >
                         {lga.reportingPct}%
                       </span>
                     </div>

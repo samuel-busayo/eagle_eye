@@ -15,7 +15,14 @@ function classificationBadge(c: string) {
 export default function WardTable({ wards, onDrillDown }: Props) {
   if (!wards?.wards?.length) {
     return (
-      <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--color-text-dim)', fontSize: '0.85rem' }}>
+      <div
+        style={{
+          padding: '2rem',
+          textAlign: 'center',
+          color: 'var(--color-text-dim)',
+          fontSize: '0.85rem',
+        }}
+      >
         {wards ? 'No ward data available' : 'Loading…'}
       </div>
     );
@@ -44,7 +51,14 @@ export default function WardTable({ wards, onDrillDown }: Props) {
               onClick={() => onDrillDown('ward', row.ward.id, row.ward.name)}
               title={`Click to drill into ${row.ward.name}`}
             >
-              <td style={{ color: 'var(--color-text-dim)', fontWeight: 700, fontSize: '0.75rem', width: 28 }}>
+              <td
+                style={{
+                  color: 'var(--color-text-dim)',
+                  fontWeight: 700,
+                  fontSize: '0.75rem',
+                  width: 28,
+                }}
+              >
                 {i + 1}
               </td>
               <td>
@@ -57,12 +71,22 @@ export default function WardTable({ wards, onDrillDown }: Props) {
               <td>
                 {row.leadingParty ? (
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                    <div style={{
-                      width: 8, height: 8, borderRadius: '50%',
-                      background: row.leadingParty.color_hex,
-                      flexShrink: 0,
-                    }} />
-                    <span style={{ fontWeight: 600, fontSize: '0.82rem', color: row.leadingParty.color_hex }}>
+                    <div
+                      style={{
+                        width: 8,
+                        height: 8,
+                        borderRadius: '50%',
+                        background: row.leadingParty.color_hex,
+                        flexShrink: 0,
+                      }}
+                    />
+                    <span
+                      style={{
+                        fontWeight: 600,
+                        fontSize: '0.82rem',
+                        color: row.leadingParty.color_hex,
+                      }}
+                    >
                       {row.leadingParty.short_code}
                     </span>
                   </div>
@@ -80,10 +104,14 @@ export default function WardTable({ wards, onDrillDown }: Props) {
                   <div className="progress-bar" style={{ width: 48 }}>
                     <div className="progress-bar-fill" style={{ width: `${row.reportingPct}%` }} />
                   </div>
-                  <span style={{
-                    fontSize: '0.75rem', fontWeight: 600,
-                    color: row.reportingPct < 25 ? 'var(--color-text-dim)' : 'var(--color-text-muted)',
-                  }}>
+                  <span
+                    style={{
+                      fontSize: '0.75rem',
+                      fontWeight: 600,
+                      color:
+                        row.reportingPct < 25 ? 'var(--color-text-dim)' : 'var(--color-text-muted)',
+                    }}
+                  >
                     {row.reportingPct}%
                   </span>
                 </div>

@@ -11,12 +11,7 @@ interface TopWardsProps {
   className?: string;
 }
 
-export function TopWards({
-  wards,
-  onSelectWard,
-  onViewAll,
-  className = '',
-}: TopWardsProps) {
+export function TopWards({ wards, onSelectWard, onViewAll, className = '' }: TopWardsProps) {
   return (
     <div className={`flex flex-col justify-between h-full select-none ${className}`}>
       {/* Header */}

@@ -9,10 +9,10 @@ interface Props {
 
 // Synthetic approximate centroids for the 5 Abia LGAs
 const LGA_CENTROIDS: Record<string, [number, number]> = {
-  lga_arochukwu:  [5.370, 7.903],
-  lga_bende:      [5.528, 7.632],
+  lga_arochukwu: [5.37, 7.903],
+  lga_bende: [5.528, 7.632],
   lga_isuikwuato: [5.617, 7.484],
-  lga_ohafia:     [5.614, 7.820],
+  lga_ohafia: [5.614, 7.82],
   lga_umunneochi: [5.739, 7.541],
 };
 
@@ -21,10 +21,7 @@ function wardPosition(lgaId: string, index: number, total: number): [number, num
   const base = LGA_CENTROIDS[lgaId] ?? [5.5, 7.7];
   const angle = (index / total) * 2 * Math.PI;
   const radius = 0.07 + (index % 3) * 0.02;
-  return [
-    base[0] + radius * Math.cos(angle),
-    base[1] + radius * Math.sin(angle),
-  ];
+  return [base[0] + radius * Math.cos(angle), base[1] + radius * Math.sin(angle)];
 }
 
 export default function WardMap({ wards, onDrillDown }: Props) {
@@ -48,7 +45,7 @@ export default function WardMap({ wards, onDrillDown }: Props) {
       // Only create map once
       if (!leafletRef.current) {
         const map = L.map(mapRef.current!, {
-          center: [5.55, 7.70],
+          center: [5.55, 7.7],
           zoom: 10,
           zoomControl: true,
           attributionControl: true,
@@ -101,7 +98,7 @@ export default function WardMap({ wards, onDrillDown }: Props) {
                 background:${color};
                 border:2px solid rgba(255,255,255,0.3);
                 box-shadow: 0 0 0 3px ${color}33, 0 2px 6px rgba(0,0,0,0.4);
-                opacity:${0.4 + pct / 100 * 0.6};
+                opacity:${0.4 + (pct / 100) * 0.6};
                 transition: all 0.3s ease;
               "></div>
             </div>

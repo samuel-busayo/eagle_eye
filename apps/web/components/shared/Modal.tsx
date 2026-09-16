@@ -52,9 +52,7 @@ export function Modal({
             <h3 className="text-base font-bold text-[#F3F6FC] tracking-wide flex items-center gap-2">
               {title}
             </h3>
-            {subtitle && (
-              <p className="text-xs text-[#8B9AB5] mt-0.5">{subtitle}</p>
-            )}
+            {subtitle && <p className="text-xs text-[#8B9AB5] mt-0.5">{subtitle}</p>}
           </div>
           <button
             type="button"
@@ -66,9 +64,7 @@ export function Modal({
         </div>
 
         {/* Scrollable Body */}
-        <div className="max-h-[75vh] overflow-y-auto p-6">
-          {children}
-        </div>
+        <div className="max-h-[75vh] overflow-y-auto p-6">{children}</div>
       </div>
     </div>
   );

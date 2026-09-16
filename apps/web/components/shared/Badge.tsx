@@ -43,14 +43,16 @@ export function Badge({ variant, children, icon = true, className = '' }: BadgeP
     case 'resolved':
       styleClass = 'status-pill-green';
       dotColor = 'bg-[#22C55E]';
-      defaultLabel = variant === 'open' ? 'Open' : variant === 'resolved' ? 'Resolved' : 'Reporting';
+      defaultLabel =
+        variant === 'open' ? 'Open' : variant === 'resolved' ? 'Resolved' : 'Reporting';
       break;
     case 'delayed':
     case 'major':
     case 'investigating':
       styleClass = 'status-pill-gold';
       dotColor = 'bg-[#F59E0B]';
-      defaultLabel = variant === 'delayed' ? 'Delayed' : variant === 'major' ? 'Major' : 'Investigating';
+      defaultLabel =
+        variant === 'delayed' ? 'Delayed' : variant === 'major' ? 'Major' : 'Investigating';
       break;
     case 'flagged':
     case 'critical':

@@ -38,7 +38,5 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   // Run middleware on all routes except static assets and API routes
-  matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.png|.*\\.jpg|.*\\.svg|.*\\.ico).*)',
-  ],
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|.*\\.png|.*\\.jpg|.*\\.svg|.*\\.ico).*)'],
 };

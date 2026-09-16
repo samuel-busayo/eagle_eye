@@ -6,11 +6,51 @@ import { INITIAL_LGAS, INITIAL_TOP_WARDS, SAMPLE_EVIDENCE } from '@/lib/mock-dat
 import { ResultEvidenceModal } from '@/components/results/ResultEvidenceModal';
 
 const MOCK_PUS = [
-  { id: 'PU-0234', name: 'Community Primary School, Asaga II', ward: 'Ward 7', lga: 'Ohafia', status: 'flagged', votes: 264, verified: false },
-  { id: 'PU-0187', name: 'Town Hall Bende Central', ward: 'Ward 4', lga: 'Bende', status: 'verified', votes: 312, verified: true },
-  { id: 'PU-0142', name: 'Civic Centre Umuahia', ward: 'Ward 3', lga: 'Umuahia North', status: 'verified', votes: 198, verified: true },
-  { id: 'PU-0098', name: 'Health Centre Arochukwu', ward: 'Ward 12', lga: 'Arochukwu', status: 'delayed', votes: 0, verified: false },
-  { id: 'PU-0312', name: 'Village Square Amaba', ward: 'Ward 2', lga: 'Isuikwuato', status: 'reported', votes: 185, verified: true },
+  {
+    id: 'PU-0234',
+    name: 'Community Primary School, Asaga II',
+    ward: 'Ward 7',
+    lga: 'Ohafia',
+    status: 'flagged',
+    votes: 264,
+    verified: false,
+  },
+  {
+    id: 'PU-0187',
+    name: 'Town Hall Bende Central',
+    ward: 'Ward 4',
+    lga: 'Bende',
+    status: 'verified',
+    votes: 312,
+    verified: true,
+  },
+  {
+    id: 'PU-0142',
+    name: 'Civic Centre Umuahia',
+    ward: 'Ward 3',
+    lga: 'Umuahia North',
+    status: 'verified',
+    votes: 198,
+    verified: true,
+  },
+  {
+    id: 'PU-0098',
+    name: 'Health Centre Arochukwu',
+    ward: 'Ward 12',
+    lga: 'Arochukwu',
+    status: 'delayed',
+    votes: 0,
+    verified: false,
+  },
+  {
+    id: 'PU-0312',
+    name: 'Village Square Amaba',
+    ward: 'Ward 2',
+    lga: 'Isuikwuato',
+    status: 'reported',
+    votes: 185,
+    verified: true,
+  },
 ];
 
 export default function ResultsPage() {
@@ -19,10 +59,11 @@ export default function ResultsPage() {
   const [isEvidenceOpen, setIsEvidenceOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
 
-  const filteredPus = MOCK_PUS.filter((pu) =>
-    pu.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    pu.id.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    pu.lga.toLowerCase().includes(searchTerm.toLowerCase())
+  const filteredPus = MOCK_PUS.filter(
+    (pu) =>
+      pu.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      pu.id.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      pu.lga.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   return (
@@ -31,7 +72,10 @@ export default function ResultsPage() {
       <div className="flex items-center gap-2 text-xs font-semibold text-[#8B9AB5] bg-[#0D1624]/85 backdrop-blur px-4 py-3 rounded-xl border border-[#294362] shadow-[inset_0_1px_rgba(255,255,255,0.03)]">
         <button
           type="button"
-          onClick={() => { setDrillLga(null); setDrillWard(null); }}
+          onClick={() => {
+            setDrillLga(null);
+            setDrillWard(null);
+          }}
           className={`hover:text-[#F5B72B] cursor-pointer ${!drillLga ? 'text-[#F5B72B] font-bold' : ''}`}
         >
           ABIA NORTH (DISTRICT)
@@ -128,25 +172,15 @@ export default function ResultsPage() {
                     onClick={() => setIsEvidenceOpen(true)}
                     className="cursor-pointer hover:bg-[#111B2B]"
                   >
-                    <td className="font-mono-num font-bold text-xs text-[#F5B72B]">
-                      {pu.id}
-                    </td>
-                    <td className="font-semibold text-xs text-[#F3F6FC]">
-                      {pu.name}
-                    </td>
-                    <td className="text-xs text-[#8B9AB5]">
-                      {pu.ward}
-                    </td>
-                    <td className="text-xs text-[#8B9AB5]">
-                      {pu.lga}
-                    </td>
+                    <td className="font-mono-num font-bold text-xs text-[#F5B72B]">{pu.id}</td>
+                    <td className="font-semibold text-xs text-[#F3F6FC]">{pu.name}</td>
+                    <td className="text-xs text-[#8B9AB5]">{pu.ward}</td>
+                    <td className="text-xs text-[#8B9AB5]">{pu.lga}</td>
                     <td className="font-mono-num font-bold text-xs text-[#F3F6FC]">
                       {pu.votes > 0 ? pu.votes.toLocaleString() : '—'}
                     </td>
                     <td>
-                      <span className={`status-pill ${badgeClass}`}>
-                        {label}
-                      </span>
+                      <span className={`status-pill ${badgeClass}`}>{label}</span>
                     </td>
                     <td>
                       <button

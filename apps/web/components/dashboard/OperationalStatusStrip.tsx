@@ -18,16 +18,22 @@ interface OperationalStatusStripProps {
   onKpiClick?: (type: string) => void;
 }
 
-function TrendBadge({ value, type }: { value: string; type: 'danger' | 'success' | 'info' | 'stable' }) {
-  const isUp   = value.startsWith('+');
+function TrendBadge({
+  value,
+  type,
+}: {
+  value: string;
+  type: 'danger' | 'success' | 'info' | 'stable';
+}) {
+  const isUp = value.startsWith('+');
   const isDown = value.startsWith('-');
-  const Icon   = isUp ? TrendingUp : isDown ? TrendingDown : Minus;
+  const Icon = isUp ? TrendingUp : isDown ? TrendingDown : Minus;
 
   const colors = {
-    danger:  { color: '#F87171', bg: 'rgba(239,68,68,0.1)' },
+    danger: { color: '#F87171', bg: 'rgba(239,68,68,0.1)' },
     success: { color: '#4ADE80', bg: 'rgba(34,197,94,0.1)' },
-    info:    { color: '#60A5FA', bg: 'rgba(59,130,246,0.1)' },
-    stable:  { color: '#9CA3AF', bg: 'rgba(255,255,255,0.06)' },
+    info: { color: '#60A5FA', bg: 'rgba(59,130,246,0.1)' },
+    stable: { color: '#9CA3AF', bg: 'rgba(255,255,255,0.06)' },
   };
   const c = colors[type];
 
@@ -127,20 +133,31 @@ export function OperationalStatusStrip({ state, onKpiClick }: OperationalStatusS
             </div>
 
             {/* Eyebrow label */}
-            <div className="text-[10px] font-bold tracking-[0.1em] uppercase mb-1.5" style={{ color: m.iconColor }}>
+            <div
+              className="text-[10px] font-bold tracking-[0.1em] uppercase mb-1.5"
+              style={{ color: m.iconColor }}
+            >
               {m.eyebrow}
             </div>
 
             {/* Giant stat */}
             <div
               className="font-mono-num leading-none"
-              style={{ fontSize: '2rem', fontWeight: 700, letterSpacing: '-0.04em', color: '#F1F5FB' }}
+              style={{
+                fontSize: '2rem',
+                fontWeight: 700,
+                letterSpacing: '-0.04em',
+                color: '#F1F5FB',
+              }}
             >
               {m.value}
             </div>
 
             {/* Subtext */}
-            <div className="mt-auto pt-3 text-[11px]" style={{ color: '#4B5C72', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+            <div
+              className="mt-auto pt-3 text-[11px]"
+              style={{ color: '#4B5C72', borderTop: '1px solid rgba(255,255,255,0.05)' }}
+            >
               {m.sub}
             </div>
           </div>

@@ -38,7 +38,9 @@ export function AttentionRequired({ state }: AttentionRequiredProps) {
       {/* Top accent */}
       <div
         className="absolute top-0 left-0 right-0 h-px"
-        style={{ background: 'linear-gradient(90deg, rgba(239,68,68,0.5) 0%, rgba(239,68,68,0.15) 100%)' }}
+        style={{
+          background: 'linear-gradient(90deg, rgba(239,68,68,0.5) 0%, rgba(239,68,68,0.15) 100%)',
+        }}
       />
 
       <div className="p-3">
@@ -54,7 +56,11 @@ export function AttentionRequired({ state }: AttentionRequiredProps) {
           </div>
           <span
             className="text-[8px] font-bold px-2 py-0.5 rounded-full"
-            style={{ background: 'rgba(239,68,68,0.12)', color: '#F87171', border: '1px solid rgba(239,68,68,0.25)' }}
+            style={{
+              background: 'rgba(239,68,68,0.12)',
+              color: '#F87171',
+              border: '1px solid rgba(239,68,68,0.25)',
+            }}
           >
             {ATTENTION_ITEMS.length} alerts
           </span>
@@ -83,22 +89,20 @@ export function AttentionRequired({ state }: AttentionRequiredProps) {
                 >
                   {item.lga}
                 </div>
-                <div
-                  className="text-[9px] truncate mt-0.5"
-                  style={{ color: '#506080' }}
-                >
+                <div className="text-[9px] truncate mt-0.5" style={{ color: '#506080' }}>
                   {item.issue}
                 </div>
               </div>
               <div className="flex items-center gap-1.5 shrink-0 ml-2">
                 <Clock size={9} style={{ color: '#364E6E' }} />
-                <span
-                  className="text-[8.5px] font-mono font-bold"
-                  style={{ color: '#364E6E' }}
-                >
+                <span className="text-[8.5px] font-mono font-bold" style={{ color: '#364E6E' }}>
                   {item.time}
                 </span>
-                <ArrowRight size={9} style={{ color: '#364E6E' }} className="group-hover:text-[#F5B72B] transition-colors" />
+                <ArrowRight
+                  size={9}
+                  style={{ color: '#364E6E' }}
+                  className="group-hover:text-[#F5B72B] transition-colors"
+                />
               </div>
             </div>
           ))}

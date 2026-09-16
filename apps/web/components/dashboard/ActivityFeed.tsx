@@ -57,23 +57,21 @@ export function ActivityFeed({ events, onViewAll, onEventClick }: ActivityFeedPr
               className="flex items-start gap-2.5 p-2 rounded hover:bg-gradient-to-r hover:from-[#111B2B]/90 hover:to-transparent transition-all cursor-pointer group hover:translate-x-1"
             >
               {/* Icon */}
-              <div className={`w-7 h-7 rounded-full border flex items-center justify-center shrink-0 mt-0.5 shadow-[0_0_10px_rgba(0,0,0,0.2)] ${iconBg}`}>
+              <div
+                className={`w-7 h-7 rounded-full border flex items-center justify-center shrink-0 mt-0.5 shadow-[0_0_10px_rgba(0,0,0,0.2)] ${iconBg}`}
+              >
                 <Icon size={14} />
               </div>
 
               {/* Text info */}
               <div className="flex-1 min-w-0">
                 <div className="flex items-baseline justify-between gap-1">
-                  <div className={`text-xs ${titleColor} truncate`}>
-                    {evt.title}
-                  </div>
+                  <div className={`text-xs ${titleColor} truncate`}>{evt.title}</div>
                   <span className="text-[10px] font-mono-num text-[#53627A] shrink-0">
                     {evt.time}
                   </span>
                 </div>
-                <div className="text-[11px] text-[#8B9AB5] truncate mt-0.5">
-                  {evt.location}
-                </div>
+                <div className="text-[11px] text-[#8B9AB5] truncate mt-0.5">{evt.location}</div>
               </div>
             </div>
           );

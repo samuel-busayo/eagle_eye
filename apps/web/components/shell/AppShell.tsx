@@ -30,10 +30,16 @@ export function AppShell({ children, currentArea = 'ABIA NORTH' }: AppShellProps
 
   if (!mounted || !authorized) {
     return (
-      <div className="min-h-screen flex items-center justify-center" style={{ background: '#060B14' }}>
+      <div
+        className="min-h-screen flex items-center justify-center"
+        style={{ background: '#060B14' }}
+      >
         <div className="flex flex-col items-center gap-3">
           <div className="w-7 h-7 border-2 border-[#F5B72B] border-t-transparent rounded-full animate-spin" />
-          <span className="text-[11px] tracking-widest uppercase font-semibold" style={{ color: '#2B3B50' }}>
+          <span
+            className="text-[11px] tracking-widest uppercase font-semibold"
+            style={{ color: '#2B3B50' }}
+          >
             Initializing command centre…
           </span>
         </div>
@@ -44,10 +50,7 @@ export function AppShell({ children, currentArea = 'ABIA NORTH' }: AppShellProps
   return (
     <div className="app-canvas h-screen flex overflow-hidden" style={{ color: '#F1F5FB' }}>
       {/* Persistent Desktop Sidebar / Slide-over Mobile Drawer */}
-      <Sidebar
-        isOpen={mobileMenuOpen}
-        onClose={() => setMobileMenuOpen(false)}
-      />
+      <Sidebar isOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
 
       {/* Main Content Pane */}
       <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden">

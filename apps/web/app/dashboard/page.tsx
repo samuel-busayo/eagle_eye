@@ -10,10 +10,12 @@ import { OperationalStatusStrip } from '@/components/dashboard/OperationalStatus
 import { LiveMap } from '@/components/dashboard/LiveMap';
 import { LiveOperationsFeed } from '@/components/dashboard/LiveOperationsFeed';
 import { QuickInsights } from '@/components/dashboard/QuickInsights';
+import { SecurityTrendsDeck } from '@/components/dashboard/SecurityTrendsDeck';
+import { RecentIncidents } from '@/components/dashboard/RecentIncidents';
+import { ActiveUserSessions } from '@/components/dashboard/ActiveUserSessions';
 import { ResultsOverview } from '@/components/dashboard/ResultsOverview';
 import { LgaPerformance } from '@/components/dashboard/LgaPerformance';
 import { TopWards } from '@/components/dashboard/TopWards';
-import { RecentIncidents } from '@/components/dashboard/RecentIncidents';
 import { CampaignPerformance } from '@/components/dashboard/CampaignPerformance';
 import { EagleBannerCard } from '@/components/dashboard/EagleBannerCard';
 import { ResultEvidenceModal } from '@/components/results/ResultEvidenceModal';
@@ -62,7 +64,7 @@ export default function DashboardPage() {
     loadBackendData();
   }, [loadBackendData]);
 
-  // Socket.io integration: on real socket event, trigger simulated update and refetch
+  // Socket.io integration
   useResultsSocket(() => {
     demoSimulator.triggerEvent('RESULT_RECEIVED');
     loadBackendData();
@@ -117,8 +119,8 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="space-y-4 md:space-y-5 lg:space-y-6 max-w-[1920px] mx-auto animate-command-fade pb-12 w-full min-w-0">
-      {/* ── ROW 0: Hero Command Directive (Behance SOC Style) ── */}
+    <div className="space-y-5 md:space-y-6 lg:space-y-7 max-w-[1920px] mx-auto animate-command-fade pb-16 w-full min-w-0">
+      {/* ── ROW 0: Hero Command Directive (Sentinel & MyPortal Hero) ── */}
       <MissionBrief
         state={simState}
         onSituationRoom={() => router.push('/dashboard/situation-room')}
@@ -127,15 +129,12 @@ export default function DashboardPage() {
       />
 
       {/* ── ROW 1: 5-Card SOC Metric Strip ── */}
-      <OperationalStatusStrip
-        state={simState}
-        onKpiClick={handleKpiClick}
-      />
+      <OperationalStatusStrip state={simState} onKpiClick={handleKpiClick} />
 
-      {/* ── ROW 2: Command & Control Deck (Map + Feed + Insights) ── */}
+      {/* ── ROW 2: Command & Control Deck (Map + Live Feed + Tactical Advisory) ── */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-4.5">
         {/* Geo Intel Map — dominant 6 cols */}
-        <div className="lg:col-span-6 command-card overflow-hidden min-h-[575px] lg:min-h-[615px]">
+        <div className="lg:col-span-6 command-card overflow-hidden min-h-[560px] lg:min-h-[600px]">
           <LiveMap
             selectedLga={simState.selectedLga}
             onSelectLga={handleSelectLga}
@@ -144,7 +143,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Live Operations Feed — 3 cols */}
-        <div className="lg:col-span-3 command-card p-5 sm:p-6 overflow-hidden flex flex-col justify-between min-h-[575px] lg:min-h-[615px]">
+        <div className="lg:col-span-3 command-card p-5 sm:p-6 overflow-hidden flex flex-col justify-between min-h-[560px] lg:min-h-[600px]">
           <LiveOperationsFeed
             events={simState.activityFeed}
             onViewAll={handleViewAllResults}
@@ -153,7 +152,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Tactical Intel Advisory — 3 cols */}
-        <div className="lg:col-span-3 command-card p-5 sm:p-6 overflow-hidden flex flex-col justify-between min-h-[575px] lg:min-h-[615px]">
+        <div className="lg:col-span-3 command-card p-5 sm:p-6 overflow-hidden flex flex-col justify-between min-h-[560px] lg:min-h-[600px]">
           <QuickInsights
             insights={simState.quickInsights}
             onItemClick={(item) => {
@@ -167,10 +166,25 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* ── ROW 3: Analytics & Collation Deck (Responsive 3 Columns) ── */}
+      {/* ── ROW 3: Incident Management Table (Screenshot 1: Full-Width SOC Table) ── */}
+      <div className="command-card p-5 sm:p-6 min-h-[340px]">
+        <RecentIncidents
+          incidents={simState.incidents}
+          onIncidentClick={handleIncidentClick}
+          onViewAll={() => router.push('/dashboard/incidents')}
+        />
+      </div>
+
+      {/* ── ROW 4: Active User Sessions & Access Control (Screenshot 1: Bottom Row) ── */}
+      <ActiveUserSessions />
+
+      {/* ── ROW 5: Security Trends & Infrastructure Analytics (Screenshot 2) ── */}
+      <SecurityTrendsDeck />
+
+      {/* ── ROW 6: Collation & Ward Performance Decks ── */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-4.5">
-        {/* Vote Distribution (Donut Chart & Breakdown) */}
-        <div className="command-card p-5 sm:p-6 flex flex-col justify-between min-h-[400px]">
+        {/* Vote Distribution */}
+        <div className="command-card p-5 sm:p-6 flex flex-col justify-between min-h-[380px]">
           <ResultsOverview
             candidates={simState.candidates}
             totalVotes={simState.candidates.reduce((acc, c) => acc + c.votes, 0)}
@@ -178,8 +192,8 @@ export default function DashboardPage() {
           />
         </div>
 
-        {/* LGA Node Collation Status Table */}
-        <div className="command-card p-5 sm:p-6 flex flex-col justify-between min-h-[400px]">
+        {/* LGA Node Collation Table */}
+        <div className="command-card p-5 sm:p-6 flex flex-col justify-between min-h-[380px]">
           <LgaPerformance
             lgas={simState.lgas}
             onSelectLga={handleSelectLga}
@@ -188,38 +202,11 @@ export default function DashboardPage() {
         </div>
 
         {/* Submission Velocity Table */}
-        <div className="md:col-span-2 lg:col-span-1 command-card p-5 sm:p-6 flex flex-col justify-between min-h-[400px]">
+        <div className="md:col-span-2 lg:col-span-1 command-card p-5 sm:p-6 flex flex-col justify-between min-h-[380px]">
           <TopWards
             wards={simState.topWards}
             onSelectWard={(wId) => router.push(`/dashboard/results?ward=${wId}`)}
             onViewAll={handleViewAllResults}
-          />
-        </div>
-      </div>
-
-      {/* ── ROW 4: Incident Response & Operational Health (Responsive 3 Columns) ── */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-4.5">
-        {/* Incident Management Table — 12 cols on mobile/tablet, 5 cols on desktop */}
-        <div className="lg:col-span-12 xl:col-span-5 command-card p-5 sm:p-6 flex flex-col justify-between min-h-[325px]">
-          <RecentIncidents
-            incidents={simState.incidents}
-            onIncidentClick={handleIncidentClick}
-            onViewAll={() => router.push('/dashboard/incidents')}
-          />
-        </div>
-
-        {/* Operations Health Index — 6 cols on tablet, 4 cols on desktop */}
-        <div className="lg:col-span-6 xl:col-span-4 command-card p-5 sm:p-6 flex flex-col justify-between min-h-[325px]">
-          <CampaignPerformance
-            data={simState.campaign}
-            onViewAll={() => router.push('/dashboard/campaign')}
-          />
-        </div>
-
-        {/* Eagle Eye Platform Callout — 6 cols on tablet, 3 cols on desktop */}
-        <div className="lg:col-span-6 xl:col-span-3 command-card overflow-hidden min-h-[325px]">
-          <EagleBannerCard
-            onActionClick={() => router.push('/dashboard/situation-room')}
           />
         </div>
       </div>
@@ -232,10 +219,7 @@ export default function DashboardPage() {
       />
 
       {/* ── Scenario Simulator Modal ── */}
-      <DemoControlsModal
-        isOpen={isSimulatorOpen}
-        onClose={() => setIsSimulatorOpen(false)}
-      />
+      <DemoControlsModal isOpen={isSimulatorOpen} onClose={() => setIsSimulatorOpen(false)} />
     </div>
   );
 }

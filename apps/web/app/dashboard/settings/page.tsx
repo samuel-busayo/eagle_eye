@@ -53,7 +53,8 @@ export default function SettingsPage() {
             </h3>
           </div>
           <p className="text-xs text-[#8B9AB5] leading-relaxed">
-            Reset all election results, seed tables, simulated transmissions, and socket updates to initial demonstration state.
+            Reset all election results, seed tables, simulated transmissions, and socket updates to
+            initial demonstration state.
           </p>
           <button
             type="button"

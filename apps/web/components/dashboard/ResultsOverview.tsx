@@ -13,9 +13,9 @@ interface ResultsOverviewProps {
 }
 
 const PARTY_COLORS: Record<string, string> = {
-  APC:  '#00D4FF',
-  PDP:  '#F5B72B',
-  LP:   '#00E599',
+  APC: '#00D4FF',
+  PDP: '#F5B72B',
+  LP: '#00E599',
   NNPP: '#A855F7',
   'Candidate A': '#00D4FF',
   'Candidate B': '#F5B72B',
@@ -29,8 +29,7 @@ export function ResultsOverview({
   onViewResults,
   className = '',
 }: ResultsOverviewProps) {
-  const computedTotal =
-    totalVotes || candidates.reduce((acc, c) => acc + c.votes, 0) || 206587;
+  const computedTotal = totalVotes || candidates.reduce((acc, c) => acc + c.votes, 0) || 206587;
 
   const chartData = candidates.map((c) => ({
     name: c.name,
@@ -41,20 +40,32 @@ export function ResultsOverview({
   return (
     <div className={`flex flex-col justify-between h-full select-none ${className}`}>
       {/* Header — Sentinel card header pattern */}
-      <div className="pb-4 mb-2 shrink-0" style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+      <div
+        className="pb-4 mb-2 shrink-0"
+        style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}
+      >
         <div className="flex items-center justify-between">
           <div>
             {/* Eyebrow */}
             <div className="flex items-center gap-2 mb-1">
-              <div className="w-4 h-4 rounded flex items-center justify-center" style={{ background: 'rgba(0,212,255,0.12)' }}>
+              <div
+                className="w-4 h-4 rounded flex items-center justify-center"
+                style={{ background: 'rgba(0,212,255,0.12)' }}
+              >
                 <div className="w-1.5 h-1.5 rounded-full" style={{ background: '#00D4FF' }} />
               </div>
-              <span className="text-[10px] font-bold tracking-[0.1em] uppercase" style={{ color: '#4B5C72' }}>
+              <span
+                className="text-[10px] font-bold tracking-[0.1em] uppercase"
+                style={{ color: '#4B5C72' }}
+              >
                 Results
               </span>
             </div>
             {/* Title */}
-            <h3 className="font-display font-bold" style={{ fontSize: '1.125rem', color: '#F1F5FB', letterSpacing: '-0.01em' }}>
+            <h3
+              className="font-display font-bold"
+              style={{ fontSize: '1.125rem', color: '#F1F5FB', letterSpacing: '-0.01em' }}
+            >
               Vote distribution
             </h3>
             <p style={{ fontSize: '12px', color: '#6B7A90', marginTop: '2px' }}>
@@ -111,10 +122,16 @@ export function ResultsOverview({
 
           {/* Center text */}
           <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-            <span className="text-[9px] font-bold uppercase tracking-widest" style={{ color: '#4B5C72' }}>
+            <span
+              className="text-[9px] font-bold uppercase tracking-widest"
+              style={{ color: '#4B5C72' }}
+            >
               Total
             </span>
-            <span className="font-mono-num font-black leading-tight" style={{ fontSize: '0.9rem', color: '#F1F5FB' }}>
+            <span
+              className="font-mono-num font-black leading-tight"
+              style={{ fontSize: '0.9rem', color: '#F1F5FB' }}
+            >
               {computedTotal.toLocaleString()}
             </span>
           </div>
@@ -128,9 +145,16 @@ export function ResultsOverview({
               <div
                 key={cand.id}
                 className="flex items-center justify-between p-2 rounded-lg transition-all"
-                style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.04)' }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.045)'; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.025)'; }}
+                style={{
+                  background: 'rgba(255,255,255,0.025)',
+                  border: '1px solid rgba(255,255,255,0.04)',
+                }}
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.045)';
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.025)';
+                }}
               >
                 <div className="flex items-center gap-2 truncate">
                   <span
@@ -156,7 +180,10 @@ export function ResultsOverview({
       </div>
 
       {/* Trend footer */}
-      <div className="pt-3 mt-1 shrink-0 flex items-center justify-between" style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+      <div
+        className="pt-3 mt-1 shrink-0 flex items-center justify-between"
+        style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}
+      >
         <div className="flex items-center gap-2">
           <svg className="w-20 h-4" viewBox="0 0 100 20" fill="none">
             <path
@@ -168,10 +195,15 @@ export function ResultsOverview({
             />
           </svg>
         </div>
-        <div className="flex items-center gap-1.5 text-[11px] font-bold" style={{ color: '#00E599' }}>
+        <div
+          className="flex items-center gap-1.5 text-[11px] font-bold"
+          style={{ color: '#00E599' }}
+        >
           <TrendingUp size={12} />
           <span>+2.4%</span>
-          <span className="font-normal" style={{ color: '#4B5C72' }}>vs. prior update</span>
+          <span className="font-normal" style={{ color: '#4B5C72' }}>
+            vs. prior update
+          </span>
         </div>
       </div>
     </div>

@@ -32,7 +32,9 @@ export default function CampaignPage() {
           <div className="text-2xl font-black text-[#F3F6FC] font-mono-num">
             {data.volunteerActivity.count.toLocaleString()}
           </div>
-          <div className="text-xs text-[#10B981] font-semibold">{data.volunteerActivity.change} this week</div>
+          <div className="text-xs text-[#10B981] font-semibold">
+            {data.volunteerActivity.change} this week
+          </div>
         </div>
 
         <div className="command-card p-4 space-y-1">
@@ -43,7 +45,9 @@ export default function CampaignPage() {
           <div className="text-2xl font-black text-[#F3F6FC] font-mono-num">
             {data.communityReach.count.toLocaleString()}
           </div>
-          <div className="text-xs text-[#10B981] font-semibold">{data.communityReach.change} this week</div>
+          <div className="text-xs text-[#10B981] font-semibold">
+            {data.communityReach.change} this week
+          </div>
         </div>
 
         <div className="command-card p-4 space-y-1">
@@ -54,7 +58,9 @@ export default function CampaignPage() {
           <div className="text-2xl font-black text-[#F3F6FC] font-mono-num">
             {data.engagementRate.rate}
           </div>
-          <div className="text-xs text-[#10B981] font-semibold">{data.engagementRate.change} this week</div>
+          <div className="text-xs text-[#10B981] font-semibold">
+            {data.engagementRate.change} this week
+          </div>
         </div>
       </div>
     </div>

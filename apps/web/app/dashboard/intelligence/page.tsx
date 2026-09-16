@@ -15,7 +15,8 @@ export default function IntelligencePage() {
             </h2>
           </div>
           <p className="text-xs text-[#8B9AB5] mt-0.5">
-            Predictive turnout models, discrepancy anomaly detection, and operational intelligence briefs.
+            Predictive turnout models, discrepancy anomaly detection, and operational intelligence
+            briefs.
           </p>
         </div>
         <span className="status-pill status-pill-gold">AI MODEL v3.4 ACTIVE</span>
@@ -28,10 +29,14 @@ export default function IntelligencePage() {
           </h3>
           <div className="p-3 rounded bg-[#111B2B] border border-[#1D304A] space-y-2 text-xs text-[#F3F6FC] leading-relaxed">
             <p>
-              With <strong>87.4%</strong> of polling units reporting across Abia North, Candidate A maintains a lead of <strong>48.2%</strong> to Candidate B&apos;s <strong>40.1%</strong> (margin: +7,167 votes).
+              With <strong>87.4%</strong> of polling units reporting across Abia North, Candidate A
+              maintains a lead of <strong>48.2%</strong> to Candidate B&apos;s{' '}
+              <strong>40.1%</strong> (margin: +7,167 votes).
             </p>
             <p className="text-[#8B9AB5]">
-              Turnout in Ohafia LGA is tracking 4.2% below pre-election polling baselines. High risk of collation delay identified in Arochukwu Ward 12 due to transmission network degradation.
+              Turnout in Ohafia LGA is tracking 4.2% below pre-election polling baselines. High risk
+              of collation delay identified in Arochukwu Ward 12 due to transmission network
+              degradation.
             </p>
           </div>
         </div>
@@ -46,14 +51,18 @@ export default function IntelligencePage() {
                 <AlertTriangle size={15} />
                 <span className="font-bold">Ohafia Ward 7</span>
               </div>
-              <span className="text-[11px] text-[#8B9AB5]">Discrepancy: 5.84% variance detected</span>
+              <span className="text-[11px] text-[#8B9AB5]">
+                Discrepancy: 5.84% variance detected
+              </span>
             </div>
             <div className="p-2.5 rounded bg-[#111B2B] border border-[#10B981]/40 flex items-center justify-between">
               <div className="flex items-center gap-2 text-[#10B981]">
                 <ShieldCheck size={15} />
                 <span className="font-bold">Bende Ward 3</span>
               </div>
-              <span className="text-[11px] text-[#8B9AB5]">Voter accreditation strictly matched</span>
+              <span className="text-[11px] text-[#8B9AB5]">
+                Voter accreditation strictly matched
+              </span>
             </div>
           </div>
         </div>

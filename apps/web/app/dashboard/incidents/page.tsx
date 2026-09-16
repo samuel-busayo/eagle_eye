@@ -26,7 +26,8 @@ export default function IncidentsPage() {
             </h2>
           </div>
           <p className="text-xs text-[#8B9AB5] mt-0.5">
-            Real-time tracking of transmission bottlenecks, ballot variances, and collation challenges.
+            Real-time tracking of transmission bottlenecks, ballot variances, and collation
+            challenges.
           </p>
         </div>
 
@@ -38,7 +39,9 @@ export default function IncidentsPage() {
               type="button"
               onClick={() => setFilterSeverity(s)}
               className={`px-2.5 py-1 rounded text-[11px] font-bold tracking-wider uppercase transition-colors cursor-pointer ${
-                filterSeverity === s ? 'bg-[#162235] text-[#F5B72B] border border-[#1D304A]' : 'text-[#8B9AB5] hover:text-[#F3F6FC]'
+                filterSeverity === s
+                  ? 'bg-[#162235] text-[#F5B72B] border border-[#1D304A]'
+                  : 'text-[#8B9AB5] hover:text-[#F3F6FC]'
               }`}
             >
               {s}
@@ -70,27 +73,35 @@ export default function IncidentsPage() {
                   onClick={() => setIsEvidenceOpen(true)}
                   className="cursor-pointer hover:bg-[#111B2B]"
                 >
-                  <td className="font-mono-num font-bold text-xs text-[#F5B72B]">
-                    {inc.id}
-                  </td>
-                  <td className="font-semibold text-xs text-[#F3F6FC]">
-                    {inc.type}
-                  </td>
+                  <td className="font-mono-num font-bold text-xs text-[#F5B72B]">{inc.id}</td>
+                  <td className="font-semibold text-xs text-[#F3F6FC]">{inc.type}</td>
                   <td className="text-xs text-[#8B9AB5]">
                     {inc.location} — {inc.description}
                   </td>
-                  <td className="text-xs text-[#8B9AB5]">
-                    {inc.lga}
+                  <td className="text-xs text-[#8B9AB5]">{inc.lga}</td>
+                  <td>
+                    <Badge
+                      variant={
+                        inc.severity === 'Critical'
+                          ? 'critical'
+                          : inc.severity === 'Major'
+                            ? 'major'
+                            : 'minor'
+                      }
+                    />
                   </td>
                   <td>
-                    <Badge variant={inc.severity === 'Critical' ? 'critical' : inc.severity === 'Major' ? 'major' : 'minor'} />
+                    <Badge
+                      variant={
+                        inc.status === 'Open'
+                          ? 'open'
+                          : inc.status === 'Investigating'
+                            ? 'investigating'
+                            : 'monitoring'
+                      }
+                    />
                   </td>
-                  <td>
-                    <Badge variant={inc.status === 'Open' ? 'open' : inc.status === 'Investigating' ? 'investigating' : 'monitoring'} />
-                  </td>
-                  <td className="font-mono-num text-[11px] text-[#53627A]">
-                    {inc.time}
-                  </td>
+                  <td className="font-mono-num text-[11px] text-[#53627A]">{inc.time}</td>
                   <td>
                     <button
                       type="button"
@@ -110,10 +121,7 @@ export default function IncidentsPage() {
         </div>
       </div>
 
-      <ResultEvidenceModal
-        isOpen={isEvidenceOpen}
-        onClose={() => setIsEvidenceOpen(false)}
-      />
+      <ResultEvidenceModal isOpen={isEvidenceOpen} onClose={() => setIsEvidenceOpen(false)} />
     </div>
   );
 }

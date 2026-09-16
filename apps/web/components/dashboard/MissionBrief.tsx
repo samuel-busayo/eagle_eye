@@ -36,7 +36,8 @@ export function MissionBrief({
       <div
         className="absolute top-0 left-0 right-0 h-[1px]"
         style={{
-          background: 'linear-gradient(90deg, transparent 0%, #00D4FF 35%, #F5B72B 65%, transparent 100%)',
+          background:
+            'linear-gradient(90deg, transparent 0%, #00D4FF 35%, #F5B72B 65%, transparent 100%)',
         }}
       />
 
@@ -62,13 +63,19 @@ export function MissionBrief({
             }}
           >
             <span className="pulse-dot-cyan" />
-            <span className="text-[10px] font-bold tracking-[0.14em] uppercase" style={{ color: '#00D4FF' }}>
+            <span
+              className="text-[10px] font-bold tracking-[0.14em] uppercase"
+              style={{ color: '#00D4FF' }}
+            >
               Live · 2027 Election Collation Synced
             </span>
           </div>
 
           {/* Main heading */}
-          <h1 className="font-display font-black leading-tight mb-3" style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)', letterSpacing: '-0.02em' }}>
+          <h1
+            className="font-display font-black leading-tight mb-3"
+            style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)', letterSpacing: '-0.02em' }}
+          >
             <span style={{ color: '#F1F5FB' }}>Campaign operations </span>
             <span
               style={{
@@ -83,19 +90,20 @@ export function MissionBrief({
           </h1>
 
           {/* Subtitle — Sentinel style: 13px, readable, muted */}
-          <p className="mb-6 max-w-xl" style={{ fontSize: '13px', color: '#6B7A90', lineHeight: 1.65 }}>
+          <p
+            className="mb-6 max-w-xl"
+            style={{ fontSize: '13px', color: '#6B7A90', lineHeight: 1.65 }}
+          >
             Real-time election integrity across{' '}
-            <span style={{ color: '#F1F5FB', fontWeight: 600 }}>{totalPUs} monitored polling units</span>{' '}
+            <span style={{ color: '#F1F5FB', fontWeight: 600 }}>
+              {totalPUs} monitored polling units
+            </span>{' '}
             in Abia North. {reportingPUs} units reporting · 98.7% cryptographic verification.
           </p>
 
           {/* Action buttons — Sentinel style */}
           <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={onSituationRoom}
-              className="btn-soc-cyan cursor-pointer"
-            >
+            <button type="button" onClick={onSituationRoom} className="btn-soc-cyan cursor-pointer">
               <Radio size={14} />
               <span>Situation Room</span>
             </button>
@@ -118,8 +126,12 @@ export function MissionBrief({
                 background: 'rgba(245,183,43,0.08)',
                 border: '1px solid rgba(245,183,43,0.2)',
               }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(245,183,43,0.14)'; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(245,183,43,0.08)'; }}
+              onMouseEnter={(e) => {
+                (e.currentTarget as HTMLElement).style.background = 'rgba(245,183,43,0.14)';
+              }}
+              onMouseLeave={(e) => {
+                (e.currentTarget as HTMLElement).style.background = 'rgba(245,183,43,0.08)';
+              }}
             >
               <Zap size={14} className="text-[#F5B72B]" />
               <span>Run Simulator</span>
@@ -138,14 +150,20 @@ export function MissionBrief({
           {/* Score header */}
           <div className="w-full flex items-center justify-between mb-4">
             <div>
-              <div className="text-[10px] font-bold tracking-[0.1em] uppercase" style={{ color: '#4B5C72' }}>
+              <div
+                className="text-[10px] font-bold tracking-[0.1em] uppercase"
+                style={{ color: '#4B5C72' }}
+              >
                 Collation Score
               </div>
               <div className="text-[11px] mt-0.5" style={{ color: '#4B5C72' }}>
                 Updated just now
               </div>
             </div>
-            <div className="flex items-center gap-1 text-[12px] font-bold" style={{ color: '#00E599' }}>
+            <div
+              className="flex items-center gap-1 text-[12px] font-bold"
+              style={{ color: '#00E599' }}
+            >
               <TrendingUp size={13} />
               <span>+2.4%</span>
             </div>
@@ -154,14 +172,27 @@ export function MissionBrief({
           {/* Ring gauge */}
           <div className="relative w-28 h-28 flex items-center justify-center my-1">
             <svg className="w-28 h-28 -rotate-90" viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="7" />
               <circle
-                cx="50" cy="50" r="40" fill="none"
+                cx="50"
+                cy="50"
+                r="40"
+                fill="none"
+                stroke="rgba(255,255,255,0.06)"
+                strokeWidth="7"
+              />
+              <circle
+                cx="50"
+                cy="50"
+                r="40"
+                fill="none"
                 stroke="url(#score-grad)"
                 strokeWidth="7"
                 strokeDasharray={`${(completeness / 100) * 251.2} 251.2`}
                 strokeLinecap="round"
-                style={{ filter: 'drop-shadow(0 0 8px rgba(0,212,255,0.5))', transition: 'stroke-dasharray 1s ease' }}
+                style={{
+                  filter: 'drop-shadow(0 0 8px rgba(0,212,255,0.5))',
+                  transition: 'stroke-dasharray 1s ease',
+                }}
               />
               <defs>
                 <linearGradient id="score-grad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -172,27 +203,43 @@ export function MissionBrief({
               </defs>
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="font-mono-num font-black leading-none" style={{ fontSize: '1.75rem', color: '#F1F5FB' }}>
+              <span
+                className="font-mono-num font-black leading-none"
+                style={{ fontSize: '1.75rem', color: '#F1F5FB' }}
+              >
                 {completeness}
               </span>
-              <span className="text-[9px] font-bold uppercase tracking-widest mt-1" style={{ color: '#4B5C72' }}>
+              <span
+                className="text-[9px] font-bold uppercase tracking-widest mt-1"
+                style={{ color: '#4B5C72' }}
+              >
                 OF 100
               </span>
             </div>
           </div>
 
           {/* 3 micro-metrics */}
-          <div className="w-full grid grid-cols-3 gap-1 mt-4 pt-4 text-center" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+          <div
+            className="w-full grid grid-cols-3 gap-1 mt-4 pt-4 text-center"
+            style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}
+          >
             {[
               { label: 'Monitored', value: totalPUs, color: '#F1F5FB' },
               { label: 'Reporting', value: reportingPUs, color: '#00D4FF' },
               { label: 'Audit pass', value: '98.7%', color: '#00E599' },
             ].map((m, i) => (
-              <div key={i} className={i === 1 ? 'border-x' : ''} style={i === 1 ? { borderColor: 'rgba(255,255,255,0.06)' } : {}}>
+              <div
+                key={i}
+                className={i === 1 ? 'border-x' : ''}
+                style={i === 1 ? { borderColor: 'rgba(255,255,255,0.06)' } : {}}
+              >
                 <div className="font-mono-num text-[13px] font-bold" style={{ color: m.color }}>
                   {m.value}
                 </div>
-                <div className="text-[9.5px] font-medium mt-0.5 uppercase tracking-wide" style={{ color: '#4B5C72' }}>
+                <div
+                  className="text-[9.5px] font-medium mt-0.5 uppercase tracking-wide"
+                  style={{ color: '#4B5C72' }}
+                >
                   {m.label}
                 </div>
               </div>

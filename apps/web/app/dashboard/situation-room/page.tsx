@@ -34,12 +34,8 @@ export default function SituationRoomPage() {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="status-pill status-pill-gold">
-            ● LEVEL 2 HIGH ALERT
-          </span>
-          <span className="text-xs font-mono text-[#8B9AB5]">
-            OPS-SYNC #4029
-          </span>
+          <span className="status-pill status-pill-gold">● LEVEL 2 HIGH ALERT</span>
+          <span className="text-xs font-mono text-[#8B9AB5]">OPS-SYNC #4029</span>
         </div>
       </div>
 
@@ -71,7 +67,9 @@ export default function SituationRoomPage() {
                 >
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-bold text-[#F3F6FC]">{inc.type}</span>
-                    <span className="font-mono text-[10px] text-[#EF4444] font-bold">{inc.severity}</span>
+                    <span className="font-mono text-[10px] text-[#EF4444] font-bold">
+                      {inc.severity}
+                    </span>
                   </div>
                   <div className="text-[11px] text-[#8B9AB5] mt-1">
                     {inc.location} • {inc.lga} ({inc.time})
@@ -105,7 +103,8 @@ export default function SituationRoomPage() {
             </div>
 
             <p className="text-xs text-[#8B9AB5] mb-3">
-              Document AI dual OCR verification, agent cryptographic signatures, and biometric stamps.
+              Document AI dual OCR verification, agent cryptographic signatures, and biometric
+              stamps.
             </p>
 
             <div className="space-y-2">
@@ -215,9 +214,7 @@ export default function SituationRoomPage() {
               EXECUTIVE DESK — STRATEGIC ACTION DIRECTIVE
             </h3>
           </div>
-          <span className="status-pill status-pill-gold">
-            DIRECTOR ACTION REQUIRED
-          </span>
+          <span className="status-pill status-pill-gold">DIRECTOR ACTION REQUIRED</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
@@ -225,11 +222,14 @@ export default function SituationRoomPage() {
             <div className="flex items-start gap-2.5 text-sm text-[#F3F6FC] leading-relaxed">
               <AlertTriangle size={18} className="text-[#F5B72B] shrink-0 mt-0.5" />
               <span>
-                <strong>Ohafia Ward 7 (Asaga/Ohafor)</strong> requires verification following a reconciliation discrepancy of <strong>5.84% (+282 votes)</strong> between field PU submissions and current ward collation sheets.
+                <strong>Ohafia Ward 7 (Asaga/Ohafor)</strong> requires verification following a
+                reconciliation discrepancy of <strong>5.84% (+282 votes)</strong> between field PU
+                submissions and current ward collation sheets.
               </span>
             </div>
             <p className="text-xs text-[#8B9AB5] pl-7">
-              All 12 polling unit EC8A forms are cryptographically logged on the server. Dual OCR match confirms candidate scores. Legal counsel and field operations are on standby.
+              All 12 polling unit EC8A forms are cryptographically logged on the server. Dual OCR
+              match confirms candidate scores. Legal counsel and field operations are on standby.
             </p>
           </div>
 
@@ -248,7 +248,9 @@ export default function SituationRoomPage() {
               className="btn-command-gold text-xs px-4 py-2 flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Send size={13} />
-              <span>{resolvedIncident ? '✓ Directive Dispatched' : 'Dispatch Verification Team'}</span>
+              <span>
+                {resolvedIncident ? '✓ Directive Dispatched' : 'Dispatch Verification Team'}
+              </span>
             </button>
           </div>
         </div>
