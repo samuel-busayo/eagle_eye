@@ -294,38 +294,73 @@ export function Header({ currentArea = 'Abia North', onToggleSidebar }: HeaderPr
             {/* Dropdown */}
             {showUserMenu && (
               <div
-                className="absolute right-0 top-full mt-2 w-52 rounded-xl py-1 z-50 animate-command-fade"
+                className="absolute right-0 top-full mt-2 z-50 animate-command-fade"
                 style={{
-                  background: '#0C1525',
-                  border: '1px solid rgba(255,255,255,0.1)',
-                  boxShadow: '0 16px 48px rgba(0,0,0,0.6)',
+                  background: '#0B1220',
+                  border: '1px solid rgba(255,255,255,0.14)',
+                  boxShadow: '0 20px 60px rgba(0,0,0,0.75)',
+                  borderRadius: '16px',
+                  padding: '10px',
+                  minWidth: '220px',
                 }}
               >
                 <div
-                  className="px-4 py-3"
-                  style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}
+                  style={{
+                    padding: '12px 16px',
+                    borderBottom: '1px solid rgba(255,255,255,0.08)',
+                    marginBottom: '8px',
+                  }}
                 >
-                  <div className="text-[12.5px] font-semibold" style={{ color: '#F1F5FB' }}>
-                    {user?.name}
+                  <div
+                    style={{
+                      fontSize: '13px',
+                      fontWeight: 800,
+                      color: '#F1F5FB',
+                      lineHeight: 1.3,
+                    }}
+                  >
+                    {user?.name || 'Campaign Director'}
                   </div>
-                  <div className="text-[10px] mt-0.5" style={{ color: '#F5B72B' }}>
-                    {user?.role}
+                  <div
+                    style={{
+                      fontSize: '11px',
+                      fontWeight: 700,
+                      color: '#F5B72B',
+                      marginTop: '4px',
+                      fontFamily: "'JetBrains Mono', monospace",
+                    }}
+                  >
+                    {user?.role || 'director'}
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={logout}
-                  className="w-full text-left px-4 py-2.5 text-[12.5px] flex items-center gap-2.5 cursor-pointer transition-colors"
-                  style={{ color: '#EF4444' }}
+                  style={{
+                    width: '100%',
+                    textAlign: 'left',
+                    padding: '10px 16px',
+                    borderRadius: '10px',
+                    fontSize: '13px',
+                    fontWeight: 700,
+                    color: '#EF4444',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '10px',
+                    cursor: 'pointer',
+                    background: 'transparent',
+                    border: 'none',
+                    transition: 'background 0.2s',
+                  }}
                   onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.background = 'rgba(239,68,68,0.06)';
+                    e.currentTarget.style.background = 'rgba(239, 68, 68, 0.12)';
                   }}
                   onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLElement).style.background = 'transparent';
+                    e.currentTarget.style.background = 'transparent';
                   }}
                 >
-                  <LogOut size={13} />
-                  <span className="font-medium">Sign Out</span>
+                  <LogOut size={15} />
+                  <span>Sign Out</span>
                 </button>
               </div>
             )}
