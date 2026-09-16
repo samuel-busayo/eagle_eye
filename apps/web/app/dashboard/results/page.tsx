@@ -26,9 +26,9 @@ export default function ResultsPage() {
   );
 
   return (
-    <div className="space-y-4 max-w-[1720px] mx-auto animate-command-fade">
+    <div className="space-y-5 max-w-[1720px] mx-auto animate-command-fade">
       {/* Breadcrumbs */}
-      <div className="flex items-center gap-2 text-xs font-semibold text-[#8B9AB5] bg-[#0D1624] px-4 py-2 rounded border border-[#1D304A]">
+      <div className="flex items-center gap-2 text-xs font-semibold text-[#8B9AB5] bg-[#0D1624]/85 backdrop-blur px-4 py-3 rounded-xl border border-[#294362] shadow-[inset_0_1px_rgba(255,255,255,0.03)]">
         <button
           type="button"
           onClick={() => { setDrillLga(null); setDrillWard(null); }}
@@ -59,8 +59,8 @@ export default function ResultsPage() {
       </div>
 
       {/* State Filter Chips */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl surface-inset p-3 sm:p-3.5">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="status-pill status-pill-green">● REPORTED: 445</span>
           <span className="status-pill status-pill-blue">● VERIFIED: 412</span>
           <span className="status-pill status-pill-gold">● DELAYED: 38</span>
@@ -68,20 +68,20 @@ export default function ResultsPage() {
         </div>
 
         {/* Search */}
-        <div className="relative w-64">
+        <div className="relative w-full sm:w-64">
           <Search size={14} className="absolute left-3 top-2.5 text-[#53627A]" />
           <input
             type="text"
             placeholder="Search PU, Ward, or LGA…"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 rounded bg-[#0D1624] border border-[#1D304A] text-xs text-[#F3F6FC] placeholder-[#53627A] focus:outline-none focus:border-[#F5B72B]"
+            className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#0D1624] border border-[#294362] text-xs text-[#F3F6FC] placeholder-[#53627A] focus:outline-none focus:border-[#00F0FF]"
           />
         </div>
       </div>
 
       {/* Polling Units Table */}
-      <div className="command-card p-4">
+      <div className="command-card p-4 sm:p-5">
         <div className="flex items-center justify-between mb-3 pb-2 border-b border-[#1D304A]">
           <div className="flex items-center gap-2">
             <FileText size={16} className="text-[#F5B72B]" />

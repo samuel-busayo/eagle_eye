@@ -1,148 +1,173 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { CommandCentreState } from '@/lib/demo-simulator';
-import { Info, AlertTriangle, CheckCircle, Lock, ExternalLink } from 'lucide-react';
+import { AlertTriangle, CheckCircle, Info, Clock, ExternalLink } from 'lucide-react';
 
 interface SituationSummaryProps {
   state: CommandCentreState;
 }
 
+type Filter = 'all' | 'critical' | 'high' | 'medium';
+
+const MOCK_INCIDENTS = [
+  {
+    id: 'INC-4421',
+    title: 'Transmission delay — Ohafia Ward 12',
+    src: 'Ohafia LGA · Ward 12',
+    time: '12s ago',
+    severity: 'critical' as const,
+  },
+  {
+    id: 'INC-4420',
+    title: 'Agent offline — Bende South PU',
+    src: 'Bende LGA · PU 08',
+    time: '47s ago',
+    severity: 'high' as const,
+  },
+  {
+    id: 'INC-4419',
+    title: 'Reconciliation mismatch flagged',
+    src: 'Isuikwuato LGA · Ward 03',
+    time: '1m ago',
+    severity: 'high' as const,
+  },
+  {
+    id: 'INC-4418',
+    title: 'Slow network on Form EC8A upload',
+    src: 'Arochukwu LGA · Ward 07',
+    time: '2m ago',
+    severity: 'medium' as const,
+  },
+];
+
+const SEVERITY_STYLES = {
+  critical: { label: 'CRITICAL', bg: 'rgba(239,68,68,0.12)', color: '#F87171', border: 'rgba(239,68,68,0.25)' },
+  high:     { label: 'HIGH',     bg: 'rgba(245,158,11,0.12)', color: '#FCD34D', border: 'rgba(245,158,11,0.25)' },
+  medium:   { label: 'MEDIUM',   bg: 'rgba(59,130,246,0.12)', color: '#93C5FD', border: 'rgba(59,130,246,0.25)' },
+};
+
 export function SituationSummary({ state }: SituationSummaryProps) {
   const { kpis, candidates } = state;
-  const isEarly = kpis.completeness.pct < 25;
-  const hasCritical = kpis.activeIncidents.critical > 0;
+  const [activeFilter, setActiveFilter] = useState<Filter>('all');
 
-  const leader = [...candidates].sort((a, b) => b.votes - a.votes)[0];
-  const secondPlace = [...candidates].sort((a, b) => b.votes - a.votes)[1];
-
-  let statusColor = '#22C55E';
-  let statusBg = 'rgba(34,197,94,0.08)';
-  let statusBorder = 'rgba(34,197,94,0.2)';
-  let StatusIcon = CheckCircle;
-  let headline = 'Operations Normal';
-  let description = leader
-    ? `${leader.name} maintains a consistent lead. Reporting velocity matches expected models.`
-    : 'All systems operating normally. No major anomalies detected.';
-
-  if (hasCritical) {
-    statusColor = '#EF4444';
-    statusBg = 'rgba(239,68,68,0.1)';
-    statusBorder = 'rgba(239,68,68,0.25)';
-    StatusIcon = AlertTriangle;
-    headline = 'Critical Action Required';
-    description = `${kpis.activeIncidents.critical} critical incidents need immediate field intervention — primarily in Ohafia LGA.`;
-  } else if (isEarly) {
-    statusColor = '#F59E0B';
-    statusBg = 'rgba(245,158,11,0.08)';
-    statusBorder = 'rgba(245,158,11,0.2)';
-    StatusIcon = Info;
-    headline = 'Early Collation Phase';
-    description = 'Less than 25% of polling units have reported. Full statistical projection requires at least 40% coverage.';
-  }
-
-  const bullets = [
-    {
-      color: '#3B82F6',
-      title: 'Reporting Velocity',
-      text: 'Incoming results matching expected cadence for this election hour.',
-    },
-    {
-      color: '#F5B72B',
-      title: 'Arochukwu — Watch',
-      text: 'Slight transmission delay in Ward 12. Network constraints suspected.',
-    },
-    {
-      color: '#22C55E',
-      title: 'Reconciliation',
-      text: `${kpis.completeness.pct}% of ballots reconciled against physical Form EC8A.`,
-    },
-  ];
+  const filtered = activeFilter === 'all'
+    ? MOCK_INCIDENTS
+    : MOCK_INCIDENTS.filter(i => i.severity === activeFilter);
 
   return (
     <div className="flex flex-col h-full">
-      {/* Header */}
-      <div
-        className="flex items-center justify-between pb-3 mb-4 shrink-0"
-        style={{ borderBottom: '1px solid rgba(30,51,82,0.5)' }}
-      >
-        <div>
-          <div className="text-[10px] font-black tracking-[0.14em] uppercase mb-0.5" style={{ color: '#EEF2FA' }}>
-            Situation Summary
+      {/* Card header — Sentinel eyebrow pattern */}
+      <div className="pb-4 mb-1" style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+        <div className="flex items-center justify-between">
+          <div>
+            <div className="flex items-center gap-2 mb-1">
+              <span className="pulse-dot-red" />
+              <span className="text-[10px] font-bold tracking-[0.12em] uppercase" style={{ color: '#4B5C72' }}>
+                Live
+              </span>
+            </div>
+            <h3 className="font-display font-bold" style={{ fontSize: '1.125rem', color: '#F1F5FB', letterSpacing: '-0.01em' }}>
+              Incident feed
+            </h3>
+            <p style={{ fontSize: '12px', color: '#6B7A90', marginTop: '2px' }}>
+              Streaming from {kpis.pollingUnits.reportingCount} active units
+            </p>
           </div>
-          <div className="text-[8.5px] font-semibold tracking-widest uppercase" style={{ color: '#364E6E' }}>
-            Automated Intelligence Brief
+
+          {/* Filter pills */}
+          <div className="flex items-center gap-1.5 flex-wrap justify-end">
+            {(['all', 'critical', 'high', 'medium'] as Filter[]).map(f => (
+              <button
+                key={f}
+                type="button"
+                onClick={() => setActiveFilter(f)}
+                className="px-2.5 py-1 rounded-md text-[11px] font-semibold capitalize cursor-pointer transition-all"
+                style={
+                  activeFilter === f
+                    ? { background: '#00D4FF', color: '#060B14', fontWeight: 700 }
+                    : { background: 'rgba(255,255,255,0.05)', color: '#6B7A90', border: '1px solid rgba(255,255,255,0.07)' }
+                }
+              >
+                {f.charAt(0).toUpperCase() + f.slice(1)}
+              </button>
+            ))}
           </div>
-        </div>
-        <div className="flex items-center gap-1" style={{ color: '#364E6E' }}>
-          <Lock size={9} />
-          <span className="text-[8px] font-bold uppercase tracking-widest">Encrypted</span>
         </div>
       </div>
 
-      {/* Status banner */}
-      <div
-        className="rounded-lg p-3 mb-4 shrink-0"
-        style={{ background: statusBg, border: `1px solid ${statusBorder}` }}
-      >
-        <div className="flex items-center gap-2 mb-1.5">
-          <StatusIcon size={13} style={{ color: statusColor }} />
-          <span className="text-[11px] font-black uppercase tracking-wider" style={{ color: statusColor }}>
-            {headline}
-          </span>
-        </div>
-        <p className="text-[10.5px] leading-relaxed" style={{ color: '#8A9BB8' }}>
-          {description}
-        </p>
-      </div>
-
-      {/* Intelligence bullets */}
-      <div className="space-y-2 flex-1">
-        {bullets.map((b, i) => (
-          <div
-            key={i}
-            className="flex items-start gap-2.5 p-2.5 rounded-md transition-colors"
-            style={{ background: 'rgba(10,18,32,0.6)', border: '1px solid rgba(30,51,82,0.3)' }}
-          >
+      {/* Incident rows — Sentinel feed style */}
+      <div className="flex flex-col gap-2 flex-1">
+        {filtered.map((inc) => {
+          const sev = SEVERITY_STYLES[inc.severity];
+          return (
             <div
-              className="w-1.5 h-1.5 rounded-full mt-1 shrink-0"
-              style={{ background: b.color, boxShadow: `0 0 6px ${b.color}60` }}
-            />
-            <div className="min-w-0">
-              <div className="text-[10px] font-bold mb-0.5 uppercase tracking-wider" style={{ color: '#D4DCEA' }}>
-                {b.title}
-              </div>
-              <div className="text-[9.5px] leading-snug" style={{ color: '#506080' }}>
-                {b.text}
+              key={inc.id}
+              className="flex items-start gap-3 p-3 rounded-xl transition-all cursor-pointer"
+              style={{
+                background: 'rgba(255,255,255,0.025)',
+                border: '1px solid rgba(255,255,255,0.05)',
+              }}
+              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.04)'; }}
+              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.025)'; }}
+            >
+              {/* Severity badge */}
+              <span
+                className="text-[9px] font-black px-2 py-0.5 rounded-md shrink-0 mt-0.5 leading-none"
+                style={{ background: sev.bg, color: sev.color, border: `1px solid ${sev.border}` }}
+              >
+                {sev.label}
+              </span>
+
+              {/* Content */}
+              <div className="min-w-0 flex-1">
+                <div className="text-[12.5px] font-semibold truncate" style={{ color: '#E2E8F0' }}>
+                  {inc.title}
+                </div>
+                <div className="flex items-center gap-2 mt-0.5">
+                  <span className="text-[11px]" style={{ color: '#4B5C72' }}>{inc.src}</span>
+                  <span style={{ color: '#2B3B50' }}>·</span>
+                  <span className="flex items-center gap-1 text-[11px]" style={{ color: '#4B5C72' }}>
+                    <Clock size={10} />
+                    {inc.time}
+                  </span>
+                </div>
               </div>
             </div>
+          );
+        })}
+
+        {filtered.length === 0 && (
+          <div className="flex flex-col items-center justify-center py-8 text-center">
+            <CheckCircle size={24} style={{ color: '#00E599' }} className="mb-2" />
+            <div className="text-[13px] font-semibold" style={{ color: '#F1F5FB' }}>No {activeFilter} incidents</div>
+            <div className="text-[11px] mt-1" style={{ color: '#4B5C72' }}>All clear at this severity level</div>
           </div>
-        ))}
+        )}
       </div>
 
       {/* CTA */}
       <button
-        className="mt-3 w-full py-2 rounded-md flex items-center justify-center gap-1.5 transition-all shrink-0"
+        type="button"
+        className="mt-4 w-full flex items-center justify-center gap-2 py-2.5 rounded-xl transition-all text-[12.5px] font-semibold cursor-pointer"
         style={{
-          background: 'rgba(7,12,22,0.7)',
-          border: '1px solid rgba(40,65,100,0.5)',
-          color: '#8A9BB8',
-          fontSize: '0.6875rem',
-          fontWeight: 700,
-          letterSpacing: '0.1em',
-          textTransform: 'uppercase',
+          background: 'rgba(255,255,255,0.04)',
+          border: '1px solid rgba(255,255,255,0.08)',
+          color: '#6B7A90',
         }}
         onMouseEnter={(e) => {
-          (e.currentTarget as HTMLElement).style.borderColor = 'rgba(245,183,43,0.35)';
+          (e.currentTarget as HTMLElement).style.borderColor = 'rgba(245,183,43,0.3)';
           (e.currentTarget as HTMLElement).style.color = '#F5B72B';
+          (e.currentTarget as HTMLElement).style.background = 'rgba(245,183,43,0.05)';
         }}
         onMouseLeave={(e) => {
-          (e.currentTarget as HTMLElement).style.borderColor = 'rgba(40,65,100,0.5)';
-          (e.currentTarget as HTMLElement).style.color = '#8A9BB8';
+          (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.08)';
+          (e.currentTarget as HTMLElement).style.color = '#6B7A90';
+          (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.04)';
         }}
       >
-        <ExternalLink size={11} />
-        Full Intelligence Report
+        <ExternalLink size={13} />
+        View Full Incident Log
       </button>
     </div>
   );

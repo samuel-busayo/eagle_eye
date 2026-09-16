@@ -44,10 +44,10 @@ export function Modal({
 
       {/* Dialog Box */}
       <div
-        className={`relative w-full ${maxWidth} bg-[#0D1624] border border-[#1D304A] rounded-lg shadow-[0_10px_50px_rgba(0,0,0,0.8)] overflow-hidden z-10 animate-command-fade my-auto`}
+        className={`relative w-full ${maxWidth} bg-[linear-gradient(145deg,#111d31_0%,#090f1c_100%)] border border-[#294362] rounded-2xl shadow-[0_28px_90px_rgba(0,0,0,0.72)] overflow-hidden z-10 animate-command-fade my-auto`}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#1D304A] bg-[#111B2B]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#294362] bg-white/[0.025]">
           <div>
             <h3 className="text-base font-bold text-[#F3F6FC] tracking-wide flex items-center gap-2">
               {title}

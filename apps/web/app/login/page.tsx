@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { login, isAuthenticated } from '@/lib/api';
-import { ShieldCheck, ArrowRight, Lock, Mail, Eye, EyeOff, AlertCircle } from 'lucide-react';
+import { ShieldCheck, ArrowRight, Lock, Mail, Eye, EyeOff, AlertCircle, Radio, ScanLine } from 'lucide-react';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -38,201 +38,40 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen w-screen relative overflow-hidden bg-[#070B12] text-[#F3F6FC] flex flex-col justify-between items-center px-4 py-8 select-none">
-      {/* ── LAYER 1: Background Atmosphere ── */}
-      {/* Upper/Central Warm Gold Glow */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(ellipse 60% 45% at 50% 18%, rgba(245, 183, 43, 0.07) 0%, transparent 65%), radial-gradient(ellipse 45% 35% at 85% 85%, rgba(59, 130, 246, 0.035) 0%, transparent 65%)',
-        }}
-      />
-
-      {/* Subtle Vignette */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(circle at 50% 50%, transparent 40%, rgba(7, 11, 18, 0.85) 100%)',
-        }}
-      />
-
-      {/* ── LAYER 2: Environmental Technical Grid (60px x 60px) ── */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-[0.025]"
-        style={{
-          backgroundImage:
-            'linear-gradient(#F5B72B 1px, transparent 1px), linear-gradient(90deg, #F5B72B 1px, transparent 1px)',
-          backgroundSize: '60px 60px',
-        }}
-      />
-
-      {/* Top Spacer for vertical balance */}
-      <div className="w-full h-2 shrink-0" />
-
-      {/* ── LAYER 3: Centered Authentication Interface ── */}
-      <div className="w-full max-w-[440px] relative z-10 animate-command-fade space-y-6 my-auto">
-        {/* Brand Header */}
-        <div className="text-center space-y-3">
-          {/* Eagle Logo Icon */}
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#111B2B] border border-[#F5B72B]/40 text-[#F5B72B] shadow-[0_0_24px_rgba(245,183,43,0.18)] transition-transform hover:scale-105 duration-300">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#F5B72B" />
-            </svg>
-          </div>
-
-          <div>
-            <div className="flex items-center justify-center gap-2">
-              <h1 className="text-2xl font-black tracking-wider text-[#F3F6FC] leading-none">
-                EAGLE EYE
-              </h1>
-              <span className="text-xs font-bold text-[#F5B72B] px-1.5 py-0.5 rounded bg-[#F5B72B]/10 border border-[#F5B72B]/30 leading-none">
-                2027
-              </span>
-            </div>
-            <p className="text-[10px] uppercase tracking-[0.2em] font-bold text-[#8B9AB5] mt-2">
-              CAMPAIGN INTELLIGENCE & COMMAND CENTRE
-            </p>
-          </div>
+    <main className="min-h-screen bg-[#050812] text-[#F3F6FC] lg:grid lg:grid-cols-[1.15fr_0.85fr]">
+      <section className="relative hidden min-h-screen flex-col justify-between overflow-hidden p-10 lg:flex xl:p-14">
+        <div className="absolute inset-0 bg-cover bg-center opacity-70" style={{ backgroundImage: "url('/eagle_hero.jpg')" }} />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(4,7,15,0.4)_0%,rgba(4,7,15,0.18)_42%,#050812_100%),linear-gradient(0deg,rgba(4,7,15,0.92)_0%,transparent_52%)]" />
+        <div className="absolute inset-0 opacity-30" style={{ backgroundImage: 'linear-gradient(rgba(105,135,170,0.18) 1px, transparent 1px), linear-gradient(90deg, rgba(105,135,170,0.18) 1px, transparent 1px)', backgroundSize: '56px 56px' }} />
+        <div className="relative flex items-center gap-3"><div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#F5B72B]/45 bg-[#F5B72B]/10 text-[#F5B72B] shadow-[0_0_30px_rgba(245,183,43,0.2)]"><ShieldCheck size={22} /></div><div><div className="text-sm font-black tracking-[0.2em] text-white">EAGLE EYE</div><div className="mt-1 text-[9px] font-bold tracking-[0.2em] text-[#F5B72B]">ELECTION INTELLIGENCE SYSTEM</div></div></div>
+        <div className="relative max-w-xl pb-12">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#00F0FF]/35 bg-[#00F0FF]/10 px-3 py-1.5 text-[10px] font-black tracking-[0.15em] text-[#00F0FF]"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#00F0FF]" />LIVE COMMAND ENVIRONMENT</div>
+          <h1 className="font-display text-5xl font-black leading-[0.98] tracking-tight text-white xl:text-6xl">See the signal.<br /><span className="bg-gradient-to-r from-[#F5B72B] via-[#FFD36B] to-[#FFF0BD] bg-clip-text text-transparent">Lead with certainty.</span></h1>
+          <p className="mt-6 max-w-md text-sm leading-7 text-[#B7C3D8]">A single command surface for live results, field intelligence, verification, and campaign decisions.</p>
+          <div className="mt-9 grid max-w-lg grid-cols-3 gap-3">{[['512', 'Polling units'], ['98.7%', 'Audit integrity'], ['Live', 'Operations feed']].map(([value, label]) => <div key={label} className="rounded-xl border border-white/10 bg-[#07101e]/60 p-3.5 backdrop-blur-md"><div className="font-mono-num text-xl font-black text-white">{value}</div><div className="mt-1 text-[9px] font-bold uppercase tracking-[0.12em] text-[#8B9AB5]">{label}</div></div>)}</div>
         </div>
+        <div className="relative flex items-center gap-3 text-[10px] font-bold tracking-[0.14em] text-[#71829E]"><Radio size={13} className="text-[#00E599]" />SECURE SESSION GATEWAY <span className="h-1 w-1 rounded-full bg-[#42516A]" /> ABIA OPERATIONS NODE</div>
+      </section>
 
-        {/* Authentication Card */}
-        <div className="command-card-auth p-6 sm:p-7 space-y-5">
-          {/* Card Header */}
-          <div className="flex items-start justify-between pb-3 border-b border-[#1D304A]/70">
-            <div>
-              <div className="flex items-center gap-2">
-                <ShieldCheck size={16} className="text-[#F5B72B]" />
-                <h2 className="text-xs font-extrabold tracking-widest uppercase text-[#F3F6FC]">
-                  DIRECTOR ACCESS
-                </h2>
-              </div>
-              <p className="text-[11.5px] text-[#8B9AB5] mt-1">
-                Secure access to the Eagle Eye Command Centre
-              </p>
-            </div>
-            <span className="status-pill status-pill-gold text-[9.5px]">
-              AUTH REQUIRED
-            </span>
+      <section className="relative flex min-h-screen items-center justify-center overflow-hidden px-6 py-12 sm:px-10 lg:px-14 xl:px-18">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_15%,rgba(245,183,43,0.1),transparent_30%),radial-gradient(circle_at_0%_90%,rgba(0,240,255,0.07),transparent_34%)]" />
+        <div className="absolute inset-0 opacity-[0.045]" style={{ backgroundImage: 'linear-gradient(#F5B72B 1px, transparent 1px), linear-gradient(90deg, #F5B72B 1px, transparent 1px)', backgroundSize: '42px 42px' }} />
+        <div className="relative w-full max-w-[460px] py-4 sm:py-6">
+          <div className="mb-9 flex items-center justify-between lg:hidden"><div className="flex items-center gap-2.5"><ShieldCheck size={22} className="text-[#F5B72B]" /><span className="text-sm font-black tracking-[0.16em]">EAGLE EYE</span></div><span className="rounded-full border border-[#F5B72B]/30 bg-[#F5B72B]/10 px-2 py-1 text-[9px] font-black tracking-widest text-[#F5B72B]">2027</span></div>
+          <div className="mb-9"><div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#00F0FF]/30 bg-[#00F0FF]/10 text-[#00F0FF] shadow-[0_0_28px_rgba(0,240,255,0.12)]"><ScanLine size={22} /></div><p className="text-[11px] font-black tracking-[0.18em] text-[#F5B72B]">DIRECTOR CONSOLE</p><h2 className="mt-3 font-display text-[2.2rem] font-black leading-[1.05] tracking-[-0.035em] text-white sm:text-[2.55rem]">Welcome back.</h2><p className="mt-4 max-w-md text-[15px] leading-7 text-[#A9B8CF]">Sign in to access the live campaign command centre.</p></div>
+          <div className="rounded-2xl border border-[#365473] bg-[#0A1220]/95 shadow-[0_24px_70px_rgba(0,0,0,0.38),inset_0_1px_rgba(255,255,255,0.05)] ring-1 ring-white/[0.035] backdrop-blur-xl" style={{ padding: '2.25rem', marginTop: '2rem' }}>
+            <div className="mb-8 flex items-center justify-between border-b border-white/10 pb-5"><span className="flex items-center gap-2 text-[11px] font-bold tracking-[0.11em] text-[#A9B8CF]"><span className="h-2 w-2 rounded-full bg-[#00E599]" /> SYSTEM READY</span><span className="text-[10px] font-bold tracking-[0.08em] text-[#64748F]">ACCESS LEVEL 01</span></div>
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <label className="block space-y-2.5"><span className="text-[11px] font-bold tracking-[0.12em] text-[#A9B8CF]">EMAIL ADDRESS</span><span className="relative block"><Mail size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#61718B]" /><input id="director-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" className="command-input h-13 rounded-xl pl-10 text-[15px]" /></span></label>
+              <label className="block space-y-2.5"><span className="text-[11px] font-bold tracking-[0.12em] text-[#A9B8CF]">PASSWORD</span><span className="relative block"><Lock size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#61718B]" /><input id="director-password" type={showPassword ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="current-password" className="command-input h-13 rounded-xl pl-10 pr-11 text-[15px]" /><button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? 'Hide password' : 'Show password'} className="absolute right-3 top-1/2 -translate-y-1/2 rounded p-1 text-[#61718B] transition-colors hover:text-[#F3F6FC]">{showPassword ? <EyeOff size={16} /> : <Eye size={16} />}</button></span></label>
+              {error && <div className="flex items-start gap-2 rounded-xl border border-[#EF4444]/35 bg-[#EF4444]/10 p-3 text-xs leading-5 text-[#FCA5A5]"><AlertCircle size={15} className="mt-0.5 shrink-0" />{error}</div>}
+              <button type="submit" disabled={loading} className="btn-command-gold h-13 w-full rounded-xl text-[13px] shadow-[0_10px_26px_rgba(245,183,43,0.22)] disabled:pointer-events-none disabled:opacity-70">{loading ? 'AUTHENTICATING…' : <><span>ENTER COMMAND CENTRE</span><ArrowRight size={17} /></>}</button>
+            </form>
+            <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-6"><div><div className="text-[10px] font-bold tracking-[0.12em] text-[#64748F]">DEMO CREDENTIALS</div><div className="mt-1.5 font-mono text-[12px] text-[#C5D0E0]">director@demo.com</div></div><button type="button" onClick={handleAutoFill} className="rounded-lg border border-[#F5B72B]/25 bg-[#F5B72B]/10 px-3 py-2 text-[11px] font-bold text-[#F5B72B] transition-colors hover:bg-[#F5B72B]/20">Use demo</button></div>
           </div>
-
-          {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Email Field */}
-            <div className="space-y-1.5">
-              <label
-                htmlFor="director-email"
-                className="block text-[11px] font-bold tracking-wider text-[#8B9AB5] uppercase"
-              >
-                EMAIL ADDRESS
-              </label>
-              <div className="relative">
-                <Mail size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#53627A] pointer-events-none" />
-                <input
-                  id="director-email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email"
-                  required
-                  autoComplete="email"
-                  className="command-input pl-9.5 pr-3 text-xs"
-                />
-              </div>
-            </div>
-
-            {/* Password Field */}
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
-                <label
-                  htmlFor="director-password"
-                  className="block text-[11px] font-bold tracking-wider text-[#8B9AB5] uppercase"
-                >
-                  PASSWORD
-                </label>
-              </div>
-              <div className="relative">
-                <Lock size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#53627A] pointer-events-none" />
-                <input
-                  id="director-password"
-                  type={showPassword ? 'text' : 'password'}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter your password"
-                  required
-                  autoComplete="current-password"
-                  className="command-input pl-9.5 pr-10 text-xs"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded text-[#53627A] hover:text-[#F3F6FC] transition-colors cursor-pointer"
-                >
-                  {showPassword ? <EyeOff size={14} /> : <Eye size={14} />}
-                </button>
-              </div>
-            </div>
-
-            {/* Error Message */}
-            {error && (
-              <div className="p-3 rounded bg-[#EF4444]/15 border border-[#EF4444]/35 text-xs text-[#F87171] flex items-start gap-2 animate-command-fade">
-                <AlertCircle size={15} className="text-[#EF4444] shrink-0 mt-0.5" />
-                <span className="leading-snug">{error}</span>
-              </div>
-            )}
-
-            {/* Submit Button */}
-            <button
-              type="submit"
-              disabled={loading}
-              className="btn-command-gold w-full h-[44px] flex items-center justify-center gap-2 text-xs uppercase tracking-wider font-extrabold cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_4px_24px_rgba(245,183,43,0.35)] active:translate-y-0 active:scale-[0.99] disabled:opacity-70 disabled:pointer-events-none"
-            >
-              {loading ? (
-                <div className="flex items-center gap-2">
-                  <div className="w-4 h-4 border-2 border-[#070B12] border-t-transparent rounded-full animate-spin" />
-                  <span>Authenticating…</span>
-                </div>
-              ) : (
-                <div className="flex items-center gap-1.5">
-                  <span>ACCESS COMMAND CENTRE</span>
-                  <ArrowRight size={14} />
-                </div>
-              )}
-            </button>
-          </form>
-
-          {/* Demo Credentials Hint */}
-          <div className="pt-3 border-t border-[#1D304A]/60 flex items-center justify-between text-[11px] text-[#53627A]">
-            <div>
-              <span className="font-semibold text-[#8B9AB5]">DEMO ACCESS:</span>{' '}
-              <span className="font-mono text-[#8B9AB5]">director@demo.com</span>
-            </div>
-            <button
-              type="button"
-              onClick={handleAutoFill}
-              className="text-[10.5px] font-semibold text-[#F5B72B] hover:underline cursor-pointer"
-            >
-              Fill Credentials
-            </button>
-          </div>
+          <p className="mt-7 text-center text-[10px] font-bold tracking-[0.13em] text-[#52647F]">EAGLE EYE 2027 · AUTHORIZED OPERATIONS PERSONNEL ONLY</p>
         </div>
-
-        {/* Security Language Footer */}
-        <div className="text-center space-y-1">
-          <p className="text-[10px] font-bold tracking-[0.16em] uppercase text-[#53627A]">
-            SECURE COMMAND CENTRE ACCESS • AUTHORISED PERSONNEL ONLY
-          </p>
-        </div>
-      </div>
-
-      {/* ── Viewport Product Identity Footer ── */}
-      <footer className="w-full text-center py-2 relative z-10 shrink-0">
-        <p className="text-[9.5px] font-mono tracking-widest text-[#323D52] uppercase">
-          EAGLE EYE 2027 • REAL-TIME INTELLIGENCE • OPERATIONS • RESULTS
-        </p>
-      </footer>
+      </section>
     </main>
   );
 }

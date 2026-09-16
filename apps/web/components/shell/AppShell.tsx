@@ -20,11 +20,9 @@ export function AppShell({ children, currentArea = 'ABIA NORTH' }: AppShellProps
   useEffect(() => {
     setMounted(true);
     if (!isAuthenticated()) {
-      // Clear the auth cookie so middleware stays in sync
       document.cookie = 'eagle_auth=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax';
       router.replace('/login');
     } else {
-      // Ensure cookie is present (may have been lost due to browser restart)
       document.cookie = `eagle_auth=1; path=/; SameSite=Lax`;
       setAuthorized(true);
     }
@@ -32,11 +30,11 @@ export function AppShell({ children, currentArea = 'ABIA NORTH' }: AppShellProps
 
   if (!mounted || !authorized) {
     return (
-      <div className="min-h-screen bg-[#070B12] flex items-center justify-center text-[#8B9AB5]">
+      <div className="min-h-screen flex items-center justify-center" style={{ background: '#060B14' }}>
         <div className="flex flex-col items-center gap-3">
-          <div className="w-8 h-8 border-2 border-[#F5B72B] border-t-transparent rounded-full animate-spin" />
-          <span className="text-xs tracking-wider uppercase font-semibold text-[#53627A]">
-            Initializing Command Centre…
+          <div className="w-7 h-7 border-2 border-[#F5B72B] border-t-transparent rounded-full animate-spin" />
+          <span className="text-[11px] tracking-widest uppercase font-semibold" style={{ color: '#2B3B50' }}>
+            Initializing command centre…
           </span>
         </div>
       </div>
@@ -44,21 +42,25 @@ export function AppShell({ children, currentArea = 'ABIA NORTH' }: AppShellProps
   }
 
   return (
-    <div className="min-h-screen text-[#EEF2FA] flex overflow-x-hidden" style={{ background: '#04070F' }}>
+    <div className="app-canvas h-screen flex overflow-hidden" style={{ color: '#F1F5FB' }}>
       {/* Persistent Desktop Sidebar / Slide-over Mobile Drawer */}
       <Sidebar
         isOpen={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
       />
 
-      {/* Main Content Pane with proper box-model layout */}
-      <div className="flex-1 flex flex-col min-w-0 w-full overflow-x-hidden">
+      {/* Main Content Pane */}
+      <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
         <Header
           currentArea={currentArea}
           onToggleSidebar={() => setMobileMenuOpen((prev) => !prev)}
         />
-        <main className="flex-1 p-3.5 sm:p-4 md:p-5 lg:p-6 overflow-y-auto overflow-x-hidden min-w-0" style={{ background: 'transparent' }}>
-          {children}
+        <main
+          id="main-scroll-container"
+          className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-3.5 sm:p-5 lg:p-7"
+          style={{ background: 'transparent' }}
+        >
+          <div className="content-frame pb-16">{children}</div>
         </main>
       </div>
     </div>
