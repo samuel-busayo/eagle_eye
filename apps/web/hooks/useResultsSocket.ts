@@ -8,7 +8,7 @@ const WS_URL = process.env.NEXT_PUBLIC_WS_URL ?? 'http://localhost:4000';
  * Connects to the Eagle Eye Socket.io server and calls `onUpdate`
  * whenever a `result:update` event is received.
  */
-export function useResultsSocket(onUpdate: () => void) {
+export function useResultsSocket(onUpdate: (data?: any) => void) {
   const socketRef = useRef<Socket | null>(null);
   const onUpdateRef = useRef(onUpdate);
   onUpdateRef.current = onUpdate;
@@ -26,8 +26,8 @@ export function useResultsSocket(onUpdate: () => void) {
       console.log('[EagleEye] WS connected:', socket.id);
     });
 
-    socket.on('result:update', () => {
-      onUpdateRef.current();
+    socket.on('result:update', (data) => {
+      onUpdateRef.current(data);
     });
 
     socket.on('disconnect', () => {

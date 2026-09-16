@@ -12,6 +12,8 @@ export class SimulatorService {
   private timer: NodeJS.Timeout | null = null;
   private queue: ResultRecordType[][] = []; // batches grouped by PU
 
+  private puMetadata = new Map<string, { name: string; wardName: string; lgaName: string }>();
+
   constructor(
     @InjectRepository(ResultRecord) private resultRepo: Repository<ResultRecord>,
     private readonly eventsGateway: EventsGateway,
@@ -19,7 +21,16 @@ export class SimulatorService {
   ) {}
 
   start() {
+    this.puMetadata = this.seedService.getPuMetadataMap();
     this.buildQueue();
+    if (
+      process.env.SIMULATOR_PAUSED === 'true' ||
+      process.env.SIMULATOR_ENABLED === 'false' ||
+      parseInt(process.env.SIMULATOR_INTERVAL_MS ?? '3000', 10) <= 0
+    ) {
+      this.logger.log(`⏸️ Simulator initialized in paused state — ${this.queue.length} PU batches queued`);
+      return;
+    }
     this.scheduleNext();
     this.logger.log(`🎬 Live-feed simulator started — ${this.queue.length} PU batches queued`);
   }
@@ -27,9 +38,32 @@ export class SimulatorService {
   restart() {
     if (this.timer) clearTimeout(this.timer);
     this.timer = null;
+    this.puMetadata = this.seedService.getPuMetadataMap();
     this.buildQueue();
+    if (
+      process.env.SIMULATOR_PAUSED === 'true' ||
+      process.env.SIMULATOR_ENABLED === 'false' ||
+      parseInt(process.env.SIMULATOR_INTERVAL_MS ?? '3000', 10) <= 0
+    ) {
+      this.logger.log(`⏸️ Simulator restarted in paused state — ${this.queue.length} PU batches queued`);
+      return;
+    }
     this.scheduleNext();
     this.logger.log(`🔄 Simulator restarted — ${this.queue.length} PU batches queued`);
+  }
+
+  pause() {
+    if (this.timer) {
+      clearTimeout(this.timer);
+      this.timer = null;
+    }
+    this.logger.log('⏸️ Simulator paused.');
+  }
+
+  resume() {
+    if (this.timer) return;
+    this.scheduleNext();
+    this.logger.log('▶️ Simulator resumed.');
   }
 
   private buildQueue() {
@@ -58,7 +92,20 @@ export class SimulatorService {
       return;
     }
 
+    if (
+      process.env.SIMULATOR_PAUSED === 'true' ||
+      process.env.SIMULATOR_ENABLED === 'false'
+    ) {
+      this.logger.log('⏸️ Simulator is paused via configuration.');
+      return;
+    }
+
     const intervalMs = parseInt(process.env.SIMULATOR_INTERVAL_MS ?? '3000', 10);
+    if (intervalMs <= 0) {
+      this.logger.log('⏸️ Simulator paused (SIMULATOR_INTERVAL_MS <= 0).');
+      return;
+    }
+
     // Add slight jitter (±20%) so it doesn't feel mechanical
     const jitter = intervalMs * 0.2 * (Math.random() * 2 - 1);
     const delay = Math.max(500, intervalMs + jitter);
@@ -86,12 +133,18 @@ export class SimulatorService {
 
       // Get the ward/lga context for the event payload
       const puId = batch[0].polling_unit_id;
-      // We emit the raw IDs — the client uses them to know what to refetch
+      const meta = this.puMetadata.get(puId);
+      const batchVotes = batch.reduce((sum, r) => sum + r.votes, 0);
+
       this.eventsGateway.emitResultUpdate({
         polling_unit_id: puId,
-        ward_id: '', // filled by gateway from DB lookup if needed; client refetches all
-        lga_id: '',
-      });
+        ward_id: meta?.wardName ?? '',
+        lga_id: meta?.lgaName ?? '',
+        pu_name: meta?.name ?? `PU-${puId.replace('pu_', '')}`,
+        ward_name: meta?.wardName ?? 'Ward',
+        lga_name: meta?.lgaName ?? 'Abia North',
+        votes_count: batchVotes,
+      } as any);
 
       this.logger.debug(`Inserted PU batch: ${puId} (${batch.length} records, ${this.queue.length} remaining)`);
     } catch (err) {

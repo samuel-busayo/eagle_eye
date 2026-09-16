@@ -1,9 +1,18 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Modal } from '@/components/shared/Modal';
 import { demoSimulator, DemoEventType } from '@/lib/demo-simulator';
-import { Zap, AlertTriangle, CheckCircle2, RotateCcw, ShieldCheck, ArrowRight } from 'lucide-react';
+import { resetDemo } from '@/lib/api';
+import {
+  Zap,
+  AlertTriangle,
+  CheckCircle2,
+  RotateCcw,
+  ShieldCheck,
+  ArrowRight,
+  Loader2,
+} from 'lucide-react';
 
 interface DemoControlsModalProps {
   isOpen: boolean;
@@ -11,14 +20,47 @@ interface DemoControlsModalProps {
 }
 
 export function DemoControlsModal({ isOpen, onClose }: DemoControlsModalProps) {
+  const [isResetting, setIsResetting] = useState(false);
+  const [resetSuccess, setResetSuccess] = useState(false);
+
   function handleTrigger(type: DemoEventType) {
     demoSimulator.triggerEvent(type);
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('eagle_demo_event', { detail: type }));
+    }
     onClose();
   }
 
-  function handleReset() {
-    demoSimulator.reset();
-    onClose();
+  async function handleReset() {
+    setIsResetting(true);
+    setResetSuccess(false);
+    try {
+      // 1. Tell NestJS backend to clear all result records from SQLite and restart queue from 0
+      await resetDemo();
+
+      // 2. Reset local simulator mock store
+      demoSimulator.reset();
+
+      // 3. Dispatch global reset event so DashboardPage immediately resets all visual tallies
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('eagle_demo_reset'));
+      }
+
+      setResetSuccess(true);
+      setTimeout(() => {
+        setResetSuccess(false);
+        onClose();
+      }, 700);
+    } catch (err) {
+      console.error('Failed to reset demo baseline:', err);
+      demoSimulator.reset();
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('eagle_demo_reset'));
+      }
+      onClose();
+    } finally {
+      setIsResetting(false);
+    }
   }
 
   return (
@@ -106,16 +148,38 @@ export function DemoControlsModal({ isOpen, onClose }: DemoControlsModalProps) {
           </button>
         </div>
 
-        {/* Reset */}
+        {/* Reset to Baseline */}
         <div className="pt-3 border-t border-[#1D304A] flex justify-between items-center">
-          <span className="text-[11px] text-[#53627A]">Reset simulation to baseline state</span>
+          <div>
+            <span className="text-xs font-bold text-[#EEF2FA]">Return to Baseline</span>
+            <p className="text-[10.5px] text-[#53627A]">Clears all tallied ballots & resets simulation to 0</p>
+          </div>
           <button
             type="button"
+            disabled={isResetting}
             onClick={handleReset}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#162235] hover:bg-[#1D304A] text-xs font-semibold text-[#8B9AB5] hover:text-[#F3F6FC] transition-colors cursor-pointer"
+            className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              resetSuccess
+                ? 'bg-[#00E599]/20 text-[#00E599] border border-[#00E599]/40'
+                : 'bg-[#162235] hover:bg-[#1D304A] text-[#F5B72B] hover:text-[#FFE082] border border-[#F5B72B]/25 hover:border-[#F5B72B]/50'
+            }`}
           >
-            <RotateCcw size={13} />
-            Reset Baseline
+            {isResetting ? (
+              <>
+                <Loader2 size={13} className="animate-spin text-[#F5B72B]" />
+                <span>Resetting...</span>
+              </>
+            ) : resetSuccess ? (
+              <>
+                <CheckCircle2 size={13} className="text-[#00E599]" />
+                <span>Baseline Reset!</span>
+              </>
+            ) : (
+              <>
+                <RotateCcw size={13} />
+                <span>Reset Baseline</span>
+              </>
+            )}
           </button>
         </div>
       </div>

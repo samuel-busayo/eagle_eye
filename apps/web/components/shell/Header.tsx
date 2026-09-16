@@ -101,24 +101,12 @@ export function Header({ currentArea = 'Abia North', onToggleSidebar }: HeaderPr
             <Menu size={15} />
           </button>
 
-          {/* Breadcrumb — Sentinel style */}
-          <nav className="hidden sm:flex items-center gap-1.5 text-[13px]" aria-label="Breadcrumb">
-            <span style={{ color: '#4B5C72' }}>Workspace</span>
-            <ChevronRight size={12} style={{ color: '#2B3B50' }} />
-            <span style={{ color: '#4B5C72' }}>Eagle Eye</span>
-            <ChevronRight size={12} style={{ color: '#2B3B50' }} />
-            <span className="font-semibold" style={{ color: '#F1F5FB' }}>
+          <div className="flex items-center gap-2">
+            <div className="w-2 h-2 rounded-full bg-[#00E599] shadow-[0_0_8px_#00E599]" />
+            <span className="text-[13px] sm:text-[14px] font-black tracking-[0.1em] uppercase text-[#F1F5FB] font-display">
               {currentArea}
             </span>
-          </nav>
-
-          {/* Mobile: just show area name */}
-          <span
-            className="sm:hidden text-[13px] font-semibold truncate"
-            style={{ color: '#F1F5FB' }}
-          >
-            {currentArea}
-          </span>
+          </div>
         </div>
 
         {/* ── CENTER — Search (hidden on mobile) ── */}

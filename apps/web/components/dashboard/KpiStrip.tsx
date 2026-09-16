@@ -11,6 +11,7 @@ import {
   Minus,
 } from 'lucide-react';
 import { CommandCentreState } from '@/lib/demo-simulator';
+import { AnimatedNumber } from '@/components/shared/AnimatedNumber';
 
 interface KpiStripProps {
   state: CommandCentreState;
@@ -101,7 +102,7 @@ export function KpiStrip({ state, onKpiClick }: KpiStripProps) {
       iconBg: 'rgba(239,68,68,0.12)',
       Icon: AlertTriangle,
       eyebrow: 'Active Incidents',
-      stat: kpis.activeIncidents.count,
+      stat: kpis.activeIncidents.count > 0 ? kpis.activeIncidents.count : (kpis.activeIncidents.critical + kpis.activeIncidents.warnings),
       sub: `${kpis.activeIncidents.critical} critical · ${kpis.activeIncidents.warnings} warnings`,
       trend: {
         value: `+${kpis.activeIncidents.critical}`,
@@ -174,7 +175,7 @@ export function KpiStrip({ state, onKpiClick }: KpiStripProps) {
                   color: '#F1F5FB',
                 }}
               >
-                {card.stat}
+                <AnimatedNumber value={card.stat} />
               </div>
             </div>
           </div>

@@ -47,8 +47,7 @@ const NAV_SECTIONS: NavSection[] = [
     title: 'Intelligence',
     items: [
       { name: 'Intelligence', href: '/dashboard/intelligence', icon: Brain },
-      { name: 'Campaign', href: '/dashboard/campaign', icon: Megaphone },
-      { name: 'Sentiment', href: '/dashboard/sentiment', icon: Radio },
+      { name: 'Campaign & Sentiment', href: '/dashboard/campaign', icon: Megaphone },
       { name: 'Resources', href: '/dashboard/resources', icon: Boxes },
     ],
   },
@@ -167,7 +166,9 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
                 <ul>
                   {section.items.map((item) => {
                     const Icon = item.icon;
-                    const isActive = pathname === item.href;
+                    const isActive =
+                      pathname === item.href ||
+                      (item.href === '/dashboard/campaign' && pathname.startsWith('/dashboard/sentiment'));
 
                     return (
                       <li key={item.name}>

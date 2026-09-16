@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { CommandCentreState } from '@/lib/demo-simulator';
-import { Radio, FileText, Zap, TrendingUp, Sparkles } from 'lucide-react';
+import { TrendingUp, Sparkles } from 'lucide-react';
 
 interface MissionBriefProps {
   state: CommandCentreState;
@@ -26,7 +26,7 @@ export function MissionBrief({
 
   return (
     <div
-      className={`relative rounded-2xl overflow-hidden select-none p-6 sm:p-8 flex flex-col justify-center min-h-[280px] ${className}`}
+      className={`relative rounded-2xl overflow-hidden select-none p-6 sm:p-8 flex flex-col justify-center min-h-[200px] ${className}`}
       style={{
         background: 'linear-gradient(135deg, #0C1830 0%, #081226 50%, #06101E 100%)',
         border: '1px solid rgba(255,255,255,0.08)',
@@ -91,7 +91,7 @@ export function MissionBrief({
 
           {/* Subtitle — Sentinel style: 13px, readable, muted */}
           <p
-            className="mb-6 max-w-xl"
+            className="max-w-xl mb-0"
             style={{ fontSize: '13px', color: '#6B7A90', lineHeight: 1.65 }}
           >
             Real-time election integrity across{' '}
@@ -100,43 +100,6 @@ export function MissionBrief({
             </span>{' '}
             in Abia North. {reportingPUs} units reporting · 98.7% cryptographic verification.
           </p>
-
-          {/* Action buttons — Sentinel style */}
-          <div className="flex flex-wrap items-center gap-3">
-            <button type="button" onClick={onSituationRoom} className="btn-soc-cyan cursor-pointer">
-              <Radio size={14} />
-              <span>Situation Room</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={onGenerateReport}
-              className="btn-soc-ghost cursor-pointer"
-            >
-              <FileText size={14} />
-              <span>Generate report</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={onRunSimulator}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-semibold transition-all cursor-pointer"
-              style={{
-                color: '#F5B72B',
-                background: 'rgba(245,183,43,0.08)',
-                border: '1px solid rgba(245,183,43,0.2)',
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.background = 'rgba(245,183,43,0.14)';
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.background = 'rgba(245,183,43,0.08)';
-              }}
-            >
-              <Zap size={14} className="text-[#F5B72B]" />
-              <span>Run Simulator</span>
-            </button>
-          </div>
         </div>
 
         {/* Right: Circular score ring — Sentinel style */}

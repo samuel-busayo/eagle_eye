@@ -83,6 +83,14 @@ class DemoSimulatorStore {
     this.notify();
   }
 
+  public addActivityEvent(event: ActivityEvent) {
+    this.state = {
+      ...this.state,
+      activityFeed: [event, ...this.state.activityFeed.slice(0, 7)],
+    };
+    this.notify();
+  }
+
   public triggerEvent(type: DemoEventType) {
     const now = new Date();
     const timeStr = `${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')}`;

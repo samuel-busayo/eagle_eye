@@ -2,16 +2,24 @@
 
 import React from 'react';
 import { WardReportingItem } from '@/lib/mock-data';
-import { ChevronRight, Zap } from 'lucide-react';
+import { ChevronRight, Zap, Activity } from 'lucide-react';
+import { AnimatedNumber } from '@/components/shared/AnimatedNumber';
 
 interface TopWardsProps {
   wards: WardReportingItem[];
+  recentlyUpdatedWard?: string | null;
   onSelectWard?: (wardId: string) => void;
   onViewAll?: () => void;
   className?: string;
 }
 
-export function TopWards({ wards, onSelectWard, onViewAll, className = '' }: TopWardsProps) {
+export function TopWards({
+  wards,
+  recentlyUpdatedWard,
+  onSelectWard,
+  onViewAll,
+  className = '',
+}: TopWardsProps) {
   return (
     <div className={`flex flex-col justify-between h-full select-none ${className}`}>
       {/* Header */}
@@ -52,40 +60,66 @@ export function TopWards({ wards, onSelectWard, onViewAll, className = '' }: Top
             </tr>
           </thead>
           <tbody>
-            {wards.map((ward) => (
-              <tr
-                key={ward.wardId}
-                onClick={() => onSelectWard?.(ward.wardId)}
-                className="cursor-pointer group hover:bg-[#121A2A] transition-colors"
-              >
-                <td className="py-2 px-2 font-mono-num text-[10.5px] font-bold text-[#506080] group-hover:text-[#00F0FF] transition-colors whitespace-nowrap">
-                  #{ward.rank}
-                </td>
-                <td className="py-2 px-2 font-bold text-xs text-[#EEF2FA] group-hover:text-[#00F0FF] transition-colors whitespace-nowrap">
-                  {ward.wardName}
-                </td>
-                <td className="py-2 px-2 text-xs text-[#8A9BB8] whitespace-nowrap">
-                  {ward.lgaName}
-                </td>
-                <td className="py-2 px-2 text-right whitespace-nowrap">
-                  <div className="flex items-center justify-end gap-2">
-                    <div className="w-14 sm:w-20 h-1.5 rounded-full overflow-hidden bg-[#1E293B]">
-                      <div
-                        className="h-full rounded-full"
-                        style={{
-                          width: `${ward.reportingPct}%`,
-                          background: '#00F0FF',
-                          boxShadow: '0 0 6px rgba(0,240,255,0.7)',
-                        }}
-                      />
+            {wards.map((ward) => {
+              const isRecentlyActive =
+                recentlyUpdatedWard &&
+                (recentlyUpdatedWard.toLowerCase().includes(ward.wardName.toLowerCase()) ||
+                  ward.wardName.toLowerCase().includes(recentlyUpdatedWard.toLowerCase()) ||
+                  ward.wardId === recentlyUpdatedWard);
+
+              return (
+                <tr
+                  key={ward.wardId}
+                  onClick={() => onSelectWard?.(ward.wardId)}
+                  className={`cursor-pointer group transition-all duration-300 ${
+                    isRecentlyActive
+                      ? 'bg-[#00F0FF]/10 shadow-[inset_0_0_12px_rgba(0,240,255,0.2)] border-l-2 border-l-[#00F0FF]'
+                      : 'hover:bg-[#121A2A]'
+                  }`}
+                >
+                  <td className="py-2 px-2 font-mono-num text-[10.5px] font-bold text-[#506080] group-hover:text-[#00F0FF] transition-colors whitespace-nowrap">
+                    #{ward.rank}
+                  </td>
+                  <td className="py-2 px-2 whitespace-nowrap">
+                    <div className="flex items-center gap-1.5">
+                      <span className="font-bold text-xs text-[#EEF2FA] group-hover:text-[#00F0FF] transition-colors">
+                        {ward.wardName}
+                      </span>
+                      {isRecentlyActive && (
+                        <span className="inline-flex items-center gap-0.5 text-[8px] font-black uppercase px-1 py-0.2 rounded bg-[#00F0FF]/20 text-[#00F0FF] border border-[#00F0FF]/30 animate-pulse shrink-0">
+                          <Activity size={8} />
+                          <span>PULSE</span>
+                        </span>
+                      )}
                     </div>
-                    <span className="font-mono-num text-[11px] font-black text-[#00F0FF] w-10 text-right">
-                      {ward.reportingPct}%
-                    </span>
-                  </div>
-                </td>
-              </tr>
-            ))}
+                  </td>
+                  <td className="py-2 px-2 text-xs text-[#8A9BB8] whitespace-nowrap">
+                    {ward.lgaName}
+                  </td>
+                  <td className="py-2 px-2 text-right whitespace-nowrap">
+                    <div className="flex items-center justify-end gap-2">
+                      <div className="w-14 sm:w-20 h-1.5 rounded-full overflow-hidden bg-[#1E293B]">
+                        <div
+                          className="h-full rounded-full"
+                          style={{
+                            width: `${Math.min(100, Math.max(0, ward.reportingPct))}%`,
+                            background: '#00F0FF',
+                            boxShadow: '0 0 6px rgba(0,240,255,0.7)',
+                            transition: 'width 0.8s cubic-bezier(0.16, 1, 0.3, 1)',
+                          }}
+                        />
+                      </div>
+                      <span className="font-mono-num text-[11px] font-black text-[#00F0FF] min-w-[36px] text-right">
+                        <AnimatedNumber
+                          value={`${ward.reportingPct.toFixed(1)}%`}
+                          duration={1000}
+                        />
+                      </span>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>

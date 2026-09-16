@@ -2,10 +2,12 @@
 
 import React from 'react';
 import { LgaPerformanceItem } from '@/lib/mock-data';
-import { ChevronRight, TrendingUp, TrendingDown, Network } from 'lucide-react';
+import { ChevronRight, TrendingUp, TrendingDown, Network, Activity } from 'lucide-react';
+import { AnimatedNumber } from '@/components/shared/AnimatedNumber';
 
 interface LgaPerformanceProps {
   lgas: LgaPerformanceItem[];
+  recentlyUpdatedLga?: string | null;
   onSelectLga?: (lgaId: string) => void;
   onViewAll?: () => void;
   className?: string;
@@ -13,6 +15,7 @@ interface LgaPerformanceProps {
 
 export function LgaPerformance({
   lgas,
+  recentlyUpdatedLga,
   onSelectLga,
   onViewAll,
   className = '',
@@ -60,32 +63,51 @@ export function LgaPerformance({
           </thead>
           <tbody>
             {lgas.map((lga) => {
-              const isAlert = lga.status === 'critical';
+              const isRecentlyActive =
+                recentlyUpdatedLga &&
+                (recentlyUpdatedLga.toLowerCase().includes(lga.name.toLowerCase()) ||
+                  lga.name.toLowerCase().includes(recentlyUpdatedLga.toLowerCase()));
+
+              const isAlert = lga.status === 'critical' && lga.reportingPct > 0;
               const isWarning = lga.status === 'warning';
               const dotColor = isAlert ? '#FF4D6D' : isWarning ? '#F5B72B' : '#00E599';
               const textColor = isAlert ? '#FF4D6D' : isWarning ? '#FBB14B' : '#00E599';
 
               // Clean candidate name e.g. "Candidate A" -> "Cand. A"
-              const match = lga.leadCandidate.match(/^(.*?)(?:\s*\((.*?)\))?$/);
+              const match = (lga.leadCandidate || '').match(/^(.*?)(?:\s*\((.*?)\))?$/);
               const rawName = match ? match[1] : lga.leadCandidate;
-              const displayCand = rawName.replace('Candidate ', 'Cand. ');
-              const partyCode = match && match[2] ? match[2] : null;
+              const displayCand = (rawName || 'Awaiting Collation').replace('Candidate ', 'Cand. ');
+              const partyCode = match && match[2] ? match[2] : lga.leadPartyCode || null;
+
+              const reportedCount = lga.reportingPUs ?? Math.round((lga.reportingPct / 100) * lga.totalPUs);
 
               return (
                 <tr
                   key={lga.id}
                   onClick={() => onSelectLga?.(lga.id)}
-                  className="cursor-pointer group hover:bg-[#121A2A] transition-colors"
+                  className={`cursor-pointer group transition-all duration-300 ${
+                    isRecentlyActive
+                      ? 'bg-[#00F0FF]/10 shadow-[inset_0_0_12px_rgba(0,240,255,0.2)] border-l-2 border-l-[#00F0FF]'
+                      : 'hover:bg-[#121A2A]'
+                  }`}
                 >
                   <td className="py-2 px-2 whitespace-nowrap">
                     <div className="flex items-center gap-2">
                       <div
-                        className="w-2 h-2 rounded-full shrink-0"
+                        className={`w-2 h-2 rounded-full shrink-0 transition-colors ${
+                          isRecentlyActive ? 'animate-ping' : ''
+                        }`}
                         style={{ background: dotColor, boxShadow: `0 0 6px ${dotColor}` }}
                       />
                       <span className="font-bold text-xs text-[#EEF2FA] group-hover:text-[#00F0FF] transition-colors">
                         {lga.name}
                       </span>
+                      {isRecentlyActive && (
+                        <span className="inline-flex items-center gap-0.5 text-[8px] font-black uppercase px-1 py-0.2 rounded bg-[#00F0FF]/20 text-[#00F0FF] border border-[#00F0FF]/30 animate-pulse shrink-0">
+                          <Activity size={8} />
+                          <span>LIVE</span>
+                        </span>
+                      )}
                     </div>
                   </td>
                   <td className="py-2 px-2 whitespace-nowrap">
@@ -94,22 +116,29 @@ export function LgaPerformance({
                         <div
                           className="h-full rounded-full"
                           style={{
-                            width: `${lga.reportingPct}%`,
+                            width: `${Math.min(100, Math.max(0, lga.reportingPct))}%`,
                             background: dotColor,
                             boxShadow: `0 0 6px ${dotColor}80`,
+                            transition: 'width 0.8s cubic-bezier(0.16, 1, 0.3, 1)',
                           }}
                         />
                       </div>
                       <span
-                        className="font-mono-num text-[11px] font-black"
+                        className="font-mono-num text-[11px] font-black min-w-[36px]"
                         style={{ color: textColor }}
                       >
-                        {lga.reportingPct}%
+                        <AnimatedNumber
+                          value={`${lga.reportingPct.toFixed(1)}%`}
+                          duration={1000}
+                        />
                       </span>
                     </div>
                   </td>
-                  <td className="py-2 px-2 font-mono-num text-xs text-[#8A9BB8] whitespace-nowrap">
-                    {lga.totalPUs}
+                  <td className="py-2 px-2 font-mono-num text-xs whitespace-nowrap">
+                    <span className="text-[#EEF2FA] font-bold">
+                      <AnimatedNumber value={reportedCount} duration={1000} />
+                    </span>
+                    <span className="text-[#506080]"> / {lga.totalPUs}</span>
                   </td>
                   <td className="py-2 px-2 text-right whitespace-nowrap">
                     <div className="flex items-center justify-end gap-1.5">
@@ -119,13 +148,20 @@ export function LgaPerformance({
                         <TrendingUp size={11} className="text-[#00E599] shrink-0" />
                       )}
                       <span
-                        className="text-xs font-bold text-[#EEF2FA] whitespace-nowrap"
+                        className="text-xs font-bold text-[#EEF2FA] whitespace-nowrap truncate max-w-[85px] sm:max-w-none"
                         title={lga.leadCandidate}
                       >
                         {displayCand}
                       </span>
                       {partyCode && (
-                        <span className="text-[8px] font-black uppercase px-1 py-0.2 rounded bg-white/10 text-[#8A9BB8] shrink-0">
+                        <span
+                          className="text-[8px] font-black uppercase px-1 py-0.2 rounded shrink-0 border"
+                          style={{
+                            background: `${lga.leadPartyColor || '#3B82F6'}20`,
+                            color: lga.leadPartyColor || '#3B82F6',
+                            borderColor: `${lga.leadPartyColor || '#3B82F6'}40`,
+                          }}
+                        >
                           {partyCode}
                         </span>
                       )}

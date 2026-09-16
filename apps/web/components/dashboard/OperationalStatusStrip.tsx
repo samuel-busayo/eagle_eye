@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { CommandCentreState } from '@/lib/demo-simulator';
+import { AnimatedNumber } from '@/components/shared/AnimatedNumber';
 import {
   AlertOctagon,
   FileCheck,
@@ -61,7 +62,7 @@ export function OperationalStatusStrip({ state, onKpiClick }: OperationalStatusS
       iconBg: 'rgba(239,68,68,0.12)',
       Icon: AlertOctagon,
       eyebrow: 'Active Exceptions',
-      value: `${kpis.activeIncidents.count}`,
+      value: `${kpis.activeIncidents.count > 0 ? kpis.activeIncidents.count : (kpis.activeIncidents.critical + kpis.activeIncidents.warnings)}`,
       sub: `${kpis.activeIncidents.critical} critical · ${kpis.activeIncidents.warnings} warnings`,
       trend: { value: `+${kpis.activeIncidents.critical}`, type: 'danger' as const },
     },
@@ -150,7 +151,7 @@ export function OperationalStatusStrip({ state, onKpiClick }: OperationalStatusS
                 color: '#F1F5FB',
               }}
             >
-              {m.value}
+              <AnimatedNumber value={m.value} />
             </div>
 
             {/* Subtext */}

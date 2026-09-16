@@ -54,4 +54,22 @@ export class SeedService {
   getResultsFixture() {
     return this.loadFixture().resultRecords;
   }
+
+  getPuMetadataMap(): Map<string, { name: string; wardName: string; lgaName: string }> {
+    const fixture = this.loadFixture();
+    const lgaMap = new Map(fixture.lgas.map((l) => [l.id, l.name]));
+    const wardMap = new Map(
+      fixture.wards.map((w) => [w.id, { name: w.name, lgaName: lgaMap.get(w.lga_id) || 'Abia North' }]),
+    );
+    const puMap = new Map<string, { name: string; wardName: string; lgaName: string }>();
+    fixture.pollingUnits.forEach((p) => {
+      const wardInfo = wardMap.get(p.ward_id);
+      puMap.set(p.id, {
+        name: p.name,
+        wardName: wardInfo?.name || 'Ward',
+        lgaName: wardInfo?.lgaName || 'Abia North',
+      });
+    });
+    return puMap;
+  }
 }

@@ -10,4 +10,16 @@ export class DemoController {
   reset() {
     return this.demoService.reset();
   }
+
+  /** Pauses the live-feed simulator */
+  @Post('pause')
+  pause() {
+    return this.demoService.pause();
+  }
+
+  /** Resumes the live-feed simulator */
+  @Post('resume')
+  resume() {
+    return this.demoService.resume();
+  }
 }

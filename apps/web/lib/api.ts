@@ -10,7 +10,9 @@ function getToken(): string | null {
   return localStorage.getItem('eagle_token');
 }
 
-async function apiFetch<T>(path: string): Promise<T> {
+let isRefreshing = false;
+
+async function apiFetch<T>(path: string, retry = true): Promise<T> {
   const token = getToken();
   const res = await fetch(`${API_URL}${path}`, {
     headers: {
@@ -18,9 +20,40 @@ async function apiFetch<T>(path: string): Promise<T> {
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
   });
+
   if (!res.ok) {
     if (res.status === 401) {
-      if (typeof window !== 'undefined') window.location.href = '/login';
+      // Attempt silent re-authentication with demo credentials if using the demo account
+      if (retry && typeof window !== 'undefined' && !isRefreshing) {
+        isRefreshing = true;
+        try {
+          const user = getUser();
+          if (user?.email === 'director@demo.com') {
+            const loginRes = await fetch(`${API_URL}/auth/login`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email: 'director@demo.com', password: 'Eagle2027!' }),
+            });
+            if (loginRes.ok) {
+              const data = await loginRes.json();
+              localStorage.setItem('eagle_token', data.access_token);
+              localStorage.setItem('eagle_user', JSON.stringify(data.user));
+              document.cookie = `eagle_auth=1; path=/; SameSite=Lax`;
+              isRefreshing = false;
+              return apiFetch<T>(path, false);
+            }
+          }
+        } catch {
+          // Fall through to logout if refresh fails
+        } finally {
+          isRefreshing = false;
+        }
+      }
+
+      // If unauthenticated or token expired, wipe credentials cleanly before redirecting to break any loop
+      if (typeof window !== 'undefined') {
+        logout();
+      }
     }
     throw new Error(`API error ${res.status}: ${path}`);
   }
