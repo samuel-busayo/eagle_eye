@@ -106,13 +106,13 @@ export default function WardMap({ wards, onDrillDown }: Props) {
         });
 
         const popupContent = `
-          <div style="font-family:Inter,sans-serif;padding:4px;min-width:160px">
-            <div style="font-weight:700;font-size:13px;margin-bottom:4px">${row.ward.name}</div>
-            <div style="color:#6b7faa;font-size:11px;margin-bottom:6px">${row.lga?.name ?? ''}</div>
-            ${row.leadingParty ? `<div style="color:${color};font-weight:600;font-size:12px">▲ ${row.leadingParty.short_code} leads</div>` : ''}
-            ${row.margin > 0 ? `<div style="font-size:11px;color:#aaa">Margin: +${row.margin.toLocaleString()}</div>` : ''}
-            <div style="font-size:11px;color:#aaa">${pct}% reporting</div>
-            <div style="font-size:10px;margin-top:4px;color:#666;text-transform:uppercase;letter-spacing:0.05em">${row.ward.baseline_classification}</div>
+          <div style="font-family:Inter,sans-serif;padding:12px 14px;min-width:180px;line-height:1.4">
+            <div style="font-weight:800;font-size:13px;margin-bottom:4px;color:#F1F5FB">${row.ward.name}</div>
+            <div style="color:#8A9BB8;font-size:11px;margin-bottom:8px">${row.lga?.name ?? ''}</div>
+            ${row.leadingParty ? `<div style="color:${color};font-weight:700;font-size:12px;margin-bottom:4px">▲ ${row.leadingParty.short_code} leads</div>` : ''}
+            ${row.margin > 0 ? `<div style="font-size:11px;color:#CBD5E1;margin-bottom:2px">Margin: +${row.margin.toLocaleString()}</div>` : ''}
+            <div style="font-size:11px;color:#CBD5E1;margin-bottom:6px">${pct}% reporting</div>
+            <div style="font-size:9.5px;font-weight:700;color:#F5B72B;text-transform:uppercase;letter-spacing:0.08em;background:rgba(245,183,43,0.1);padding:3px 8px;border-radius:4px;display:inline-block">${row.ward.baseline_classification}</div>
           </div>
         `;
 

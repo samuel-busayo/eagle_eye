@@ -26,46 +26,51 @@ export function MissionBrief({
 
   return (
     <div
-      className={`relative rounded-2xl overflow-hidden select-none p-6 sm:p-7 lg:p-8 flex flex-col justify-center ${className}`}
+      className={`relative rounded-2xl overflow-hidden select-none flex flex-col justify-center ${className}`}
       style={{
         background: 'linear-gradient(135deg, #0C1830 0%, #081226 50%, #06101E 100%)',
         border: '1px solid rgba(255,255,255,0.16)',
+        boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4), 0 0 24px rgba(0, 212, 255, 0.04)',
+        padding: 'clamp(28px, 3.5vw, 40px) clamp(24px, 3.8vw, 44px)',
       }}
     >
       {/* Top hairline accent */}
       <div
-        className="absolute top-0 left-0 right-0 h-[1px]"
+        className="absolute top-0 left-0 right-0 h-[1.5px]"
         style={{
           background:
-            'linear-gradient(90deg, transparent 0%, #00D4FF 35%, #F5B72B 65%, transparent 100%)',
+            'linear-gradient(90deg, transparent 0%, #00D4FF 30%, #F5B72B 70%, transparent 100%)',
+          opacity: 0.9,
         }}
       />
 
       {/* Ambient glows */}
       <div
         className="absolute -top-24 -left-16 w-72 h-72 rounded-full pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(0,212,255,0.06) 0%, transparent 70%)' }}
+        style={{ background: 'radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%)' }}
       />
       <div
         className="absolute -bottom-20 right-0 w-64 h-64 rounded-full pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(245,183,43,0.05) 0%, transparent 70%)' }}
+        style={{ background: 'radial-gradient(circle, rgba(245,183,43,0.06) 0%, transparent 70%)' }}
       />
 
-      <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 sm:gap-8">
+      <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 lg:gap-12">
         {/* Left: Main heading area */}
         <div className="flex-1 min-w-0">
-          {/* Live eyebrow pill with comfortable margins */}
+          {/* Live eyebrow pill with comfortable margins and soft 8px radius */}
           <div
-            className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full mb-4.5"
+            className="inline-flex items-center gap-2.5 mb-4"
             style={{
-              background: 'rgba(0,212,255,0.12)',
-              border: '1px solid rgba(0,212,255,0.4)',
+              background: 'rgba(0,212,255,0.1)',
+              border: '1px solid rgba(0,212,255,0.35)',
+              borderRadius: '8px',
+              padding: '8px 18px',
             }}
           >
             <span className="pulse-dot-cyan" />
             <span
-              className="text-xs font-bold tracking-[0.14em] uppercase leading-none"
-              style={{ color: '#00D4FF' }}
+              className="text-[12px] font-bold tracking-[0.14em] uppercase"
+              style={{ color: '#00D4FF', lineHeight: 1.4 }}
             >
               Live · 2027 Election Collation Synced
             </span>
@@ -73,8 +78,12 @@ export function MissionBrief({
 
           {/* Main heading */}
           <h1
-            className="font-display font-black leading-tight mb-3"
-            style={{ fontSize: 'clamp(1.7rem, 3vw, 2.25rem)', letterSpacing: '-0.025em' }}
+            className="font-display font-black mb-3.5"
+            style={{
+              fontSize: 'clamp(1.75rem, 3.2vw, 2.35rem)',
+              letterSpacing: '-0.025em',
+              lineHeight: 1.22,
+            }}
           >
             <span style={{ color: '#F1F5FB' }}>Campaign operations </span>
             <span
@@ -91,8 +100,8 @@ export function MissionBrief({
 
           {/* Subtitle */}
           <p
-            className="max-w-2xl mb-0 text-[13px] sm:text-[13.5px] text-[#8A9BB8]"
-            style={{ lineHeight: 1.6 }}
+            className="max-w-2xl mb-0 text-[13.5px] sm:text-[14px] text-[#94A3B8]"
+            style={{ lineHeight: 1.65 }}
           >
             Real-time election integrity across{' '}
             <span style={{ color: '#F1F5FB', fontWeight: 600 }}>
@@ -104,27 +113,35 @@ export function MissionBrief({
 
         {/* Right: Circular score ring card */}
         <div
-          className="flex flex-col items-center p-6 rounded-2xl shrink-0 w-full lg:w-auto lg:min-w-[295px]"
+          className="flex flex-col items-center rounded-2xl shrink-0 w-full lg:w-auto lg:min-w-[310px]"
           style={{
-            background: 'rgba(255,255,255,0.025)',
-            border: '1px solid rgba(255,255,255,0.07)',
+            background: 'rgba(255,255,255,0.03)',
+            border: '1px solid rgba(255,255,255,0.1)',
+            borderRadius: '16px',
+            padding: '24px 28px',
           }}
         >
           {/* Score header */}
-          <div className="w-full flex items-center justify-between mb-3">
+          <div className="w-full flex items-center justify-between mb-4">
             <div>
               <div
-                className="text-[11px] font-bold tracking-[0.1em] uppercase text-[#8A9BB8]"
+                className="text-[11.5px] font-bold tracking-[0.1em] uppercase text-[#94A3B8]"
               >
                 Transmission Coverage
               </div>
-              <div className="text-[11px] text-[#4B5C72] mt-1">
+              <div className="text-[11px] text-[#64748B] mt-1">
                 Updated just now
               </div>
             </div>
             <div
-              className="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-md shrink-0"
-              style={{ color: '#00E599', background: 'rgba(0,229,153,0.1)' }}
+              className="inline-flex items-center gap-1.5 text-[11.5px] font-bold shrink-0"
+              style={{
+                color: '#00E599',
+                background: 'rgba(0,229,153,0.12)',
+                border: '1px solid rgba(0,229,153,0.25)',
+                borderRadius: '8px',
+                padding: '5px 12px',
+              }}
             >
               <TrendingUp size={12} />
               <span>+2.4%</span>
@@ -132,15 +149,18 @@ export function MissionBrief({
           </div>
 
           {/* Ring gauge */}
-          <div className="relative w-20 h-20 flex items-center justify-center my-1">
-            <svg className="w-20 h-20 -rotate-90" viewBox="0 0 100 100">
+          <div
+            className="relative flex items-center justify-center my-2.5 select-none shrink-0"
+            style={{ width: '112px', height: '112px' }}
+          >
+            <svg width="112" height="112" viewBox="0 0 100 100" className="-rotate-90">
               <circle
                 cx="50"
                 cy="50"
                 r="38"
                 fill="none"
                 stroke="rgba(255,255,255,0.06)"
-                strokeWidth="7"
+                strokeWidth="6.5"
               />
               <circle
                 cx="50"
@@ -148,12 +168,12 @@ export function MissionBrief({
                 r="38"
                 fill="none"
                 stroke="url(#score-grad)"
-                strokeWidth="7"
-                strokeDasharray={`${(completeness / 100) * 238.7} 238.7`}
+                strokeWidth="6.5"
+                strokeDasharray={`${(completeness / 100) * 238.76} 238.76`}
                 strokeLinecap="round"
                 style={{
-                  filter: 'drop-shadow(0 0 6px rgba(0,212,255,0.4))',
-                  transition: 'stroke-dasharray 1s ease',
+                  filter: 'drop-shadow(0 0 6px rgba(0,212,255,0.45))',
+                  transition: 'stroke-dasharray 1s cubic-bezier(0.4, 0, 0.2, 1)',
                 }}
               />
               <defs>
@@ -164,24 +184,25 @@ export function MissionBrief({
                 </linearGradient>
               </defs>
             </svg>
-            <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span
-                className="font-mono-num font-black leading-none text-xl text-[#F1F5FB]"
-              >
-                {completeness}
-              </span>
-              <span
-                className="text-[8.5px] font-bold uppercase tracking-widest mt-0.5 text-[#6B7A90]"
-              >
-                % COLLATED
+            <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+              <div className="flex items-baseline justify-center">
+                <span className="font-mono-num font-black text-2xl sm:text-[26px] leading-none text-[#F1F5FB] tracking-tight">
+                  {completeness}
+                </span>
+                <span className="text-[13px] font-bold text-[#00E599] ml-0.5 leading-none">
+                  %
+                </span>
+              </div>
+              <span className="text-[9px] font-extrabold uppercase tracking-wider text-[#8A9BB8] mt-1.5 leading-none text-center">
+                Collated
               </span>
             </div>
           </div>
 
           {/* 3 micro-metrics with comfortable top border and padding */}
           <div
-            className="w-full grid grid-cols-3 gap-1.5 mt-3 pt-3 text-center"
-            style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}
+            className="w-full grid grid-cols-3 gap-2 mt-4 pt-4 text-center"
+            style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}
           >
             {[
               { label: 'Monitored', value: totalPUs, color: '#F1F5FB' },
@@ -190,14 +211,21 @@ export function MissionBrief({
             ].map((m, i) => (
               <div
                 key={i}
-                className={`py-1 px-1 ${i === 1 ? 'border-x' : ''}`}
-                style={i === 1 ? { borderColor: 'rgba(255,255,255,0.06)' } : {}}
+                className="py-1 px-2"
+                style={
+                  i === 1
+                    ? {
+                        borderLeft: '1px solid rgba(255,255,255,0.08)',
+                        borderRight: '1px solid rgba(255,255,255,0.08)',
+                      }
+                    : {}
+                }
               >
-                <div className="font-mono-num text-[13.5px] font-bold" style={{ color: m.color }}>
+                <div className="font-mono-num text-[14px] font-bold" style={{ color: m.color }}>
                   {m.value}
                 </div>
                 <div
-                  className="text-[10px] font-medium mt-1 uppercase tracking-wide text-[#8A9BB8] whitespace-nowrap"
+                  className="text-[10px] font-medium mt-1 uppercase tracking-wider text-[#8A9BB8] whitespace-nowrap"
                 >
                   {m.label}
                 </div>

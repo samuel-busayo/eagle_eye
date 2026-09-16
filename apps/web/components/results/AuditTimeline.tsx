@@ -10,12 +10,18 @@ interface AuditTimelineProps {
 
 export function AuditTimeline({ events = SAMPLE_EVIDENCE.auditTrail }: AuditTimelineProps) {
   return (
-    <div className="space-y-3">
-      <h4 className="text-xs font-bold uppercase tracking-wider text-[#F3F6FC] mb-2">
+    <div className="space-y-4 select-none">
+      <h4
+        className="text-xs font-bold uppercase tracking-wider text-[#8A9BB8] border-b border-[#1D304A]/60"
+        style={{ paddingBottom: '10px', marginBottom: '16px' }}
+      >
         Chronological Audit Trail
       </h4>
 
-      <div className="relative pl-6 space-y-4 before:content-[''] before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-[1px] before:bg-[#1D304A]">
+      <div
+        className="relative space-y-4 before:content-[''] before:absolute before:left-[13px] before:top-3 before:bottom-3 before:w-[2px] before:bg-[#1D304A]"
+        style={{ paddingLeft: '36px' }}
+      >
         {events.map((evt, idx) => {
           let Icon = Camera;
           let iconColor = 'text-[#8B9AB5] bg-[#111B2B] border-[#1D304A]';
@@ -47,20 +53,24 @@ export function AuditTimeline({ events = SAMPLE_EVIDENCE.auditTrail }: AuditTime
             <div key={idx} className="relative group">
               {/* Dot Icon */}
               <div
-                className={`absolute -left-6 top-0.5 w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${iconColor}`}
+                className={`absolute -left-[36px] top-1 rounded-full border flex items-center justify-center shrink-0 shadow-sm ${iconColor}`}
+                style={{ width: '28px', height: '28px' }}
               >
-                <Icon size={10} />
+                <Icon size={13} />
               </div>
 
               {/* Content */}
-              <div className="bg-[#111B2B]/60 border border-[#1D304A]/60 rounded p-2.5 hover:border-[#1D304A] transition-colors">
+              <div
+                className="bg-[#111B2B]/80 border border-[#1D304A]/70 hover:border-[#1D304A] transition-colors"
+                style={{ padding: '14px 18px', borderRadius: '10px' }}
+              >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-black uppercase tracking-wider text-[#F3F6FC]">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#F3F6FC]">
                     {evt.action}
                   </span>
-                  <span className="text-[10px] font-mono-num text-[#53627A]">{evt.time}</span>
+                  <span className="text-[11px] font-mono-num text-[#6E8098]">{evt.time}</span>
                 </div>
-                <p className="text-[11px] text-[#8B9AB5] mt-1 leading-relaxed">{evt.detail}</p>
+                <p className="text-[12px] text-[#8B9AB5] mt-1.5 leading-relaxed">{evt.detail}</p>
               </div>
             </div>
           );

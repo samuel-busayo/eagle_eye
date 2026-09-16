@@ -40,7 +40,7 @@ export function LiveOperationsFeed({
   });
 
   return (
-    <div className={`flex flex-col h-full select-none ${className}`}>
+    <div className={`flex flex-col flex-1 min-h-0 w-full select-none ${className}`}>
       {/* Header with Title + Filter Pills */}
       <div className="shrink-0 mb-4">
         <div className="flex items-center justify-between pb-4 mb-4 shrink-0 border-b border-white/[0.08]">
@@ -59,25 +59,44 @@ export function LiveOperationsFeed({
           <button
             type="button"
             onClick={onViewAll}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg cursor-pointer transition-all hover:bg-[#00F0FF]/15 text-[#00F0FF] text-xs font-bold tracking-wider uppercase border border-[#00F0FF]/30 leading-none"
+            className="inline-flex items-center gap-2 cursor-pointer transition-all hover:bg-[#00F0FF]/15 text-[#00F0FF] text-[12px] font-bold tracking-wide uppercase border border-[#00F0FF]/35 select-none shrink-0"
+            style={{
+              padding: '6px 14px',
+              height: '34px',
+              borderRadius: '8px',
+              boxShadow: '0 0 10px rgba(0, 240, 255, 0.1)',
+            }}
           >
             <span>View Log</span>
-            <ArrowUpRight size={13} />
+            <ArrowUpRight size={14} />
           </button>
         </div>
 
-        {/* Filter Pills with proper button padding and margins */}
-        <div className="flex items-center gap-2 overflow-x-auto custom-scrollbar pb-1 shrink-0">
+        {/* Filter Pills with generous button padding and margins */}
+        <div
+          className="flex items-center gap-2 rounded-xl border select-none shrink-0 overflow-x-auto custom-scrollbar"
+          style={{
+            background: '#070D18',
+            borderColor: 'rgba(255, 255, 255, 0.16)',
+            boxShadow: 'inset 0 2px 4px rgba(0, 0, 0, 0.6), 0 1px 2px rgba(255, 255, 255, 0.04)',
+            padding: '6px',
+            borderRadius: '14px',
+          }}
+        >
           {(['All', 'Critical', 'Flagged', 'Verified'] as const).map((tab) => (
             <button
               key={tab}
               type="button"
               onClick={() => setFilter(tab)}
-              className={`px-3.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 text-xs font-semibold transition-all cursor-pointer leading-none ${
+              className={`inline-flex items-center justify-center min-w-[66px] px-3.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 text-[12.5px] font-bold tracking-wide uppercase transition-all duration-150 cursor-pointer leading-normal select-none ${
                 filter === tab
-                  ? 'bg-[#00F0FF] text-[#060B14] font-bold shadow-[0_0_12px_rgba(0,240,255,0.35)]'
-                  : 'bg-white/[0.04] text-[#8A9BB8] border border-white/[0.08] hover:text-[#F1F5FB] hover:bg-white/[0.08]'
+                  ? 'bg-[#00F0FF] text-[#060B14] shadow-[0_0_16px_rgba(0,240,255,0.45)] ring-1 ring-[#00F0FF]'
+                  : 'text-[#8A9BB8] hover:text-[#EEF2FA] hover:bg-white/[0.08]'
               }`}
+              style={{
+                height: '34px',
+                borderRadius: '8px',
+              }}
             >
               {tab}
             </button>
@@ -86,10 +105,10 @@ export function LiveOperationsFeed({
       </div>
 
       {/* Events List — Scrollable flex container with comfortable item breathing room */}
-      <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar space-y-2.5 pr-1">
+      <div className="flex-1 min-h-0 overflow-y-auto space-y-3 pr-1.5 custom-scrollbar">
         {filteredEvents.map((evt, idx) => {
           const isCritical = evt.severity === 'critical' || evt.type === 'incident_created';
-          const isFlagged = evt.type === 'reconciliation_flag';
+          const isFlagged = evt.type === 'reconciliation_flag' || evt.severity === 'warning';
           const isVerified = evt.type === 'result_verified' || evt.type === 'result_submitted';
 
           let badgeText = 'INFO';
@@ -99,9 +118,9 @@ export function LiveOperationsFeed({
 
           if (isCritical) {
             badgeText = 'CRITICAL';
-            badgeBg = 'rgba(255, 77, 109, 0.15)';
-            badgeColor = '#FF4D6D';
-            badgeBorder = 'rgba(255, 77, 109, 0.35)';
+            badgeBg = 'rgba(239, 68, 68, 0.15)';
+            badgeColor = '#EF4444';
+            badgeBorder = 'rgba(239, 68, 68, 0.35)';
           } else if (isFlagged) {
             badgeText = 'FLAGGED';
             badgeBg = 'rgba(245, 183, 43, 0.15)';
@@ -123,20 +142,26 @@ export function LiveOperationsFeed({
             <div
               key={evt.id}
               onClick={() => onEventClick?.(evt)}
-              className="px-5 py-4 rounded-xl cursor-pointer transition-all duration-150 group border border-white/[0.06] hover:border-[#00F0FF]/30 hover:bg-[#121A2A]"
+              className="rounded-xl cursor-pointer transition-all duration-150 group border border-white/[0.08] hover:border-[#00F0FF]/40 hover:bg-[#121A2A]"
               style={{
-                background: 'rgba(10, 16, 28, 0.65)',
+                background: 'rgba(10, 16, 28, 0.75)',
+                padding: '16px 18px',
+                borderRadius: '12px',
               }}
             >
               {/* Top line: Status Badge + Tech ID + Timestamp */}
               <div className="flex items-center justify-between gap-2 mb-2">
                 <div className="flex items-center gap-2.5">
                   <span
-                    className="inline-flex items-center justify-center text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md leading-none"
+                    className="inline-flex items-center justify-center text-[10px] font-black uppercase tracking-wider shrink-0 select-none"
                     style={{
                       background: badgeBg,
                       color: badgeColor,
                       border: `1px solid ${badgeBorder}`,
+                      padding: '4px 10px',
+                      borderRadius: '6px',
+                      height: '24px',
+                      lineHeight: 1,
                     }}
                   >
                     {badgeText}
@@ -167,10 +192,13 @@ export function LiveOperationsFeed({
       </div>
 
       {/* Bottom Status Ticker */}
-      <div className="pt-3 mt-2 border-t border-white/[0.06] flex items-center justify-between text-[10px] text-[#8A9BB8] shrink-0">
+      <div
+        className="mt-3 pt-3 border-t border-white/[0.08] flex items-center justify-between text-[11px] text-[#8A9BB8] shrink-0"
+        style={{ padding: '8px 4px 0 4px' }}
+      >
         <span className="flex items-center gap-2">
-          <Radio size={12} className="text-[#00E599]" />
-          <span>Real-time WebSocket active</span>
+          <Radio size={13} className="text-[#00E599]" />
+          <span className="font-semibold">Real-time WebSocket active</span>
         </span>
         <span className="font-mono-num font-bold text-[#EEF2FA]">
           {filteredEvents.length} events

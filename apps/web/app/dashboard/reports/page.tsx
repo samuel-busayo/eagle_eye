@@ -32,46 +32,75 @@ export default function ReportsPage() {
   ];
 
   return (
-    <div className="space-y-4 max-w-[1720px] mx-auto animate-command-fade">
-      <div className="command-card p-4 flex items-center justify-between border-l-4 border-l-[#F5B72B]">
-        <div>
-          <div className="flex items-center gap-2">
-            <FileText size={20} className="text-[#F5B72B]" />
-            <h2 className="text-base font-black text-[#F3F6FC] tracking-wider uppercase">
-              EXECUTIVE REPORTS & LEGAL AUDIT EXPORTS
-            </h2>
+    <div className="flex flex-col gap-8 sm:gap-9 max-w-[1920px] mx-auto animate-command-fade w-full min-w-0 pb-16">
+      <div
+        className="command-card rounded-2xl border-l-4 border-l-[#F5B72B] flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden select-none"
+        style={{
+          padding: '30px 36px',
+          borderRadius: '18px',
+          background: 'linear-gradient(135deg, #0C1830 0%, #081226 50%, #06101E 100%)',
+          border: '1px solid rgba(255, 255, 255, 0.12)',
+          boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4), 0 0 24px rgba(245, 183, 43, 0.04)',
+        }}
+      >
+        <div className="relative z-10">
+          <div className="flex items-center gap-4 sm:gap-5">
+            <div
+              className="rounded-xl bg-[#F5B72B]/10 border border-[#F5B72B]/35 flex items-center justify-center shrink-0 shadow-inner"
+              style={{ width: '50px', height: '50px', borderRadius: '14px' }}
+            >
+              <FileText size={24} className="text-[#F5B72B]" />
+            </div>
+            <div>
+              <h2 className="text-base sm:text-lg lg:text-xl font-black text-[#F3F6FC] tracking-wider uppercase font-display">
+                EXECUTIVE REPORTS & LEGAL AUDIT EXPORTS
+              </h2>
+              <p className="text-xs sm:text-[13.5px] text-[#8B9AB5] mt-1.5 leading-relaxed">
+                Court-admissible forensic election audit packages, certified tabulation summaries, and incident dossiers.
+              </p>
+            </div>
           </div>
-          <p className="text-xs text-[#8B9AB5] mt-0.5">
-            Court-admissible forensic election audit packages, certified tabulation summaries, and
-            incident dossiers.
-          </p>
         </div>
       </div>
 
-      <div className="command-card p-4">
-        <div className="space-y-3">
+      <div
+        className="command-card rounded-2xl"
+        style={{
+          padding: '32px 36px',
+          borderRadius: '18px',
+          background: '#0C1420',
+          border: '1px solid rgba(255, 255, 255, 0.1)',
+          boxShadow: '0 6px 24px rgba(0, 0, 0, 0.35)',
+        }}
+      >
+        <div className="flex flex-col gap-4">
           {reports.map((rep, idx) => (
             <div
               key={idx}
-              className="p-3 rounded bg-[#111B2B] border border-[#1D304A] flex items-center justify-between hover:border-[#F5B72B]/50 transition-colors"
+              className="rounded-xl bg-[#080E1A] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-5 hover:border-[#F5B72B]/50 transition-colors shadow-sm"
+              style={{ padding: '22px 26px', borderRadius: '14px' }}
             >
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded bg-[#162235] text-[#F5B72B] flex items-center justify-center font-bold text-xs">
+              <div className="flex items-center gap-4">
+                <div
+                  className="rounded-xl bg-[#162235] text-[#F5B72B] flex items-center justify-center font-bold text-xs shrink-0 border border-white/10 shadow-inner"
+                  style={{ width: '48px', height: '48px', borderRadius: '12px' }}
+                >
                   {rep.type.split(' ')[0]}
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-[#F3F6FC]">{rep.title}</div>
-                  <div className="text-[11px] text-[#8B9AB5]">
+                  <div className="text-sm sm:text-[14.5px] font-bold text-[#F3F6FC]">{rep.title}</div>
+                  <div className="text-xs text-[#8A9BB8] mt-1">
                     {rep.date} • {rep.size}
                   </div>
                 </div>
               </div>
               <button
                 type="button"
-                className="btn-command-ghost flex items-center gap-1.5 text-xs cursor-pointer"
+                className="btn-command-ghost inline-flex items-center justify-center gap-2.5 rounded-lg text-xs sm:text-[13px] font-semibold leading-normal cursor-pointer self-start sm:self-auto shrink-0 shadow-sm"
+                style={{ padding: '10px 22px', minHeight: '40px', borderRadius: '8px' }}
               >
-                <Download size={13} />
-                <span>Export</span>
+                <Download size={15} />
+                <span>Export Dossier</span>
               </button>
             </div>
           ))}

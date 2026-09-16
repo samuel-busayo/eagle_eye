@@ -118,7 +118,11 @@ export function KpiStrip({ state, onKpiClick }: KpiStripProps) {
         <div
           key={card.id}
           onClick={() => onKpiClick?.(card.id)}
-          className={`${card.cardClass} p-4 cursor-pointer`}
+          className={`${card.cardClass} cursor-pointer transition-all hover:-translate-y-0.5`}
+          style={{
+            padding: '22px 22px 18px 22px',
+            borderRadius: '16px',
+          }}
         >
           {/* Eyebrow + trend row */}
           <div className="flex items-center justify-between mb-3">

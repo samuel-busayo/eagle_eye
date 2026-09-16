@@ -64,7 +64,7 @@ export function ThreatLevelModal({
           Select the active threat tier to automatically adjust alert thresholds, field communication rules, and rapid response detachment readiness.
         </p>
 
-        <div className="space-y-2.5">
+        <div className="space-y-3.5">
           {levels.map((lvl) => {
             const isSel = currentLevel === lvl.id;
             return (
@@ -74,29 +74,42 @@ export function ThreatLevelModal({
                   onSelectLevel(lvl.id);
                   onClose();
                 }}
-                className={`p-3.5 rounded-xl border transition-all cursor-pointer ${
+                className={`border transition-all cursor-pointer ${
                   isSel
                     ? `bg-[#18263D] ${lvl.borderClass} shadow-[0_0_20px_rgba(0,0,0,0.4)]`
                     : 'bg-[#111B2B] border-[#1D304A] hover:border-[#294362]'
                 }`}
+                style={{ padding: '18px 20px', borderRadius: '14px' }}
               >
-                <div className="flex items-center justify-between mb-1.5">
+                <div className="flex items-center justify-between mb-2">
                   <span className={`status-pill ${lvl.pillClass} font-black`}>{lvl.label}</span>
                   {isSel && (
-                    <span className="text-xs font-bold text-[#00F0FF] flex items-center gap-1">
+                    <span
+                      className="text-xs font-bold text-[#00F0FF] flex items-center gap-1.5"
+                      style={{
+                        padding: '4px 10px',
+                        borderRadius: '6px',
+                        background: 'rgba(0, 240, 255, 0.1)',
+                        border: '1px solid rgba(0, 240, 255, 0.25)',
+                      }}
+                    >
                       <Check size={14} />
                       <span>Active SOP</span>
                     </span>
                   )}
                 </div>
 
-                <p className="text-xs text-[#F3F6FC] leading-relaxed mb-2">{lvl.description}</p>
+                <p className="text-[12.5px] text-[#F3F6FC] leading-relaxed mb-3">{lvl.description}</p>
 
-                <div className="pt-2 border-t border-[#1D304A]/60 flex flex-wrap gap-1.5">
+                <div
+                  className="border-t border-[#1D304A]/60 flex flex-wrap gap-2"
+                  style={{ paddingTop: '12px' }}
+                >
                   {lvl.protocols.map((p, idx) => (
                     <span
                       key={idx}
-                      className="inline-flex items-center px-2.5 py-1 rounded-md bg-[#0D1624] text-[10.5px] text-[#8B9AB5] border border-[#1D304A] leading-none"
+                      className="inline-flex items-center bg-[#0D1624] text-[11px] text-[#8B9AB5] border border-[#1D304A] leading-normal"
+                      style={{ padding: '4px 12px', borderRadius: '6px' }}
                     >
                       • {p}
                     </span>

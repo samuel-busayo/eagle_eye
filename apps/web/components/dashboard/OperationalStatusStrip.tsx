@@ -40,8 +40,15 @@ function TrendBadge({
 
   return (
     <div
-      className="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-lg shrink-0 leading-none"
-      style={{ color: c.color, background: c.bg }}
+      className="inline-flex items-center gap-1.5 text-[11px] font-bold shrink-0"
+      style={{
+        color: c.color,
+        background: c.bg,
+        border: `1px solid ${c.color}25`,
+        borderRadius: '8px',
+        padding: '5px 12px',
+        lineHeight: 1.3,
+      }}
     >
       <Icon size={13} />
       <span>{value}</span>
@@ -125,10 +132,14 @@ export function OperationalStatusStrip({ state, onKpiClick }: OperationalStatusS
           <div
             key={m.id}
             onClick={() => onKpiClick?.(m.id)}
-            className={`${m.cardClass} px-6 pt-6 pb-6 rounded-2xl flex flex-col cursor-pointer hover:-translate-y-0.5 transition-all duration-200 border shadow-lg`}
+            className={`${m.cardClass} flex flex-col cursor-pointer hover:-translate-y-0.5 transition-all duration-200 border shadow-lg`}
+            style={{
+              padding: '24px 24px 20px 24px',
+              borderRadius: '16px',
+            }}
           >
             {/* Top row: icon + trend badge */}
-            <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center justify-between mb-5">
               <div
                 className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-sm"
                 style={{
@@ -155,7 +166,7 @@ export function OperationalStatusStrip({ state, onKpiClick }: OperationalStatusS
             </div>
 
             {/* Subtext footer */}
-            <div className="mt-auto pt-4 text-[12px] leading-snug border-t border-white/[0.1] text-[#8A9BB8] truncate">
+            <div className="mt-auto pt-3.5 pb-0.5 text-[12px] font-medium leading-normal border-t border-white/[0.1] text-[#8A9BB8] truncate">
               <span className="truncate block">{m.sub}</span>
             </div>
           </div>

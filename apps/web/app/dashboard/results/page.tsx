@@ -107,57 +107,130 @@ export default function ResultsPage() {
   };
 
   return (
-    <div className="space-y-5 max-w-[1720px] mx-auto animate-command-fade">
+    <div className="flex flex-col gap-8 sm:gap-9 max-w-[1920px] mx-auto pb-16 animate-command-fade">
       {/* Toast notification */}
       {notification && (
-        <div className="fixed bottom-6 right-6 z-[999999] bg-[#0E1A2B] border border-[#22C55E]/60 text-[#22C55E] text-xs font-bold px-4 py-2.5 rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.6)] flex items-center gap-2 animate-command-fade">
+        <div 
+          className="fixed bottom-6 right-6 z-[999999] bg-[#0E1A2B] border border-[#22C55E]/60 text-[#22C55E] text-xs font-bold rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.6)] flex items-center gap-2.5 animate-command-fade"
+          style={{ padding: '12px 20px' }}
+        >
           <CheckCircle2 size={16} />
           <span>{notification}</span>
         </div>
       )}
 
+      {/* Top Command Banner */}
+      <div 
+        className="command-card border-l-4 border-l-[#F5B72B] flex flex-col sm:flex-row sm:items-center justify-between gap-6"
+        style={{
+          padding: '28px 36px',
+          borderRadius: '18px',
+          background: 'linear-gradient(135deg, rgba(17, 27, 43, 0.95) 0%, rgba(10, 16, 26, 0.95) 100%)',
+          borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+          borderRight: '1px solid rgba(255, 255, 255, 0.08)',
+          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+          boxShadow: '0 12px 36px -8px rgba(0,0,0,0.5)',
+        }}
+      >
+        <div>
+          <div className="flex items-center gap-3">
+            <span className="pulse-dot-green" />
+            <h2 className="text-xl font-black text-[#F3F6FC] tracking-wider uppercase">
+              ABIA NORTH RESULTS AUDIT & COLLATION REGISTER
+            </h2>
+          </div>
+          <p className="text-xs sm:text-sm text-[#8B9AB5] mt-2">
+            Forensic polling unit tabulation, INEC Form EC8A verification, and multi-tier cryptographic audit trails.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3.5">
+          <span 
+            className="inline-flex items-center justify-center text-xs font-mono font-bold text-[#00E599] bg-[#00E599]/10 border border-[#00E599]/30 leading-normal"
+            style={{
+              padding: '10px 18px',
+              borderRadius: '10px',
+              minHeight: '44px',
+            }}
+          >
+            ● 87.4% VERIFIED INGESTION
+          </span>
+
+          <button
+            type="button"
+            onClick={handleExportCsv}
+            className="btn-command-gold text-xs font-bold flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_20px_rgba(245,183,43,0.25)] transition-all hover:scale-[1.02]"
+            style={{
+              padding: '10px 20px',
+              borderRadius: '10px',
+              minHeight: '44px',
+            }}
+            title="Download CSV Audit Register"
+          >
+            <Download size={15} />
+            <span>Export Official Register CSV</span>
+          </button>
+        </div>
+      </div>
+
       {/* Breadcrumbs & Area Selector */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#0D1624]/85 backdrop-blur px-4 py-3 rounded-xl border border-[#294362] shadow-[inset_0_1px_rgba(255,255,255,0.03)]">
-        <div className="flex items-center gap-2 text-xs font-semibold text-[#8B9AB5]">
+      <div 
+        className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-5 backdrop-blur shadow-lg border border-[#294362]/70"
+        style={{
+          padding: '20px 26px',
+          borderRadius: '16px',
+          background: 'linear-gradient(135deg, rgba(13, 22, 36, 0.95) 0%, rgba(9, 15, 26, 0.95) 100%)',
+        }}
+      >
+        {/* Left: Interactive Breadcrumb Path */}
+        <div className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-[#8B9AB5] flex-wrap">
           <button
             type="button"
             onClick={() => {
               setSelectedLga('all');
               setSelectedWard(null);
             }}
-            className={`hover:text-[#F5B72B] transition-colors cursor-pointer ${
-              selectedLga === 'all' ? 'text-[#F5B72B] font-bold' : ''
+            className={`transition-all cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border text-xs sm:text-[13px] font-mono font-bold tracking-wide ${
+              selectedLga === 'all'
+                ? 'bg-[#F5B72B]/15 text-[#F5B72B] border-[#F5B72B]/40 shadow-sm'
+                : 'bg-[#111B2B] text-[#8B9AB5] hover:text-[#F3F6FC] border-[#1D304A]'
             }`}
           >
-            ABIA NORTH (DISTRICT)
+            <span>ABIA NORTH (DISTRICT)</span>
           </button>
 
           {selectedLga !== 'all' && (
             <>
-              <ChevronRight size={14} className="text-[#53627A]" />
+              <ChevronRight size={16} className="text-[#53627A] shrink-0" />
               <button
                 type="button"
                 onClick={() => setSelectedWard(null)}
-                className={`hover:text-[#F5B72B] transition-colors cursor-pointer ${
-                  !selectedWard ? 'text-[#F5B72B] font-bold' : ''
+                className={`transition-all cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border text-xs sm:text-[13px] font-mono font-bold tracking-wide ${
+                  !selectedWard
+                    ? 'bg-[#F5B72B]/15 text-[#F5B72B] border-[#F5B72B]/40 shadow-sm'
+                    : 'bg-[#111B2B] text-[#8B9AB5] hover:text-[#F3F6FC] border-[#1D304A]'
                 }`}
               >
-                {selectedLga.toUpperCase()}
+                <span>{selectedLga.toUpperCase()}</span>
               </button>
             </>
           )}
 
           {selectedWard && (
             <>
-              <ChevronRight size={14} className="text-[#53627A]" />
-              <span className="text-[#F5B72B] font-bold">{selectedWard.toUpperCase()}</span>
+              <ChevronRight size={16} className="text-[#53627A] shrink-0" />
+              <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border bg-[#00F0FF]/15 text-[#00F0FF] border-[#00F0FF]/40 text-xs sm:text-[13px] font-mono font-bold tracking-wide">
+                {selectedWard.toUpperCase()}
+              </span>
             </>
           )}
         </div>
 
-        {/* LGA Filter Pills */}
-        <div className="flex flex-wrap items-center gap-1.5 text-xs">
-          <span className="text-[11px] text-[#53627A] uppercase font-bold tracking-wider mr-1">LGA:</span>
+        {/* Right: LGA Filter Pills */}
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 text-xs">
+          <span className="text-[11px] text-[#53627A] uppercase font-mono font-black tracking-wider mr-1.5">
+            LGA:
+          </span>
           {lgaOptions.map((lga) => (
             <button
               key={lga}
@@ -166,11 +239,17 @@ export default function ResultsPage() {
                 setSelectedLga(lga);
                 setSelectedWard(null);
               }}
-              className={`inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-[11px] font-bold leading-none transition-all cursor-pointer ${
+              className={`inline-flex items-center justify-center font-bold leading-normal transition-all cursor-pointer select-none ${
                 selectedLga === lga
-                  ? 'bg-[#F5B72B] text-[#070B12] shadow-[0_0_12px_rgba(245,183,43,0.3)]'
+                  ? 'bg-[#F5B72B] text-[#070B12] shadow-[0_0_14px_rgba(245,183,43,0.35)] font-black'
                   : 'bg-[#111B2B] text-[#8B9AB5] hover:text-[#F3F6FC] hover:bg-[#162235] border border-[#1D304A]'
               }`}
+              style={{
+                padding: '8px 16px',
+                borderRadius: '10px',
+                fontSize: '12px',
+                minHeight: '38px',
+              }}
             >
               {lga === 'all' ? 'All LGAs' : lga}
             </button>
@@ -179,14 +258,17 @@ export default function ResultsPage() {
       </div>
 
       {/* State Filter Chips & Search Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl surface-inset p-3 sm:p-3.5">
-        <div className="flex flex-wrap items-center gap-2">
+      <div 
+        className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#0C1420] border border-[#1D304A] shadow-md"
+        style={{ padding: '18px 24px' }}
+      >
+        <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
             onClick={() => setSelectedStatus('all')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer flex items-center gap-2 leading-normal min-h-[40px] ${
               selectedStatus === 'all'
-                ? 'bg-[#294362] text-[#F3F6FC] ring-2 ring-[#00F0FF]/50'
+                ? 'bg-[#294362] text-[#F3F6FC] ring-2 ring-[#00F0FF]/60 shadow-md'
                 : 'bg-[#111B2B] text-[#8B9AB5] hover:text-[#F3F6FC] border border-[#1D304A]'
             }`}
           >
@@ -196,9 +278,10 @@ export default function ResultsPage() {
           <button
             type="button"
             onClick={() => setSelectedStatus('reported')}
-            className={`status-pill status-pill-green transition-all cursor-pointer ${
-              selectedStatus === 'reported' ? 'ring-2 ring-[#22C55E] scale-105 font-black' : 'opacity-80 hover:opacity-100'
+            className={`status-pill status-pill-green transition-all cursor-pointer min-h-[40px] ${
+              selectedStatus === 'reported' ? 'ring-2 ring-[#22C55E] scale-105 font-black' : 'opacity-85 hover:opacity-100'
             }`}
+            style={{ padding: '8px 16px', fontSize: '11px' }}
           >
             ● REPORTED: 445
           </button>
@@ -206,9 +289,10 @@ export default function ResultsPage() {
           <button
             type="button"
             onClick={() => setSelectedStatus('verified')}
-            className={`status-pill status-pill-blue transition-all cursor-pointer ${
-              selectedStatus === 'verified' ? 'ring-2 ring-[#3B82F6] scale-105 font-black' : 'opacity-80 hover:opacity-100'
+            className={`status-pill status-pill-blue transition-all cursor-pointer min-h-[40px] ${
+              selectedStatus === 'verified' ? 'ring-2 ring-[#3B82F6] scale-105 font-black' : 'opacity-85 hover:opacity-100'
             }`}
+            style={{ padding: '8px 16px', fontSize: '11px' }}
           >
             ● VERIFIED: 412
           </button>
@@ -216,9 +300,10 @@ export default function ResultsPage() {
           <button
             type="button"
             onClick={() => setSelectedStatus('delayed')}
-            className={`status-pill status-pill-gold transition-all cursor-pointer ${
-              selectedStatus === 'delayed' ? 'ring-2 ring-[#F5B72B] scale-105 font-black' : 'opacity-80 hover:opacity-100'
+            className={`status-pill status-pill-gold transition-all cursor-pointer min-h-[40px] ${
+              selectedStatus === 'delayed' ? 'ring-2 ring-[#F5B72B] scale-105 font-black' : 'opacity-85 hover:opacity-100'
             }`}
+            style={{ padding: '8px 16px', fontSize: '11px' }}
           >
             ● DELAYED: 38
           </button>
@@ -226,58 +311,59 @@ export default function ResultsPage() {
           <button
             type="button"
             onClick={() => setSelectedStatus('flagged')}
-            className={`status-pill status-pill-red transition-all cursor-pointer ${
-              selectedStatus === 'flagged' ? 'ring-2 ring-[#EF4444] scale-105 font-black' : 'opacity-80 hover:opacity-100'
+            className={`status-pill status-pill-red transition-all cursor-pointer min-h-[40px] ${
+              selectedStatus === 'flagged' ? 'ring-2 ring-[#EF4444] scale-105 font-black' : 'opacity-85 hover:opacity-100'
             }`}
+            style={{ padding: '8px 16px', fontSize: '11px' }}
           >
             ● FLAGGED: 2
           </button>
         </div>
 
-        {/* Search & Export */}
-        <div className="flex items-center gap-2 w-full sm:w-auto">
-          <div className="relative w-full sm:w-64">
-            <Search size={14} className="absolute left-3 top-2.5 text-[#53627A]" />
+        {/* Search Input */}
+        <div className="flex items-center gap-3 w-full sm:w-auto">
+          <div className="relative w-full sm:w-72">
+            <Search size={15} className="absolute left-3.5 top-3 text-[#53627A]" />
             <input
               type="text"
               placeholder="Search PU, Ward, or LGA…"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#0D1624] border border-[#294362] text-xs text-[#F3F6FC] placeholder-[#53627A] focus:outline-none focus:border-[#00F0FF] transition-colors"
+              className="w-full pl-10 pr-8 py-2.5 rounded-xl bg-[#0D1624] border border-[#294362] text-xs text-[#F3F6FC] placeholder-[#53627A] focus:outline-none focus:border-[#00F0FF] transition-colors min-h-[40px]"
             />
             {searchTerm && (
               <button
                 type="button"
                 onClick={() => setSearchTerm('')}
-                className="absolute right-2.5 top-2.5 text-xs text-[#53627A] hover:text-[#F3F6FC]"
+                className="absolute right-3 top-2.5 text-xs text-[#53627A] hover:text-[#F3F6FC] cursor-pointer"
               >
                 ✕
               </button>
             )}
           </div>
-
-          <button
-            type="button"
-            onClick={handleExportCsv}
-            className="px-3 py-2 bg-[#162235] hover:bg-[#1D304A] border border-[#1D304A] text-xs font-bold text-[#F3F6FC] rounded-lg transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer"
-            title="Download CSV Audit Register"
-          >
-            <Download size={13} className="text-[#00F0FF]" />
-            <span className="hidden md:inline">Export CSV</span>
-          </button>
         </div>
       </div>
 
       {/* Polling Units Table */}
-      <div className="command-card p-4 sm:p-5 border-[#294362]/60">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3 pb-2 border-b border-[#1D304A]">
-          <div className="flex items-center gap-2">
-            <FileText size={16} className="text-[#F5B72B]" />
-            <h3 className="section-title text-xs tracking-wider text-[#F3F6FC]">
+      <div 
+        className="command-card border-[#294362]/60 shadow-xl"
+        style={{
+          padding: '28px 32px',
+          borderRadius: '18px',
+          background: '#0C1420',
+        }}
+      >
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-[#1D304A]">
+          <div className="flex items-center gap-2.5">
+            <FileText size={18} className="text-[#F5B72B]" />
+            <h3 className="section-title text-sm tracking-wider text-[#F3F6FC] font-black">
               POLLING UNIT RESULTS AUDIT REGISTER
             </h3>
             {selectedStatus !== 'all' && (
-              <span className="px-2 py-0.5 rounded text-[10px] uppercase font-bold bg-[#162235] text-[#00F0FF] border border-[#1D304A]">
+              <span 
+                className="inline-flex items-center justify-center rounded-lg text-[11px] uppercase font-bold bg-[#162235] text-[#00F0FF] border border-[#1D304A] leading-normal"
+                style={{ padding: '4px 12px' }}
+              >
                 Filtered: {selectedStatus}
               </span>
             )}

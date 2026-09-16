@@ -92,8 +92,8 @@ export default function LoginPage() {
           </div>
 
           <div
-            className="hidden sm:flex items-center gap-1.5 rounded-full border border-white/[0.08] px-3 py-1 text-[10px] font-bold tracking-[0.1em] text-[#8FA8C8]"
-            style={{ background: 'rgba(255,255,255,0.03)' }}
+            className="hidden sm:flex items-center gap-2 rounded-lg border border-white/[0.1] px-3.5 py-1.5 text-[11px] font-bold tracking-[0.1em] text-[#8FA8C8] leading-normal"
+            style={{ background: 'rgba(255,255,255,0.04)' }}
           >
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#00E599]" />
             SECURE NODE
@@ -120,7 +120,7 @@ export default function LoginPage() {
           </div>
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-4.5">
+          <form onSubmit={handleSubmit} className="space-y-5">
             {/* Email field */}
             <div className="space-y-1.5">
               <label
@@ -271,9 +271,9 @@ export default function LoginPage() {
         {/* Top Right Live Badge */}
         <div className="relative z-10 p-10 flex justify-end">
           <div
-            className="inline-flex items-center gap-2 rounded-full border border-[#00F0FF]/35 px-4 py-2 text-[10px] font-black tracking-[0.16em] text-[#00F0FF]"
+            className="inline-flex items-center gap-2 rounded-lg border border-[#00F0FF]/40 px-4 py-2 text-[11px] font-bold tracking-[0.14em] text-[#00F0FF] leading-normal"
             style={{
-              background: 'rgba(6,11,20,0.75)',
+              background: 'rgba(6,11,20,0.85)',
               backdropFilter: 'blur(12px)',
             }}
           >

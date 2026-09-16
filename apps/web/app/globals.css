@@ -312,10 +312,11 @@ body {
 .command-card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: 16px;
   position: relative;
   overflow: hidden;
   box-shadow: var(--shadow-card);
+  padding: 24px 28px;
   transition:
     border-color 0.2s ease,
     background 0.2s ease;
@@ -327,6 +328,15 @@ body {
 }
 
 /* ── KPI Tinted Cards ── */
+.kpi-card-red,
+.kpi-card-green,
+.kpi-card-gold,
+.kpi-card-teal,
+.kpi-card-purple {
+  padding: 24px 24px 20px 24px;
+  border-radius: 16px;
+}
+
 .kpi-card-red {
   background: linear-gradient(
     135deg,
@@ -335,7 +345,6 @@ body {
     var(--color-surface) 100%
   );
   border: 1px solid var(--kpi-red-border);
-  border-radius: var(--radius-lg);
   transition: border-color 0.2s ease;
 }
 .kpi-card-red:hover {
@@ -351,7 +360,6 @@ body {
     var(--color-surface) 100%
   );
   border: 1px solid var(--kpi-green-border);
-  border-radius: var(--radius-lg);
   transition: border-color 0.2s ease;
 }
 .kpi-card-green:hover {
@@ -367,7 +375,6 @@ body {
     var(--color-surface) 100%
   );
   border: 1px solid var(--kpi-gold-border);
-  border-radius: var(--radius-lg);
   transition: border-color 0.2s ease;
 }
 .kpi-card-gold:hover {
@@ -383,7 +390,6 @@ body {
     var(--color-surface) 100%
   );
   border: 1px solid var(--kpi-teal-border);
-  border-radius: var(--radius-lg);
   transition: border-color 0.2s ease;
 }
 .kpi-card-teal:hover {
@@ -399,7 +405,6 @@ body {
     var(--color-surface) 100%
   );
   border: 1px solid var(--kpi-purple-border);
-  border-radius: var(--radius-lg);
   transition: border-color 0.2s ease;
 }
 .kpi-card-purple:hover {
@@ -528,13 +533,15 @@ body {
   border: 1px solid var(--color-border);
   font-size: 0.8125rem;
   font-weight: 500;
-  border-radius: var(--radius-md);
-  padding: 0.5rem 1.1rem;
+  border-radius: 8px;
+  padding: 0.6rem 1.25rem;
+  min-height: 38px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  line-height: 1.4;
   transition: all 0.18s ease;
   white-space: nowrap;
 }
@@ -546,18 +553,22 @@ body {
 
 /* SOC filter pill */
 .soc-filter-pill {
-  padding: 0.45rem 1rem;
-  border-radius: var(--radius-sm);
-  font-size: 0.75rem;
-  font-weight: 500;
+  padding: 0.5rem 1.15rem;
+  min-width: 60px;
+  min-height: 34px;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
-  line-height: 1.2;
+  gap: 0.45rem;
+  line-height: 1.4;
   transition: all 0.15s ease;
   white-space: nowrap;
+  user-select: none;
 }
 .soc-filter-pill-active {
   background: var(--color-neon-cyan);
@@ -595,7 +606,7 @@ body {
 .command-input {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: 8px;
   color: var(--color-text);
   padding: 0.75rem 1.1rem;
   font-size: 0.8125rem;
@@ -621,14 +632,15 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
-  padding: 0.35rem 0.85rem;
-  border-radius: 9999px;
-  font-size: 0.6875rem;
-  font-weight: 600;
+  gap: 0.5rem;
+  padding: 0.5rem 1.25rem;
+  min-height: 36px;
+  border-radius: 9px;
+  font-size: 0.75rem;
+  font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  line-height: 1.25;
+  line-height: 1.4;
   white-space: nowrap;
 }
 .status-pill-green {
@@ -662,49 +674,88 @@ body {
   background: rgba(239, 68, 68, 0.15);
   color: #f87171;
   border: 1px solid rgba(239, 68, 68, 0.3);
-  border-radius: 6px;
-  padding: 0.28rem 0.7rem;
-  font-size: 0.625rem;
+  border-radius: 8px;
+  padding: 0.4rem 0.85rem;
+  min-width: 58px;
+  font-size: 0.6875rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  line-height: 1.2;
+  line-height: 1.4;
   white-space: nowrap;
 }
 .severity-high {
   background: rgba(245, 158, 11, 0.15);
   color: #fcd34d;
   border: 1px solid rgba(245, 158, 11, 0.3);
-  border-radius: 6px;
-  padding: 0.28rem 0.7rem;
-  font-size: 0.625rem;
+  border-radius: 8px;
+  padding: 0.4rem 0.85rem;
+  min-width: 58px;
+  font-size: 0.6875rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  line-height: 1.2;
+  line-height: 1.4;
   white-space: nowrap;
 }
 .severity-medium {
   background: rgba(59, 130, 246, 0.15);
   color: #93c5fd;
   border: 1px solid rgba(59, 130, 246, 0.3);
-  border-radius: 6px;
-  padding: 0.28rem 0.7rem;
-  font-size: 0.625rem;
+  border-radius: 8px;
+  padding: 0.4rem 0.85rem;
+  min-width: 58px;
+  font-size: 0.6875rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  line-height: 1.2;
+  line-height: 1.4;
   white-space: nowrap;
+}
+
+/* Badge variants used across tables and widgets */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.badge-green {
+  background: rgba(34, 197, 94, 0.12);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+.badge-gold {
+  background: rgba(245, 183, 43, 0.12);
+  color: #f5b72b;
+  border: 1px solid rgba(245, 183, 43, 0.3);
+}
+.badge-red {
+  background: rgba(239, 68, 68, 0.12);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+.badge-muted {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-text-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 /* ── Live Dots ──────────────────────────────────────────────────────────────── */
@@ -781,14 +832,47 @@ body {
 }
 
 /* ── Tables ─────────────────────────────────────────────────────────────────── */
+.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.8125rem;
+}
+.data-table th {
+  text-align: left;
+  padding: 0.85rem 1.25rem;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+.data-table tbody tr {
+  border-bottom: 1px solid var(--color-border-subtle);
+  transition: background 0.15s ease;
+  cursor: pointer;
+}
+.data-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+.data-table td {
+  padding: 0.95rem 1.25rem;
+  vertical-align: middle;
+  line-height: 1.45;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
 .tactical-table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: 0.8125rem;
 }
 .tactical-table th {
   text-align: left;
-  padding: 0.75rem 1.25rem;
+  padding: 0.85rem 1.25rem;
   color: var(--color-text-muted);
   font-weight: 600;
   font-size: 0.625rem;
@@ -805,9 +889,25 @@ body {
   background: rgba(255, 255, 255, 0.025);
 }
 .tactical-table td {
-  padding: 0.85rem 1.25rem;
+  padding: 0.95rem 1.25rem;
   vertical-align: middle;
   line-height: 1.45;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+/* Micro progress bar */
+.progress-bar {
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  position: relative;
+}
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #00d4ff, #22c55e);
+  transition: width 0.6s ease;
 }
 
 /* ── Leaflet Overrides ──────────────────────────────────────────────────────── */
@@ -838,6 +938,23 @@ body {
 }
 .leaflet-control-attribution {
   display: none !important;
+}
+.leaflet-popup-content-wrapper {
+  background: #090F1C !important;
+  color: #F1F5FB !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7) !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+.leaflet-popup-content {
+  margin: 0 !important;
+  line-height: 1.4 !important;
+}
+.leaflet-popup-tip {
+  background: #090F1C !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
 }
 
 /* ── Animations ─────────────────────────────────────────────────────────────── */

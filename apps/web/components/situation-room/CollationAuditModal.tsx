@@ -291,8 +291,11 @@ DIGITAL SEAL: Verified by Eagle Eye Situation Command Room Director
     >
       <div className="space-y-4">
         {/* LGA Selection Tabs */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#1D304A]">
-          <div className="flex flex-wrap items-center gap-1.5">
+        <div
+          className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1D304A]"
+          style={{ paddingBottom: '16px', marginBottom: '16px' }}
+        >
+          <div className="flex flex-wrap items-center gap-2.5">
             {LGA_COLLATION_DATA.map((lgaItem) => {
               const isSel = lgaItem.lga === activeLga;
               return (
@@ -303,17 +306,30 @@ DIGITAL SEAL: Verified by Eagle Eye Situation Command Room Director
                     setActiveLga(lgaItem.lga);
                     setCrossCheckComplete(false);
                   }}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-                    isSel
-                      ? 'bg-[#10B981] text-[#070B12] shadow-[0_0_12px_rgba(16,185,129,0.3)]'
-                      : 'bg-[#111B2B] text-[#8B9AB5] hover:text-[#F3F6FC] border border-[#1D304A]'
-                  }`}
+                  className="inline-flex items-center gap-2.5 text-[12.5px] font-bold transition-all cursor-pointer select-none"
+                  style={{
+                    height: '38px',
+                    padding: '6px 16px',
+                    borderRadius: '9px',
+                    ...(isSel
+                      ? {
+                          background: '#10B981',
+                          color: '#070B12',
+                          boxShadow: '0 0 14px rgba(16, 185, 129, 0.35)',
+                        }
+                      : {
+                          background: '#111B2B',
+                          color: '#8B9AB5',
+                          border: '1px solid #1D304A',
+                        }),
+                  }}
                 >
                   <span>{lgaItem.lga} LGA</span>
                   <span
-                    className={`text-[10px] font-mono px-1 rounded ${
+                    className={`inline-flex items-center justify-center text-[10px] font-mono-num font-bold min-w-[50px] leading-none ${
                       lgaItem.status === 'FLAGGED' ? 'bg-[#EF4444] text-white' : 'bg-[#0D1624] text-[#22C55E]'
                     }`}
+                    style={{ padding: '3px 8px', borderRadius: '5px' }}
                   >
                     {lgaItem.status}
                   </span>
@@ -322,23 +338,25 @@ DIGITAL SEAL: Verified by Eagle Eye Situation Command Room Director
             })}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={handleCrossCheck}
               disabled={isCrossChecking}
-              className="px-3 py-1.5 rounded-lg bg-[#162235] hover:bg-[#1D304A] border border-[#1D304A] text-xs font-bold text-[#F3F6FC] transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="inline-flex items-center gap-2.5 bg-[#162235] hover:bg-[#1D304A] border border-[#1D304A] text-[13px] font-semibold text-[#F3F6FC] transition-colors cursor-pointer select-none shadow-sm"
+              style={{ height: '38px', padding: '6px 16px', borderRadius: '8px' }}
             >
-              <RefreshCw size={13} className={isCrossChecking ? 'animate-spin text-[#00F0FF]' : 'text-[#00F0FF]'} />
+              <RefreshCw size={14} className={isCrossChecking ? 'animate-spin text-[#00F0FF]' : 'text-[#00F0FF]'} />
               <span>{isCrossChecking ? 'Cross-checking Server…' : 'Sync INEC IReV'}</span>
             </button>
 
             <button
               type="button"
               onClick={handleDownloadAffidavit}
-              className="px-3 py-1.5 rounded-lg bg-[#F5B72B] hover:bg-[#E0A21B] text-[#070B12] text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer shadow-[0_0_12px_rgba(245,183,43,0.3)]"
+              className="inline-flex items-center gap-2.5 bg-[#F5B72B] hover:bg-[#E0A21B] text-[#070B12] text-[13px] font-bold transition-colors cursor-pointer select-none shadow-[0_0_14px_rgba(245,183,43,0.3)]"
+              style={{ height: '38px', padding: '6px 20px', borderRadius: '8px' }}
             >
-              <Download size={13} />
+              <Download size={14} />
               <span>Download Legal Affidavit</span>
             </button>
           </div>
@@ -346,11 +364,14 @@ DIGITAL SEAL: Verified by Eagle Eye Situation Command Room Director
 
         {/* Selected LGA Status Banner */}
         <div
-          className={`p-3.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
-            selectedLgaData.status === 'FLAGGED'
-              ? 'bg-[#EF4444]/10 border-[#EF4444]/50 text-[#F3F6FC]'
-              : 'bg-[#10B981]/10 border-[#10B981]/40 text-[#F3F6FC]'
-          }`}
+          className="border flex flex-col sm:flex-row sm:items-center justify-between gap-4 select-none"
+          style={{
+            padding: '20px 24px',
+            borderRadius: '14px',
+            background: selectedLgaData.status === 'FLAGGED' ? 'rgba(239, 68, 68, 0.1)' : 'rgba(16, 185, 129, 0.1)',
+            borderColor: selectedLgaData.status === 'FLAGGED' ? 'rgba(239, 68, 68, 0.45)' : 'rgba(16, 185, 129, 0.35)',
+            color: '#F3F6FC',
+          }}
         >
           <div className="flex items-center gap-3">
             {selectedLgaData.status === 'FLAGGED' ? (
@@ -390,58 +411,67 @@ DIGITAL SEAL: Verified by Eagle Eye Situation Command Room Director
         )}
 
         {/* Ward-by-Ward Collation Table */}
-        <div className="command-card p-4">
-          <div className="text-xs font-bold text-[#F3F6FC] mb-3 pb-2 border-b border-[#1D304A] flex items-center justify-between">
+        <div
+          className="command-card"
+          style={{ padding: '22px 24px', borderRadius: '14px' }}
+        >
+          <div
+            className="text-xs font-bold text-[#F3F6FC] border-b border-[#1D304A] flex items-center justify-between"
+            style={{ paddingBottom: '12px', marginBottom: '16px' }}
+          >
             <span>Ward-by-Ward EC8B Tabulation Audit</span>
-            <span className="text-[10px] text-[#8B9AB5]">Section 64 Electoral Act 2022 Compliance</span>
+            <span className="text-[10.5px] text-[#8B9AB5]">Section 64 Electoral Act 2022 Compliance</span>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="tactical-table text-xs">
+          <div className="overflow-x-auto custom-scrollbar">
+            <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr>
-                  <th>Ward Name</th>
-                  <th>Reporting PUs</th>
-                  <th>BVAS Accredited</th>
-                  <th>Field PU Sum (EC8A)</th>
-                  <th>Collation Sheet (EC8B)</th>
-                  <th>Discrepancy Variance</th>
-                  <th>Audit Status</th>
+                <tr className="border-b border-[#1D304A] text-[#8B9AB5] text-[10.5px] font-bold uppercase tracking-wider">
+                  <th style={{ padding: '12px 14px' }}>Ward Name</th>
+                  <th style={{ padding: '12px 14px' }}>Reporting PUs</th>
+                  <th style={{ padding: '12px 14px' }}>BVAS Accredited</th>
+                  <th style={{ padding: '12px 14px' }}>Field PU Sum (EC8A)</th>
+                  <th style={{ padding: '12px 14px' }}>Collation Sheet (EC8B)</th>
+                  <th style={{ padding: '12px 14px' }}>Discrepancy Variance</th>
+                  <th style={{ padding: '12px 14px' }}>Audit Status</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-white/[0.04]">
                 {selectedLgaData.wards.map((ward) => (
                   <tr
                     key={ward.wardName}
                     className={
                       ward.status === 'flagged'
                         ? 'bg-[#EF4444]/10 hover:bg-[#EF4444]/15 border-l-2 border-l-[#EF4444]'
-                        : 'hover:bg-[#111B2B]'
+                        : 'hover:bg-[#111B2B] transition-colors'
                     }
                   >
-                    <td className="font-bold text-[#F3F6FC]">
-                      <div className="flex items-center gap-1.5">
+                    <td style={{ padding: '14px 14px' }} className="font-bold text-[#F3F6FC]">
+                      <div className="flex items-center gap-2">
                         <span>{ward.wardName}</span>
                         {ward.status === 'flagged' && (
-                          <span className="inline-flex items-center justify-center px-2.5 py-1 rounded-md bg-[#EF4444] text-[9.5px] font-black text-white uppercase leading-none">
+                          <span
+                            className="inline-flex items-center justify-center bg-[#EF4444] text-[9.5px] font-black text-white uppercase leading-none"
+                            style={{ padding: '3px 8px', borderRadius: '5px' }}
+                          >
                             FLAGGED
                           </span>
                         )}
                       </div>
                     </td>
-                    <td className="font-mono-num text-[#8B9AB5]">
+                    <td style={{ padding: '14px 14px' }} className="font-mono-num text-[#8B9AB5]">
                       {ward.reportingPus} / {ward.totalPus}
                     </td>
-                    <td className="font-mono-num font-semibold text-[#F3F6FC]">
+                    <td style={{ padding: '14px 14px' }} className="font-mono-num font-semibold text-[#F3F6FC]">
                       {ward.bvasAccredited.toLocaleString()}
                     </td>
-                    <td className="font-mono-num font-bold text-[#00F0FF]">
+                    <td style={{ padding: '14px 14px' }} className="font-mono-num font-bold text-[#00F0FF]">
                       {ward.puSum.toLocaleString()}
                     </td>
-                    <td className="font-mono-num font-bold text-[#F3F6FC]">
+                    <td style={{ padding: '14px 14px' }} className="font-mono-num font-bold text-[#F3F6FC]">
                       {ward.wardCollationSheet.toLocaleString()}
                     </td>
-                    <td className="font-mono-num font-black">
+                    <td style={{ padding: '14px 14px' }} className="font-mono-num font-black">
                       {ward.diff > 0 ? (
                         <span className="text-[#EF4444]">
                           +{ward.diff} (+{ward.variancePct.toFixed(2)}%)
@@ -450,7 +480,7 @@ DIGITAL SEAL: Verified by Eagle Eye Situation Command Room Director
                         <span className="text-[#22C55E]">0.00% (Matched)</span>
                       )}
                     </td>
-                    <td>
+                    <td style={{ padding: '14px 14px' }}>
                       <span
                         className={`status-pill ${
                           ward.status === 'flagged' ? 'status-pill-red' : 'status-pill-green'

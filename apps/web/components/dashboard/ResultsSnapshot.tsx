@@ -83,7 +83,7 @@ export function ResultsSnapshot({
               </span>
             </div>
             <div
-              className="text-[8px] font-bold px-2 py-0.5 rounded-full"
+              className="text-[10px] font-bold px-2.5 py-1 rounded-md leading-normal"
               style={{
                 background: `${leader.color}18`,
                 color: leader.color,

@@ -44,27 +44,46 @@ export function Modal({
 
       {/* Dialog Box */}
       <div
-        className={`relative w-full ${maxWidth} bg-[linear-gradient(145deg,#111d31_0%,#090f1c_100%)] border border-[#294362] rounded-2xl shadow-[0_28px_90px_rgba(0,0,0,0.72)] overflow-hidden z-10 animate-command-fade my-auto`}
+        className={`relative w-full ${maxWidth} bg-[linear-gradient(145deg,#111d31_0%,#090f1c_100%)] border border-[#294362] shadow-[0_28px_90px_rgba(0,0,0,0.72)] overflow-hidden z-10 animate-command-fade`}
+        style={{ borderRadius: '20px', margin: 'auto' }}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4.5 sm:px-7 sm:py-5 border-b border-[#294362] bg-white/[0.025]">
+        <div
+          className="flex items-center justify-between border-b border-[#294362] bg-white/[0.025]"
+          style={{ padding: '22px 28px' }}
+        >
           <div>
             <h3 className="text-base font-bold text-[#F3F6FC] tracking-wide flex items-center gap-2.5">
               {title}
             </h3>
-            {subtitle && <p className="text-xs text-[#8B9AB5] mt-1">{subtitle}</p>}
+            {subtitle && <p className="text-xs text-[#8B9AB5] mt-1 font-medium">{subtitle}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-lg text-[#8B9AB5] hover:text-[#F3F6FC] hover:bg-[#162235] transition-colors cursor-pointer"
+            className="text-[#8B9AB5] hover:text-[#F3F6FC] hover:bg-[#162235] transition-colors cursor-pointer shrink-0"
+            style={{
+              width: '38px',
+              height: '38px',
+              borderRadius: '10px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              border: '1px solid rgba(255, 255, 255, 0.08)',
+              background: 'rgba(255, 255, 255, 0.03)',
+            }}
           >
             <X size={18} />
           </button>
         </div>
 
         {/* Scrollable Body */}
-        <div className="max-h-[75vh] overflow-y-auto p-6 sm:p-7">{children}</div>
+        <div
+          className="max-h-[75vh] overflow-y-auto custom-scrollbar"
+          style={{ padding: '26px 28px' }}
+        >
+          {children}
+        </div>
       </div>
     </div>
   );

@@ -177,93 +177,122 @@ export default function AnalyticsPage() {
   const postSimLead = voteMargin + simApcGain - simPdpGain;
 
   return (
-    <div className="space-y-5 max-w-[1720px] mx-auto animate-command-fade">
+    <div className="flex flex-col gap-7 max-w-[1720px] mx-auto animate-command-fade">
       {/* Top Banner */}
-      <div className="command-card p-4 border-l-4 border-l-[#F5B72B] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <div className="flex items-center gap-2">
-            <LineChartIcon size={20} className="text-[#F5B72B]" />
-            <h2 className="text-base font-black text-[#F3F6FC] tracking-wider uppercase">
-              STATISTICAL ANALYTICS & TURNOUT FORECASTS
-            </h2>
+      <div
+        className="command-card rounded-2xl border-l-4 border-l-[#F5B72B] flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden"
+        style={{
+          padding: '30px 36px',
+          borderRadius: '18px',
+          background: 'linear-gradient(135deg, #0C1830 0%, #081226 50%, #06101E 100%)',
+          border: '1px solid rgba(255, 255, 255, 0.12)',
+          boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4), 0 0 24px rgba(245, 183, 43, 0.04)',
+        }}
+      >
+        <div className="relative z-10">
+          <div className="flex items-center gap-4 sm:gap-5">
+            <div
+              className="rounded-xl bg-[#F5B72B]/10 border border-[#F5B72B]/35 flex items-center justify-center shrink-0 shadow-inner"
+              style={{ width: '50px', height: '50px', borderRadius: '14px' }}
+            >
+              <LineChartIcon size={24} className="text-[#F5B72B]" />
+            </div>
+            <div>
+              <h2 className="text-base sm:text-lg lg:text-xl font-black text-[#F3F6FC] tracking-wider uppercase font-display">
+                STATISTICAL ANALYTICS & TURNOUT FORECASTS
+              </h2>
+              <p className="text-xs sm:text-[13.5px] text-[#8B9AB5] mt-1.5 leading-relaxed">
+                Comparative historical margins, voter turnout curves, and demographic distribution models.
+              </p>
+            </div>
           </div>
-          <p className="text-xs text-[#8B9AB5] mt-0.5">
-            Comparative historical margins, voter turnout curves, and demographic distribution models.
-          </p>
         </div>
 
         {/* View mode toggle */}
-        <div className="flex items-center gap-2 text-xs">
+        <div className="relative z-10 flex items-center gap-3 shrink-0">
           <span className="status-pill status-pill-green flex items-center gap-1.5 font-bold">
             <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse" />
             <span>LIVE PREDICTIVE ENGINE</span>
           </span>
-          <span className="text-xs font-mono text-[#8B9AB5] bg-[#111B2B] px-2.5 py-1 rounded border border-[#1D304A]">
-            TOTAL BALLOTS: <strong className="text-[#F3F6FC]">{totalVotes.toLocaleString()}</strong>
+          <span
+            className="inline-flex items-center justify-center font-mono font-semibold text-[#8B9AB5] bg-[#111B2B] border border-[#1D304A] leading-normal"
+            style={{ padding: '10px 18px', borderRadius: '8px', fontSize: '12px' }}
+          >
+            TOTAL BALLOTS: <strong className="text-[#F3F6FC] ml-1.5">{totalVotes.toLocaleString()}</strong>
           </span>
         </div>
       </div>
 
       {/* Navigation Sub-Tabs */}
-      <div className="flex items-center gap-2 border-b border-[#1D304A] pb-2">
+      <div className="flex flex-wrap items-center gap-2.5 border-b border-[#1D304A] pb-4">
         <button
           type="button"
           onClick={() => setActiveTab('turnout')}
-          className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+          className={`inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg text-[13px] font-semibold leading-normal transition-all cursor-pointer ${
             activeTab === 'turnout'
               ? 'bg-[#F5B72B] text-[#070B12] shadow-[0_0_12px_rgba(245,183,43,0.3)]'
               : 'text-[#8B9AB5] hover:text-[#F3F6FC] hover:bg-[#111B2B]'
           }`}
         >
-          <BarChart2 size={14} />
+          <BarChart2 size={15} />
           <span>LGA Turnout & Vote Shares</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('forecast')}
-          className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+          className={`inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg text-[13px] font-semibold leading-normal transition-all cursor-pointer ${
             activeTab === 'forecast'
               ? 'bg-[#F5B72B] text-[#070B12] shadow-[0_0_12px_rgba(245,183,43,0.3)]'
               : 'text-[#8B9AB5] hover:text-[#F3F6FC] hover:bg-[#111B2B]'
           }`}
         >
-          <TrendingUp size={14} />
+          <TrendingUp size={15} />
           <span>Turnout Velocity Curves & Sensitivity Simulator</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('integrity')}
-          className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+          className={`inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg text-[13px] font-semibold leading-normal transition-all cursor-pointer ${
             activeTab === 'integrity'
               ? 'bg-[#F5B72B] text-[#070B12] shadow-[0_0_12px_rgba(245,183,43,0.3)]'
               : 'text-[#8B9AB5] hover:text-[#F3F6FC] hover:bg-[#111B2B]'
           }`}
         >
-          <ShieldCheck size={14} />
+          <ShieldCheck size={15} />
           <span>Forensic Statistical Integrity & Benford&apos;s Law</span>
         </button>
       </div>
 
       {/* Tab 1: LGA Turnout & Vote Shares (The exact 2 boxes requested by the user, greatly improved) */}
       {activeTab === 'turnout' && (
-        <div className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Box 1: LGA Turnout Comparison */}
-            <div className="command-card p-4 space-y-3">
-              <div className="flex items-center justify-between pb-2 border-b border-[#1D304A]">
+            <div
+              className="command-card flex flex-col gap-5"
+              style={{
+                padding: '28px 32px',
+                borderRadius: '18px',
+                background: '#0C1420',
+                border: '1px solid rgba(255, 255, 255, 0.1)',
+                boxShadow: '0 6px 24px rgba(0, 0, 0, 0.35)',
+              }}
+            >
+              <div className="flex items-center justify-between pb-4 border-b border-white/10">
                 <h3 className="section-title text-xs tracking-wider text-[#F3F6FC]">
                   LGA TURNOUT COMPARISON
                 </h3>
                 <span className="text-[11px] text-[#8B9AB5]">Reporting vs Registered</span>
               </div>
 
-              <div className="space-y-2.5">
+              <div className="space-y-3">
                 {enhancedLgas.map((lga) => (
                   <div
                     key={lga.id}
-                    className="p-3 rounded-xl bg-[#111B2B] border border-[#1D304A] space-y-2 hover:border-[#294362] transition-colors"
+                    className="rounded-xl bg-[#111B2B] border border-[#1D304A] space-y-3 hover:border-[#294362] transition-colors"
+                    style={{ padding: '16px 20px', borderRadius: '12px' }}
                   >
                     <div className="flex justify-between items-center text-xs">
                       <div>
@@ -308,8 +337,17 @@ export default function AnalyticsPage() {
             </div>
 
             {/* Box 2: Candidate Vote Share Breakdown */}
-            <div className="command-card p-4 space-y-3">
-              <div className="flex items-center justify-between pb-2 border-b border-[#1D304A]">
+            <div
+              className="command-card flex flex-col gap-5"
+              style={{
+                padding: '28px 32px',
+                borderRadius: '18px',
+                background: '#0C1420',
+                border: '1px solid rgba(255, 255, 255, 0.1)',
+                boxShadow: '0 6px 24px rgba(0, 0, 0, 0.35)',
+              }}
+            >
+              <div className="flex items-center justify-between pb-4 border-b border-white/10">
                 <h3 className="section-title text-xs tracking-wider text-[#F3F6FC]">
                   CANDIDATE VOTE SHARE BREAKDOWN
                 </h3>
@@ -318,11 +356,12 @@ export default function AnalyticsPage() {
                 </span>
               </div>
 
-              <div className="space-y-2.5">
+              <div className="space-y-3">
                 {candidates.map((cand) => (
                   <div
                     key={cand.id}
-                    className="p-3 rounded-xl bg-[#111B2B] border border-[#1D304A] space-y-2 hover:border-[#294362] transition-colors"
+                    className="rounded-xl bg-[#111B2B] border border-[#1D304A] space-y-3 hover:border-[#294362] transition-colors"
+                    style={{ padding: '16px 20px', borderRadius: '12px' }}
                   >
                     <div className="flex justify-between items-center text-xs">
                       <div className="flex items-center gap-2">
@@ -363,7 +402,10 @@ export default function AnalyticsPage() {
               </div>
 
               {/* Statistical Victory Projection Banner */}
-              <div className="p-3 rounded-xl bg-[#0D1624] border border-[#1D304A] space-y-1 text-xs">
+              <div
+                className="rounded-xl bg-[#0D1624] border border-[#1D304A] space-y-2 text-xs"
+                style={{ padding: '18px 22px', borderRadius: '12px' }}
+              >
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-[#F3F6FC] flex items-center gap-1.5">
                     <Award size={14} className="text-[#F5B72B]" />
@@ -382,10 +424,19 @@ export default function AnalyticsPage() {
 
       {/* Tab 2: Turnout Velocity Curves & Sensitivity Simulator */}
       {activeTab === 'forecast' && (
-        <div className="space-y-4">
+        <div className="space-y-6">
           {/* Hourly Turnout Comparison Chart */}
-          <div className="command-card p-4 space-y-3">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[#1D304A]">
+          <div
+            className="command-card flex flex-col gap-5"
+            style={{
+              padding: '28px 32px',
+              borderRadius: '18px',
+              background: '#0C1420',
+              border: '1px solid rgba(255, 255, 255, 0.1)',
+              boxShadow: '0 6px 24px rgba(0, 0, 0, 0.35)',
+            }}
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-white/10">
               <div>
                 <h3 className="section-title text-xs tracking-wider text-[#F3F6FC]">
                   HOURLY VOTER TURNOUT TRAJECTORY (08:00 – 18:00 WAT)
@@ -446,8 +497,17 @@ export default function AnalyticsPage() {
           </div>
 
           {/* Interactive Sensitivity Simulator */}
-          <div className="command-card p-4 space-y-3 border-[#00F0FF]/40">
-            <div className="flex items-center justify-between pb-2 border-b border-[#1D304A]">
+          <div
+            className="command-card flex flex-col gap-5"
+            style={{
+              padding: '28px 32px',
+              borderRadius: '18px',
+              background: '#0C1420',
+              border: '1px solid rgba(0, 240, 255, 0.2)',
+              boxShadow: '0 6px 24px rgba(0, 0, 0, 0.35)',
+            }}
+          >
+            <div className="flex items-center justify-between pb-4 border-b border-white/10">
               <div className="flex items-center gap-2 text-[#00F0FF]">
                 <Sliders size={16} />
                 <h3 className="section-title text-xs tracking-wider text-[#00F0FF]">
@@ -461,8 +521,11 @@ export default function AnalyticsPage() {
               Simulate uncollated votes in remaining Ohafia and Arochukwu polling units to test outcome sensitivity.
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-              <div className="space-y-3 bg-[#0D1624] border border-[#1D304A] rounded-xl p-3.5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div
+                className="space-y-5 bg-[#0D1624] border border-[#1D304A] rounded-xl"
+                style={{ padding: '20px 24px', borderRadius: '14px' }}
+              >
                 <div>
                   <div className="flex justify-between text-xs text-[#F3F6FC] mb-1">
                     <span>Uncollated Ballots Pool:</span>
@@ -497,7 +560,10 @@ export default function AnalyticsPage() {
               </div>
 
               {/* Simulated Outcome Display */}
-              <div className="p-3.5 rounded-xl bg-[#111B2B] border border-[#1D304A] flex flex-col justify-between">
+              <div
+                className="rounded-xl bg-[#111B2B] border border-[#1D304A] flex flex-col justify-between"
+                style={{ padding: '20px 24px', borderRadius: '14px' }}
+              >
                 <div>
                   <div className="text-[10px] uppercase font-bold text-[#8B9AB5] mb-1">Simulated Final Lead</div>
                   <div
@@ -525,8 +591,17 @@ export default function AnalyticsPage() {
 
       {/* Tab 3: Forensic Statistical Integrity & Benford's Law */}
       {activeTab === 'integrity' && (
-        <div className="command-card p-4 space-y-4">
-          <div className="flex items-center justify-between pb-2 border-b border-[#1D304A]">
+        <div
+          className="command-card flex flex-col gap-6"
+          style={{
+            padding: '28px 32px',
+            borderRadius: '18px',
+            background: '#0C1420',
+            border: '1px solid rgba(255, 255, 255, 0.1)',
+            boxShadow: '0 6px 24px rgba(0, 0, 0, 0.35)',
+          }}
+        >
+          <div className="flex items-center justify-between pb-4 border-b border-white/10">
             <div className="flex items-center gap-2 text-[#22C55E]">
               <ShieldCheck size={18} />
               <h3 className="section-title text-xs tracking-wider text-[#22C55E]">
@@ -536,27 +611,36 @@ export default function AnalyticsPage() {
             <span className="status-pill status-pill-green">96.2% Benford Conformance</span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <div className="p-3 rounded-xl bg-[#111B2B] border border-[#1D304A] space-y-1">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div
+              className="rounded-xl bg-[#111B2B] border border-[#1D304A] flex flex-col gap-2"
+              style={{ padding: '22px 26px', borderRadius: '14px' }}
+            >
               <span className="text-[10px] text-[#8B9AB5] uppercase font-bold">Benford&apos;s Law Score</span>
-              <div className="text-base font-black text-[#22C55E] font-mono-num">96.2% Match</div>
-              <p className="text-[11px] text-[#8B9AB5]">
+              <div className="text-xl font-black text-[#22C55E] font-mono-num">96.2% Match</div>
+              <p className="text-xs text-[#8B9AB5] leading-relaxed">
                 Leading digit frequencies across 546 polling units conform to natural electoral distribution.
               </p>
             </div>
 
-            <div className="p-3 rounded-xl bg-[#111B2B] border border-[#EF4444]/40 space-y-1">
+            <div
+              className="rounded-xl bg-[#111B2B] border border-[#EF4444]/40 flex flex-col gap-2"
+              style={{ padding: '22px 26px', borderRadius: '14px' }}
+            >
               <span className="text-[10px] text-[#EF4444] uppercase font-bold">Statistical Outliers</span>
-              <div className="text-base font-black text-[#EF4444] font-mono-num">2 Units Flagged</div>
-              <p className="text-[11px] text-[#8B9AB5]">
-                Ohafia Ward 7 (PU-0234 & PU-0355) exceed 3σ standard deviation thresholds.
+              <div className="text-xl font-black text-[#EF4444] font-mono-num">2 Units Flagged</div>
+              <p className="text-xs text-[#8B9AB5] leading-relaxed">
+                Ohafia Ward 7 (PU-0234 &amp; PU-0355) exceed 3σ standard deviation thresholds.
               </p>
             </div>
 
-            <div className="p-3 rounded-xl bg-[#111B2B] border border-[#1D304A] space-y-1">
+            <div
+              className="rounded-xl bg-[#111B2B] border border-[#1D304A] flex flex-col gap-2"
+              style={{ padding: '22px 26px', borderRadius: '14px' }}
+            >
               <span className="text-[10px] text-[#8B9AB5] uppercase font-bold">Rejected Ballots Ratio</span>
-              <div className="text-base font-black text-[#00F0FF] font-mono-num">1.18% (1,217 votes)</div>
-              <p className="text-[11px] text-[#8B9AB5]">
+              <div className="text-xl font-black text-[#00F0FF] font-mono-num">1.18% (1,217 votes)</div>
+              <p className="text-xs text-[#8B9AB5] leading-relaxed">
                 Normal invalid ballot threshold (&lt; 3.0%). No ballot box stuffing signature detected.
               </p>
             </div>

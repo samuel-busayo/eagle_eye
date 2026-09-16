@@ -217,7 +217,7 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
 
                           {item.badge && expanded && (
                             <span
-                              className="inline-flex items-center justify-center text-[10px] font-bold px-2 py-0.5 rounded-full ml-auto leading-none"
+                              className="inline-flex items-center justify-center text-[10.5px] font-bold px-2 py-0.5 rounded-md ml-auto leading-normal min-w-[20px]"
                               style={{
                                 background: 'rgba(239,68,68,0.15)',
                                 color: '#F87171',
@@ -253,7 +253,7 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
                     Campaign Posture
                   </span>
                 </div>
-                <span className="inline-flex items-center justify-center text-[10px] font-black px-2 py-0.5 rounded-md leading-none" style={{ background: 'rgba(0,229,153,0.12)', color: '#00E599', border: '1px solid rgba(0,229,153,0.25)' }}>
+                <span className="inline-flex items-center justify-center text-[10px] font-black px-2.5 py-1 rounded-md leading-none min-w-[24px]" style={{ background: 'rgba(0,229,153,0.12)', color: '#00E599', border: '1px solid rgba(0,229,153,0.25)' }}>
                   A+
                 </span>
               </div>

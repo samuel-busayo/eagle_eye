@@ -91,33 +91,51 @@ export function TacticalRadarMap({
   ];
 
   return (
-    <div className="command-card p-4 border-[#294362]/60 relative overflow-hidden">
+    <div 
+      className="command-card relative overflow-hidden"
+      style={{
+        padding: '30px 34px',
+        borderRadius: '18px',
+        background: '#0C1420',
+        border: '1px solid rgba(41, 67, 98, 0.6)',
+        boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4)',
+      }}
+    >
       {/* Top Header of the Tactical Radar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3 border-b border-[#1D304A]">
-        <div className="flex items-center gap-2">
-          <Compass size={17} className="text-[#00F0FF] animate-spin-slow" />
-          <h3 className="section-title text-xs tracking-wider text-[#F3F6FC]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 mb-5 border-b border-[#1D304A]">
+        <div className="flex items-center gap-3">
+          <Compass size={20} className="text-[#00F0FF] animate-spin-slow" />
+          <h3 className="section-title text-sm tracking-wider text-[#F3F6FC] font-black">
             ABIA NORTH GEOGRAPHIC SITUATION RADAR & FIELD TELEMETRY
           </h3>
         </div>
 
-        <div className="flex items-center gap-3 text-xs">
-          <div className="flex items-center gap-1.5 text-[#22C55E]">
+        <div className="flex flex-wrap items-center gap-3.5 text-xs">
+          <div 
+            className="flex items-center gap-2 text-[#22C55E] bg-[#22C55E]/10 border border-[#22C55E]/30"
+            style={{ padding: '6px 14px', borderRadius: '8px' }}
+          >
             <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse" />
-            <span className="font-mono text-[11px]">532/546 Field Agents Checked In</span>
+            <span className="font-mono text-[11px] font-bold">532/546 Field Agents Checked In</span>
           </div>
 
-          <div className="flex items-center gap-1.5 text-[#00F0FF] font-mono text-[11px]">
-            <Radio size={12} />
+          <div 
+            className="flex items-center gap-2 text-[#00F0FF] font-mono text-[11px] font-bold bg-[#00F0FF]/10 border border-[#00F0FF]/30"
+            style={{ padding: '6px 14px', borderRadius: '8px' }}
+          >
+            <Radio size={13} />
             <span>MESH ACTIVE</span>
           </div>
         </div>
       </div>
 
       {/* Main Grid: Radar SVG on left, Telemetry on right */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
         {/* Radar Vector SVG Container */}
-        <div className="md:col-span-8 bg-[#090F1C] border border-[#1D304A] rounded-xl p-3 relative flex items-center justify-center min-h-[300px] overflow-hidden">
+        <div 
+          className="md:col-span-8 bg-[#090F1C] border border-[#1D304A] rounded-2xl relative flex items-center justify-center min-h-[320px] overflow-hidden"
+          style={{ padding: '24px 20px' }}
+        >
           {/* Subtle Radar Grid Lines */}
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,240,255,0.04)_0%,transparent_70%)] pointer-events-none" />
           <div className="absolute inset-0 opacity-15 pointer-events-none bg-[linear-gradient(to_right,#1D304A_1px,transparent_1px),linear-gradient(to_bottom,#1D304A_1px,transparent_1px)] bg-[size:32px_32px]" />
@@ -249,65 +267,110 @@ export function TacticalRadarMap({
         </div>
 
         {/* Right: Telemetry & Rapid Response Feed */}
-        <div className="md:col-span-4 space-y-3">
-          {/* Active Alert Widget */}
-          <div className="p-3 rounded-xl bg-[#111B2B] border border-[#1D304A] space-y-2">
-            <div className="flex items-center justify-between text-xs pb-1 border-b border-[#1D304A]">
-              <span className="font-bold text-[#F3F6FC]">Operational Hotspots</span>
-              <span className="status-pill status-pill-red text-[10px]">1 Discrepancy</span>
+        <div className="md:col-span-4 space-y-4">
+          {/* Active Alert Widget: Operational Hotspots */}
+          <div 
+            className="bg-[#101A29] border border-[#1D304A] shadow-md flex flex-col justify-between"
+            style={{
+              padding: '22px 24px',
+              borderRadius: '16px',
+            }}
+          >
+            <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-[#1D304A]">
+              <div className="flex items-center gap-2">
+                <AlertTriangle size={16} className="text-[#EF4444]" />
+                <span className="font-bold text-sm text-[#F3F6FC] tracking-wide">Operational Hotspots</span>
+              </div>
+              <span 
+                className="status-pill status-pill-red font-mono font-extrabold uppercase"
+                style={{ padding: '5px 12px', fontSize: '10px' }}
+              >
+                1 Discrepancy
+              </span>
             </div>
 
-            <div className="space-y-1.5 text-xs">
-              <div className="p-2 rounded bg-[#0D1624] border border-[#EF4444]/30">
-                <div className="flex items-center justify-between text-[#EF4444] font-bold text-[11px]">
+            <div className="space-y-3">
+              <div 
+                className="bg-[#0B121E] transition-all hover:bg-[#0E1726]"
+                style={{
+                  padding: '16px 20px',
+                  borderRadius: '12px',
+                  border: '1px solid rgba(239, 68, 68, 0.4)',
+                }}
+              >
+                <div className="flex items-center justify-between text-[#EF4444] font-bold text-xs tracking-wide">
                   <span>Ohafia Ward 7 (Asaga)</span>
-                  <span>+282 votes</span>
+                  <span className="font-mono font-extrabold bg-[#EF4444]/15 px-2 py-0.5 rounded text-[11px]">+282 votes</span>
                 </div>
-                <p className="text-[10px] text-[#8B9AB5] mt-0.5">
+                <p className="text-[12px] text-[#8B9AB5] mt-2 leading-relaxed">
                   Over-reporting on Ward collation EC8B sheet. Field PU physical forms verified.
                 </p>
               </div>
 
-              <div className="p-2 rounded bg-[#0D1624] border border-[#F5B72B]/30">
-                <div className="flex items-center justify-between text-[#F5B72B] font-bold text-[11px]">
+              <div 
+                className="bg-[#0B121E] transition-all hover:bg-[#0E1726]"
+                style={{
+                  padding: '16px 20px',
+                  borderRadius: '12px',
+                  border: '1px solid rgba(245, 183, 43, 0.4)',
+                }}
+              >
+                <div className="flex items-center justify-between text-[#F5B72B] font-bold text-xs tracking-wide">
                   <span>Arochukwu Ward 12</span>
-                  <span>Delayed PU</span>
+                  <span className="font-mono font-extrabold bg-[#F5B72B]/15 px-2 py-0.5 rounded text-[11px]">Delayed PU</span>
                 </div>
-                <p className="text-[10px] text-[#8B9AB5] mt-0.5">
+                <p className="text-[12px] text-[#8B9AB5] mt-2 leading-relaxed">
                   Mountain mesh packet retrying transmission.
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Live Dispatch Tracker Widget */}
+          {/* Live Dispatch Tracker Widget or Rapid Response Readiness */}
           {activeDispatch ? (
-            <div className="p-3 rounded-xl bg-[#00F0FF]/10 border border-[#00F0FF]/40 space-y-2 animate-command-fade">
-              <div className="flex items-center justify-between text-xs pb-1 border-b border-[#00F0FF]/20">
-                <div className="flex items-center gap-1.5 text-[#00F0FF] font-bold">
-                  <Car size={14} />
+            <div 
+              className="bg-[#00F0FF]/10 border border-[#00F0FF]/40 animate-command-fade shadow-lg"
+              style={{
+                padding: '20px 24px',
+                borderRadius: '16px',
+              }}
+            >
+              <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#00F0FF]/25">
+                <div className="flex items-center gap-2 text-[#00F0FF] font-bold text-xs tracking-wide">
+                  <Car size={16} />
                   <span>{activeDispatch.unitCallsign} Dispatched</span>
                 </div>
-                <span className="text-[10px] font-mono-num font-bold text-[#22C55E]">
+                <span className="font-mono text-xs font-extrabold text-[#22C55E] bg-[#22C55E]/15 px-2.5 py-1 rounded-md border border-[#22C55E]/30">
                   ETA ~{activeDispatch.etaMinutes}m
                 </span>
               </div>
 
-              <div className="text-[11px] text-[#F3F6FC]">
+              <div className="text-xs text-[#F3F6FC] leading-relaxed">
                 <div>Target: <strong>{activeDispatch.destination}</strong></div>
-                <div className="text-[#8B9AB5] text-[10px] mt-0.5">
+                <div className="text-[#8B9AB5] text-[11.5px] mt-1.5">
                   Lead: {activeDispatch.leadOfficer}
                 </div>
               </div>
 
-              <div className="text-[10px] font-mono text-[#00F0FF] pt-1 border-t border-[#00F0FF]/20">
-                COMMS: {activeDispatch.radioFrequency}
+              <div className="text-[11px] font-mono font-bold text-[#00F0FF] pt-3 mt-3 border-t border-[#00F0FF]/20 flex items-center gap-1.5">
+                <Radio size={13} />
+                <span>COMMS: {activeDispatch.radioFrequency}</span>
               </div>
             </div>
           ) : (
-            <div className="p-3 rounded-xl bg-[#111B2B] border border-[#1D304A] text-xs text-[#8B9AB5]">
-              <div className="font-bold text-[#F3F6FC] mb-1">Rapid Response Readiness</div>
-              <p className="text-[11px]">
+            <div 
+              className="bg-[#101A29] border border-[#1D304A] transition-all hover:border-[#3B82F6]/50 shadow-md flex flex-col justify-center"
+              style={{
+                padding: '20px 24px',
+                borderRadius: '16px',
+                minHeight: '100px',
+              }}
+            >
+              <div className="flex items-center gap-2 text-sm font-bold text-[#F3F6FC] mb-2 tracking-wide">
+                <ShieldAlert size={16} className="text-[#3B82F6]" />
+                <span>Rapid Response Readiness</span>
+              </div>
+              <p className="text-xs text-[#8B9AB5] leading-relaxed">
                 3 mobile units on hot standby at Bende & Ohafia operational forward bases. Ready for immediate deployment.
               </p>
             </div>

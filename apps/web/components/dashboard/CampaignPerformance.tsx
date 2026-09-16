@@ -35,17 +35,21 @@ export function CampaignPerformance({
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2">
           {/* Filter Pills with overflow protection */}
-          <div className="flex items-center p-0.5 rounded-lg bg-[#0A1220] border border-white/10 overflow-x-auto custom-scrollbar">
+          <div
+            className="flex items-center rounded-xl bg-[#0A1220] border border-white/10 overflow-x-auto custom-scrollbar"
+            style={{ padding: '3px 4px', gap: '3px' }}
+          >
             {(['Overall', 'By LGA', 'By Ward'] as const).map((tab) => (
               <button
                 key={tab}
                 type="button"
                 onClick={() => setFilter(tab)}
-                className={`soc-filter-pill whitespace-nowrap text-[8.5px] px-2 py-0.5 ${
+                className={`soc-filter-pill whitespace-nowrap text-[11px] font-bold ${
                   filter === tab ? 'soc-filter-pill-active' : 'soc-filter-pill-inactive'
                 }`}
+                style={{ padding: '4px 10px', minHeight: '26px', borderRadius: '6px' }}
               >
                 {tab}
               </button>
@@ -55,18 +59,22 @@ export function CampaignPerformance({
           <button
             type="button"
             onClick={onViewAll}
-            className="flex items-center gap-1 cursor-pointer transition-opacity hover:opacity-80 text-[#00F0FF] text-[10px] font-bold tracking-wider uppercase ml-1 shrink-0"
+            className="flex items-center gap-1.5 cursor-pointer transition-opacity hover:opacity-80 text-[#00F0FF] text-[11px] font-bold tracking-wider uppercase ml-1 shrink-0"
+            style={{ padding: '4px 8px' }}
           >
             <span>View All</span>
-            <ChevronRight size={11} />
+            <ChevronRight size={13} />
           </button>
         </div>
       </div>
 
       {/* Main Stats Body with Responsive Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-12 items-center gap-3 sm:gap-4 flex-1 my-1">
+      <div className="grid grid-cols-1 sm:grid-cols-12 items-center gap-4 sm:gap-5 flex-1 my-2">
         {/* Left: Gauge + Growth Score */}
-        <div className="sm:col-span-5 flex items-center gap-3.5 p-2.5 rounded-xl bg-white/[0.02] border border-white/5">
+        <div
+          className="sm:col-span-5 flex items-center gap-4 rounded-xl bg-white/[0.025] border border-white/10 shadow-sm"
+          style={{ padding: '16px 18px', borderRadius: '14px' }}
+        >
           {/* Circular Donut Gauge */}
           <div className="relative w-20 h-20 shrink-0 flex items-center justify-center">
             <svg className="w-20 h-20 -rotate-90" viewBox="0 0 36 36">
@@ -89,64 +97,82 @@ export function CampaignPerformance({
               />
             </svg>
             <div className="absolute inset-0 flex items-center justify-center">
-              <span className="text-lg font-black text-[#EEF2FA] font-mono-num">
+              <span className="text-xl font-black text-[#EEF2FA] font-mono-num">
                 {data.overallScore}%
               </span>
             </div>
           </div>
 
           <div>
-            <div className="text-xs font-bold text-[#EEF2FA] leading-tight">Readiness Score</div>
-            <div className="text-[10.5px] font-semibold text-[#00E599] flex items-center gap-1 mt-1">
-              <TrendingUp size={12} />
+            <div className="text-xs sm:text-[13px] font-bold text-[#EEF2FA] leading-tight">Readiness Score</div>
+            <div className="text-xs font-semibold text-[#00E599] flex items-center gap-1.5 mt-1.5">
+              <TrendingUp size={13} />
               <span>{data.weeklyGrowth}</span>
             </div>
           </div>
         </div>
 
         {/* Right: Breakdown List with generous box-model padding */}
-        <div className="sm:col-span-7 space-y-1.5 sm:space-y-2 pt-2 sm:pt-0 sm:pl-3 border-t sm:border-t-0 sm:border-l border-white/10">
+        <div className="sm:col-span-7 space-y-2.5 pt-2 sm:pt-0 sm:pl-4 border-t sm:border-t-0 sm:border-l border-white/10">
           {/* Volunteers */}
-          <div className="flex items-center justify-between text-xs p-1.5 rounded-lg hover:bg-white/[0.03] transition-colors">
-            <div className="flex items-center gap-2">
-              <Users size={12} className="text-[#8A9BB8]" />
-              <span className="text-[#8A9BB8] text-[11px] font-medium">Volunteers Active</span>
+          <div
+            className="flex items-center justify-between text-xs rounded-lg hover:bg-white/[0.04] transition-colors"
+            style={{ padding: '8px 12px', borderRadius: '8px' }}
+          >
+            <div className="flex items-center gap-2.5">
+              <Users size={14} className="text-[#8A9BB8]" />
+              <span className="text-[#8A9BB8] text-xs font-medium">Volunteers Active</span>
             </div>
-            <div className="flex items-center gap-2 font-mono-num">
-              <span className="font-black text-[#EEF2FA] text-xs">
+            <div className="flex items-center gap-2.5 font-mono-num">
+              <span className="font-black text-[#EEF2FA] text-xs sm:text-[13px]">
                 {data.volunteerActivity.count.toLocaleString()}
               </span>
-              <span className="text-[9.5px] font-bold text-[#00E599] px-1 py-0.2 rounded bg-[#00E599]/10">
+              <span
+                className="inline-flex items-center justify-center text-[10px] font-bold text-[#00E599] bg-[#00E599]/15 border border-[#00E599]/30 leading-normal"
+                style={{ padding: '2px 8px', borderRadius: '5px' }}
+              >
                 {data.volunteerActivity.change}
               </span>
             </div>
           </div>
 
           {/* Community Reach */}
-          <div className="flex items-center justify-between text-xs p-1.5 rounded-lg hover:bg-white/[0.03] transition-colors">
-            <div className="flex items-center gap-2">
-              <Compass size={12} className="text-[#8A9BB8]" />
-              <span className="text-[#8A9BB8] text-[11px] font-medium">Voter Outreach</span>
+          <div
+            className="flex items-center justify-between text-xs rounded-lg hover:bg-white/[0.04] transition-colors"
+            style={{ padding: '8px 12px', borderRadius: '8px' }}
+          >
+            <div className="flex items-center gap-2.5">
+              <Compass size={14} className="text-[#8A9BB8]" />
+              <span className="text-[#8A9BB8] text-xs font-medium">Voter Outreach</span>
             </div>
-            <div className="flex items-center gap-2 font-mono-num">
-              <span className="font-black text-[#EEF2FA] text-xs">
+            <div className="flex items-center gap-2.5 font-mono-num">
+              <span className="font-black text-[#EEF2FA] text-xs sm:text-[13px]">
                 {data.communityReach.count.toLocaleString()}
               </span>
-              <span className="text-[9.5px] font-bold text-[#00E599] px-1 py-0.2 rounded bg-[#00E599]/10">
+              <span
+                className="inline-flex items-center justify-center text-[10px] font-bold text-[#00E599] bg-[#00E599]/15 border border-[#00E599]/30 leading-normal"
+                style={{ padding: '2px 8px', borderRadius: '5px' }}
+              >
                 {data.communityReach.change}
               </span>
             </div>
           </div>
 
           {/* Engagement Rate */}
-          <div className="flex items-center justify-between text-xs p-1.5 rounded-lg hover:bg-white/[0.03] transition-colors">
-            <div className="flex items-center gap-2">
-              <Radio size={12} className="text-[#8A9BB8]" />
-              <span className="text-[#8A9BB8] text-[11px] font-medium">Field Engagement</span>
+          <div
+            className="flex items-center justify-between text-xs rounded-lg hover:bg-white/[0.04] transition-colors"
+            style={{ padding: '8px 12px', borderRadius: '8px' }}
+          >
+            <div className="flex items-center gap-2.5">
+              <Radio size={14} className="text-[#8A9BB8]" />
+              <span className="text-[#8A9BB8] text-xs font-medium">Field Engagement</span>
             </div>
-            <div className="flex items-center gap-2 font-mono-num">
-              <span className="font-black text-[#EEF2FA] text-xs">{data.engagementRate.rate}</span>
-              <span className="text-[9.5px] font-bold text-[#00E599] px-1 py-0.2 rounded bg-[#00E599]/10">
+            <div className="flex items-center gap-2.5 font-mono-num">
+              <span className="font-black text-[#EEF2FA] text-xs sm:text-[13px]">{data.engagementRate.rate}</span>
+              <span
+                className="inline-flex items-center justify-center text-[10px] font-bold text-[#00E599] bg-[#00E599]/15 border border-[#00E599]/30 leading-normal"
+                style={{ padding: '2px 8px', borderRadius: '5px' }}
+              >
                 {data.engagementRate.change}
               </span>
             </div>

@@ -49,92 +49,118 @@ export function ActiveUserSessions() {
   ];
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-4.5 select-none">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 select-none">
       {/* ══ Left: Active user sessions (8 cols) ══ */}
-      <div className="lg:col-span-8 command-card p-5 sm:p-6 flex flex-col justify-between min-h-[300px]">
+      <div
+        className="lg:col-span-8 command-card flex flex-col justify-between min-h-[300px]"
+        style={{ padding: '24px 28px' }}
+      >
         {/* Header */}
-        <div className="flex items-center justify-between pb-3.5 mb-2 shrink-0 border-b border-white/[0.07]">
+        <div className="flex items-center justify-between pb-4 mb-3 shrink-0 border-b border-white/[0.08]">
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <Users size={13} className="text-[#00D4FF]" />
-              <span className="text-[10px] font-black tracking-[0.16em] uppercase text-[#00D4FF]">
+            <div className="flex items-center gap-2 mb-1.5">
+              <Users size={14} className="text-[#00D4FF]" />
+              <span className="text-[10.5px] font-black tracking-[0.16em] uppercase text-[#00D4FF]">
                 IDENTITY
               </span>
             </div>
-            <h3 className="text-sm sm:text-base font-bold text-[#F1F5FB] tracking-tight font-display">
+            <h3 className="text-base font-bold text-[#F1F5FB] tracking-tight font-display">
               Active user sessions
             </h3>
-            <p className="text-[11.5px] text-[#6E8098] mt-0.5">247 sessions · 3 high-risk</p>
+            <p className="text-[12px] text-[#8A9BB8] mt-0.5 font-medium">247 sessions · 3 high-risk</p>
           </div>
 
           <button
             type="button"
-            className="flex items-center gap-1 cursor-pointer transition-colors hover:text-white text-[#00F0FF] text-[11px] font-bold tracking-wider"
+            className="inline-flex items-center gap-1.5 cursor-pointer transition-colors hover:bg-white/[0.06] text-[#00F0FF] text-[12px] font-bold tracking-wide uppercase select-none shrink-0"
+            style={{ height: '34px', padding: '6px 14px', borderRadius: '8px' }}
           >
             <span>Manage IAM</span>
-            <ChevronRight size={13} />
+            <ChevronRight size={14} />
           </button>
         </div>
 
         {/* Sessions Table */}
         <div className="flex-1 overflow-x-auto custom-scrollbar">
-          <table className="w-full text-left border-collapse min-w-[550px]">
+          <table className="w-full text-left border-collapse min-w-[650px]">
             <thead>
-              <tr className="border-b border-white/[0.05] text-[#55677D] text-[9.5px] font-bold tracking-[0.14em] uppercase">
-                <th className="py-3 px-4">USER</th>
-                <th className="py-3 px-4">ROLE</th>
-                <th className="py-3 px-4">MFA</th>
-                <th className="py-3 px-4">LOCATION</th>
-                <th className="py-3 px-4">DEVICE</th>
-                <th className="py-3 px-4">RISK</th>
+              <tr className="border-b border-white/[0.08] text-[#6B7A90] text-[10px] font-bold tracking-[0.14em] uppercase">
+                <th style={{ padding: '14px 18px', minWidth: '200px' }}>USER</th>
+                <th style={{ padding: '14px 18px', minWidth: '130px' }}>ROLE</th>
+                <th style={{ padding: '14px 18px', minWidth: '120px' }}>MFA</th>
+                <th style={{ padding: '14px 18px', minWidth: '130px' }}>LOCATION</th>
+                <th style={{ padding: '14px 18px', minWidth: '130px' }}>DEVICE</th>
+                <th style={{ padding: '14px 18px', minWidth: '90px' }}>RISK</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/[0.04]">
               {SESSIONS.map((s, idx) => (
-                <tr key={idx} className="hover:bg-white/[0.02] transition-colors">
-                  <td className="py-3.5 px-4">
+                <tr key={idx} className="hover:bg-white/[0.04] transition-colors">
+                  <td style={{ padding: '16px 18px' }}>
                     <div className="flex items-center gap-2.5">
                       <div
-                        className="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold text-[#060B14] shrink-0"
+                        className="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold text-[#060B14] shrink-0 shadow-sm"
                         style={{ background: s.avatarBg }}
                       >
                         {s.avatarInit}
                       </div>
                       <div>
-                        <div className="text-[12px] font-semibold text-[#EEF2FA] leading-tight">
+                        <div className="text-[13px] font-semibold text-[#EEF2FA] leading-tight">
                           {s.email}
                         </div>
                       </div>
                     </div>
                   </td>
 
-                  <td className="py-3.5 px-4 text-[11.5px] text-[#8FA8C8]">{s.role}</td>
+                  <td style={{ padding: '16px 18px' }} className="text-[12.5px] font-medium text-[#A0B0C8]">{s.role}</td>
 
-                  <td className="py-3.5 px-4">
+                  <td style={{ padding: '16px 18px' }}>
                     {s.mfa ? (
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#00E599]">
+                      <span className="inline-flex items-center gap-1.5 text-[11.5px] font-bold text-[#00E599] select-none">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#00E599]" />
                         Enabled
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#FF4D6D]">
+                      <span className="inline-flex items-center gap-1.5 text-[11.5px] font-bold text-[#FF4D6D] select-none">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D6D]" />
                         Disabled
                       </span>
                     )}
                   </td>
 
-                  <td className="py-3.5 px-4 text-[11.5px] text-[#6E8098]">{s.location}</td>
+                  <td style={{ padding: '16px 18px' }} className="text-[12px] text-[#8A9BB8] font-medium">{s.location}</td>
 
-                  <td className="py-3.5 px-4 text-[11.5px] text-[#6E8098]">{s.device}</td>
+                  <td style={{ padding: '16px 18px' }} className="text-[12px] text-[#8A9BB8] font-medium">{s.device}</td>
 
-                  <td className="py-3.5 px-4">
+                  <td style={{ padding: '16px 18px' }}>
                     {s.risk === 'LOW' ? (
-                      <span className="inline-flex items-center justify-center px-2.5 py-1 rounded-full text-[9px] font-black tracking-wider uppercase border border-[#00E599]/30 bg-[#00E599]/10 text-[#00E599] leading-none">
+                      <span
+                        className="inline-flex items-center justify-center text-[10px] font-black tracking-wider uppercase select-none shrink-0"
+                        style={{
+                          background: 'rgba(0, 229, 153, 0.14)',
+                          color: '#00E599',
+                          border: '1px solid rgba(0, 229, 153, 0.35)',
+                          padding: '4px 12px',
+                          borderRadius: '6px',
+                          height: '24px',
+                          lineHeight: 1,
+                        }}
+                      >
                         LOW
                       </span>
                     ) : (
-                      <span className="inline-flex items-center justify-center px-2.5 py-1 rounded-full text-[9px] font-black tracking-wider uppercase border border-[#FF4D6D]/30 bg-[#FF4D6D]/10 text-[#FF4D6D] leading-none">
+                      <span
+                        className="inline-flex items-center justify-center text-[10px] font-black tracking-wider uppercase select-none shrink-0"
+                        style={{
+                          background: 'rgba(255, 77, 109, 0.14)',
+                          color: '#FF4D6D',
+                          border: '1px solid rgba(255, 77, 109, 0.35)',
+                          padding: '4px 12px',
+                          borderRadius: '6px',
+                          height: '24px',
+                          lineHeight: 1,
+                        }}
+                      >
                         HIGH
                       </span>
                     )}
@@ -147,71 +173,92 @@ export function ActiveUserSessions() {
       </div>
 
       {/* ══ Right: Access control (4 cols) ══ */}
-      <div className="lg:col-span-4 command-card p-5 sm:p-6 flex flex-col justify-between min-h-[300px]">
+      <div
+        className="lg:col-span-4 command-card flex flex-col justify-between min-h-[300px]"
+        style={{ padding: '24px 28px' }}
+      >
         {/* Header */}
-        <div className="flex items-center justify-between pb-3.5 mb-2 shrink-0 border-b border-white/[0.07]">
+        <div className="flex items-center justify-between pb-4 mb-3 shrink-0 border-b border-white/[0.08]">
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <Key size={13} className="text-[#A855F7]" />
-              <span className="text-[10px] font-black tracking-[0.16em] uppercase text-[#A855F7]">
+            <div className="flex items-center gap-2 mb-1.5">
+              <Key size={14} className="text-[#A855F7]" />
+              <span className="text-[10.5px] font-black tracking-[0.16em] uppercase text-[#A855F7]">
                 ACCESS
               </span>
             </div>
-            <h3 className="text-sm sm:text-base font-bold text-[#F1F5FB] tracking-tight font-display">
+            <h3 className="text-base font-bold text-[#F1F5FB] tracking-tight font-display">
               Access control
             </h3>
-            <p className="text-[11.5px] text-[#6E8098] mt-0.5">Pending 4 policies</p>
+            <p className="text-[12px] text-[#8A9BB8] mt-0.5 font-medium">Pending 4 policies</p>
           </div>
         </div>
 
-        {/* 3 Sub-Cards matching Screenshot 1 */}
-        <div className="space-y-2.5 my-auto">
+        {/* 3 Sub-Cards matching Sentinel standards with generous padding */}
+        <div className="space-y-3.5 my-auto">
           {/* Card 1: MFA Coverage */}
-          <div className="flex items-center justify-between p-3 rounded-xl border border-white/[0.06] bg-[#0A1220]/80">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-[#00E599]/10 border border-[#00E599]/30 text-[#00E599]">
-                <ShieldCheck size={16} />
+          <div
+            className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#0A1220]/80 shadow-sm"
+            style={{ padding: '16px 20px', borderRadius: '14px', minHeight: '70px' }}
+          >
+            <div className="flex items-center gap-3.5">
+              <div
+                className="flex items-center justify-center bg-[#00E599]/10 border border-[#00E599]/30 text-[#00E599] shrink-0"
+                style={{ width: '40px', height: '40px', borderRadius: '10px' }}
+              >
+                <ShieldCheck size={18} />
               </div>
               <div>
-                <div className="text-[9px] font-bold tracking-wider uppercase text-[#6E8098]">
+                <div className="text-[10px] font-bold tracking-wider uppercase text-[#8A9BB8] mb-1">
                   MFA COVERAGE
                 </div>
-                <div className="font-mono text-base font-black text-[#EEF2FA]">96.4%</div>
+                <div className="font-mono text-lg font-black text-[#EEF2FA] leading-none">96.4%</div>
               </div>
             </div>
-            <span className="text-[10px] font-bold text-[#00E599]">+1.2%</span>
+            <span className="text-[11px] font-bold text-[#00E599] font-mono-num shrink-0">+1.2%</span>
           </div>
 
           {/* Card 2: Privileged Accounts */}
-          <div className="flex items-center justify-between p-3 rounded-xl border border-white/[0.06] bg-[#0A1220]/80">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-[#00D4FF]/10 border border-[#00D4FF]/30 text-[#00D4FF]">
-                <Key size={16} />
+          <div
+            className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#0A1220]/80 shadow-sm"
+            style={{ padding: '16px 20px', borderRadius: '14px', minHeight: '70px' }}
+          >
+            <div className="flex items-center gap-3.5">
+              <div
+                className="flex items-center justify-center bg-[#00D4FF]/10 border border-[#00D4FF]/30 text-[#00D4FF] shrink-0"
+                style={{ width: '40px', height: '40px', borderRadius: '10px' }}
+              >
+                <Key size={18} />
               </div>
               <div>
-                <div className="text-[9px] font-bold tracking-wider uppercase text-[#6E8098]">
+                <div className="text-[10px] font-bold tracking-wider uppercase text-[#8A9BB8] mb-1">
                   PRIVILEGED ACCOUNTS
                 </div>
-                <div className="font-mono text-base font-black text-[#EEF2FA]">48</div>
+                <div className="font-mono text-lg font-black text-[#EEF2FA] leading-none">48</div>
               </div>
             </div>
-            <span className="text-[10px] text-[#6E8098]">2 reviewed</span>
+            <span className="text-[11px] text-[#8A9BB8] font-medium shrink-0">2 reviewed</span>
           </div>
 
           {/* Card 3: Failed Logins */}
-          <div className="flex items-center justify-between p-3 rounded-xl border border-white/[0.06] bg-[#0A1220]/80">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-[#F5B72B]/10 border border-[#F5B72B]/30 text-[#F5B72B]">
-                <ShieldAlert size={16} />
+          <div
+            className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#0A1220]/80 shadow-sm"
+            style={{ padding: '16px 20px', borderRadius: '14px', minHeight: '70px' }}
+          >
+            <div className="flex items-center gap-3.5">
+              <div
+                className="flex items-center justify-center bg-[#F5B72B]/10 border border-[#F5B72B]/30 text-[#F5B72B] shrink-0"
+                style={{ width: '40px', height: '40px', borderRadius: '10px' }}
+              >
+                <ShieldAlert size={18} />
               </div>
               <div>
-                <div className="text-[9px] font-bold tracking-wider uppercase text-[#6E8098]">
+                <div className="text-[10px] font-bold tracking-wider uppercase text-[#8A9BB8] mb-1">
                   FAILED LOGINS
                 </div>
-                <div className="font-mono text-base font-black text-[#EEF2FA]">114</div>
+                <div className="font-mono text-lg font-black text-[#EEF2FA] leading-none">114</div>
               </div>
             </div>
-            <span className="text-[10px] text-[#F5B72B]">↑ above baseline</span>
+            <span className="text-[11px] text-[#F5B72B] font-bold shrink-0">↑ above baseline</span>
           </div>
         </div>
       </div>

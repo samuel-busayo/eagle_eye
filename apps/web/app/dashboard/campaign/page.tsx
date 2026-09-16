@@ -274,21 +274,38 @@ function CampaignSentimentContent() {
     if (socialFeedFilter === 'all') return true;
     return item.sentiment.toLowerCase() === socialFeedFilter;
   });
-
   return (
-    <div className="space-y-5 max-w-[1720px] mx-auto animate-command-fade pb-20">
+    <div className="flex flex-col gap-8 sm:gap-9 max-w-[1920px] mx-auto animate-command-fade w-full min-w-0 pb-16">
       {/* ── Top Header Banner with View Tabs ── */}
-      <div className="command-card p-5 border-l-4 border-l-[#00F0FF] flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#00F0FF]/10 border border-[#00F0FF]/30 flex items-center justify-center">
-              <Radio size={18} className="text-[#00F0FF]" />
+      <div
+        className="command-card rounded-2xl border-l-4 border-l-[#00F0FF] flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden"
+        style={{
+          padding: '30px 36px',
+          borderRadius: '18px',
+          background: 'linear-gradient(135deg, #0C1830 0%, #081226 50%, #06101E 100%)',
+          border: '1px solid rgba(255, 255, 255, 0.12)',
+          boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4), 0 0 24px rgba(0, 240, 255, 0.04)',
+        }}
+      >
+        {/* Ambient glow accent */}
+        <div
+          className="absolute -top-20 -right-20 w-64 h-64 rounded-full pointer-events-none"
+          style={{ background: 'radial-gradient(circle, rgba(0,240,255,0.06) 0%, transparent 70%)' }}
+        />
+
+        <div className="relative z-10">
+          <div className="flex items-center gap-4 sm:gap-5">
+            <div
+              className="rounded-xl bg-[#00F0FF]/10 border border-[#00F0FF]/35 flex items-center justify-center shrink-0 shadow-inner"
+              style={{ width: '50px', height: '50px', borderRadius: '14px' }}
+            >
+              <Radio size={24} className="text-[#00F0FF]" />
             </div>
             <div>
-              <h2 className="text-base font-black text-[#F3F6FC] tracking-wider uppercase font-display">
+              <h2 className="text-base sm:text-lg lg:text-xl font-black text-[#F3F6FC] tracking-wider uppercase font-display">
                 PUBLIC SENTIMENT & GROUND OPERATIONS RADAR
               </h2>
-              <p className="text-xs text-[#8B9AB5] mt-0.5">
+              <p className="text-xs sm:text-[13.5px] text-[#8B9AB5] mt-1.5 leading-relaxed">
                 Interactive geographic sentiment mapping, localized voter perception, and real-time intervention directives.
               </p>
             </div>
@@ -296,159 +313,239 @@ function CampaignSentimentContent() {
         </div>
 
         {/* View Switcher Tabs */}
-        <div className="flex items-center bg-[#0C1420] p-1 rounded-xl border border-white/10 shrink-0 gap-1 shadow-inner">
+        <div
+          className="relative z-10 flex items-center bg-[#070D18] rounded-xl border border-white/15 shrink-0 gap-2 shadow-inner"
+          style={{ padding: '6px 8px', borderRadius: '12px' }}
+        >
           <button
             type="button"
             onClick={() => setActiveTab('sentiment')}
-            className={`flex items-center gap-2 px-3.5 py-2 text-xs font-bold rounded-lg transition-all ${
+            className={`inline-flex items-center gap-2.5 rounded-lg text-xs sm:text-[12.5px] font-bold tracking-wide uppercase transition-all cursor-pointer select-none ${
               activeTab === 'sentiment'
-                ? 'bg-[#00F0FF] text-black shadow-[0_0_12px_rgba(0,240,255,0.35)]'
-                : 'text-[#8A9BB8] hover:text-white hover:bg-white/5'
+                ? 'bg-[#00F0FF] text-[#060B14] shadow-[0_0_14px_rgba(0,240,255,0.4)] ring-1 ring-[#00F0FF]/80 font-black'
+                : 'text-[#8A9BB8] hover:text-[#EEF2FA] hover:bg-white/[0.08]'
             }`}
+            style={{ height: '40px', padding: '0 18px', borderRadius: '8px', lineHeight: '1.4' }}
           >
-            <Radio size={13} />
+            <Radio size={14} />
             <span>Sentiment Radar</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('campaign')}
-            className={`flex items-center gap-2 px-3.5 py-2 text-xs font-bold rounded-lg transition-all ${
+            className={`inline-flex items-center gap-2.5 rounded-lg text-xs sm:text-[12.5px] font-bold tracking-wide uppercase transition-all cursor-pointer select-none ${
               activeTab === 'campaign'
-                ? 'bg-[#F5B72B] text-black shadow-[0_0_12px_rgba(245,183,43,0.35)]'
-                : 'text-[#8A9BB8] hover:text-white hover:bg-white/5'
+                ? 'bg-[#F5B72B] text-[#060B14] shadow-[0_0_14px_rgba(245,183,43,0.4)] ring-1 ring-[#F5B72B]/80 font-black'
+                : 'text-[#8A9BB8] hover:text-[#EEF2FA] hover:bg-white/[0.08]'
             }`}
+            style={{ height: '40px', padding: '0 18px', borderRadius: '8px', lineHeight: '1.4' }}
           >
-            <Megaphone size={13} />
+            <Megaphone size={14} />
             <span>Campaign Operations</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('unified')}
-            className={`flex items-center gap-2 px-3.5 py-2 text-xs font-bold rounded-lg transition-all ${
+            className={`inline-flex items-center gap-2.5 rounded-lg text-xs sm:text-[12.5px] font-bold tracking-wide uppercase transition-all cursor-pointer select-none ${
               activeTab === 'unified'
-                ? 'bg-white text-black shadow-[0_0_12px_rgba(255,255,255,0.25)]'
-                : 'text-[#8A9BB8] hover:text-white hover:bg-white/5'
+                ? 'bg-white text-[#060B14] shadow-[0_0_14px_rgba(255,255,255,0.4)] ring-1 ring-white/80 font-black'
+                : 'text-[#8A9BB8] hover:text-[#EEF2FA] hover:bg-white/[0.08]'
             }`}
+            style={{ height: '40px', padding: '0 18px', borderRadius: '8px', lineHeight: '1.4' }}
           >
-            <Sparkles size={13} />
+            <Sparkles size={14} />
             <span>Unified View</span>
           </button>
         </div>
       </div>
 
       {/* ── High-Level Metric Strip ── */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="command-card p-4 space-y-1.5 border-l-2 border-l-[#00E599]">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-[#00E599] uppercase tracking-wider flex items-center gap-1.5">
-              <Heart size={14} />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div
+          className="command-card flex flex-col justify-between border-l-4 border-l-[#00E599] shadow-sm"
+          style={{
+            padding: '24px 28px',
+            borderRadius: '16px',
+            background: '#0C1420',
+            border: '1px solid rgba(255, 255, 255, 0.1)',
+            minHeight: '145px',
+          }}
+        >
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-xs font-bold text-[#00E599] uppercase tracking-wider flex items-center gap-2">
+              <Heart size={16} />
               <span>Positive Perception</span>
             </span>
-            <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#00E599]/15 text-[#00E599]">
+            <span
+              className="inline-flex items-center justify-center text-[10.5px] font-black uppercase tracking-wider bg-[#00E599]/15 text-[#00E599] border border-[#00E599]/30 leading-normal select-none"
+              style={{ padding: '5px 12px', borderRadius: '6px' }}
+            >
               {sentimentStats.positive.change}
             </span>
           </div>
-          <div className="text-3xl font-black text-[#F3F6FC] font-mono-num">{sentimentStats.positive.pct}%</div>
-          <div className="text-[11px] text-[#8A9BB8]">{sentimentStats.positive.count}</div>
+          <div className="text-3xl sm:text-4xl font-black text-[#F3F6FC] font-mono-num my-1">
+            {sentimentStats.positive.pct}%
+          </div>
+          <div className="text-xs text-[#8A9BB8]">{sentimentStats.positive.count}</div>
         </div>
 
-        <div className="command-card p-4 space-y-1.5 border-l-2 border-l-[#00F0FF]">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-[#00F0FF] uppercase tracking-wider flex items-center gap-1.5">
-              <Radio size={14} />
+        <div
+          className="command-card flex flex-col justify-between border-l-4 border-l-[#00F0FF] shadow-sm"
+          style={{
+            padding: '24px 28px',
+            borderRadius: '16px',
+            background: '#0C1420',
+            border: '1px solid rgba(255, 255, 255, 0.1)',
+            minHeight: '145px',
+          }}
+        >
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-xs font-bold text-[#00F0FF] uppercase tracking-wider flex items-center gap-2">
+              <Radio size={16} />
               <span>Net Public Mood Score</span>
             </span>
-            <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#00F0FF]/15 text-[#00F0FF]">
+            <span
+              className="inline-flex items-center justify-center text-[10.5px] font-black uppercase tracking-wider bg-[#00F0FF]/15 text-[#00F0FF] border border-[#00F0FF]/30 leading-normal select-none"
+              style={{ padding: '5px 12px', borderRadius: '6px' }}
+            >
               FAVORABLE
             </span>
           </div>
-          <div className="text-3xl font-black text-[#00F0FF] font-mono-num">{sentimentStats.netScore}</div>
-          <div className="text-[11px] text-[#8A9BB8]">Strong lead in Bende & Arochukwu</div>
+          <div className="text-3xl sm:text-4xl font-black text-[#00F0FF] font-mono-num my-1">
+            {sentimentStats.netScore}
+          </div>
+          <div className="text-xs text-[#8A9BB8]">Strong lead in Bende & Arochukwu</div>
         </div>
 
-        <div className="command-card p-4 space-y-1.5 border-l-2 border-l-[#F5B72B]">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-[#F5B72B] uppercase tracking-wider flex items-center gap-1.5">
-              <MessageSquare size={14} />
+        <div
+          className="command-card flex flex-col justify-between border-l-4 border-l-[#F5B72B] shadow-sm"
+          style={{
+            padding: '24px 28px',
+            borderRadius: '16px',
+            background: '#0C1420',
+            border: '1px solid rgba(255, 255, 255, 0.1)',
+            minHeight: '145px',
+          }}
+        >
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-xs font-bold text-[#F5B72B] uppercase tracking-wider flex items-center gap-2">
+              <MessageSquare size={16} />
               <span>Neutral / Swing Electorate</span>
             </span>
-            <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#F5B72B]/15 text-[#F5B72B]">
+            <span
+              className="inline-flex items-center justify-center text-[10.5px] font-black uppercase tracking-wider bg-[#F5B72B]/15 text-[#F5B72B] border border-[#F5B72B]/30 leading-normal select-none"
+              style={{ padding: '5px 12px', borderRadius: '6px' }}
+            >
               82 SWING PUs
             </span>
           </div>
-          <div className="text-3xl font-black text-[#F3F6FC] font-mono-num">{sentimentStats.neutral.pct}%</div>
-          <div className="text-[11px] text-[#8A9BB8]">Critical conversion target in Umunneochi & Ohafia</div>
+          <div className="text-3xl sm:text-4xl font-black text-[#F3F6FC] font-mono-num my-1">
+            {sentimentStats.neutral.pct}%
+          </div>
+          <div className="text-xs text-[#8A9BB8]">Critical conversion target in Umunneochi & Ohafia</div>
         </div>
 
-        <div className="command-card p-4 space-y-1.5 border-l-2 border-l-[#FF4D6D]">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-[#FF4D6D] uppercase tracking-wider flex items-center gap-1.5">
-              <AlertTriangle size={14} />
+        <div
+          className="command-card flex flex-col justify-between border-l-4 border-l-[#FF4D6D] shadow-sm"
+          style={{
+            padding: '24px 28px',
+            borderRadius: '16px',
+            background: '#0C1420',
+            border: '1px solid rgba(255, 255, 255, 0.1)',
+            minHeight: '145px',
+          }}
+        >
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-xs font-bold text-[#FF4D6D] uppercase tracking-wider flex items-center gap-2">
+              <AlertTriangle size={16} />
               <span>Most Vulnerable Area</span>
             </span>
-            <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#FF4D6D]/15 text-[#FF4D6D]">
+            <span
+              className="inline-flex items-center justify-center text-[10.5px] font-black uppercase tracking-wider bg-[#FF4D6D]/15 text-[#FF4D6D] border border-[#FF4D6D]/30 leading-normal select-none"
+              style={{ padding: '5px 12px', borderRadius: '6px' }}
+            >
               HELP NEEDED
             </span>
           </div>
-          <div className="text-3xl font-black text-[#FF4D6D] font-mono-num">Umunneochi</div>
-          <div className="text-[11px] text-[#8A9BB8]">58.7% favorability (-7.4% turnout risk)</div>
+          <div className="text-2xl sm:text-3xl font-black text-[#FF4D6D] font-display my-1">
+            Umunneochi
+          </div>
+          <div className="text-xs text-[#8A9BB8]">58.7% favorability (-7.4% turnout risk)</div>
         </div>
       </div>
 
-      {/* ── INTERACTIVE GEOGRAPHIC SENTIMENT & VULNERABILITY MAP (The core user request) ── */}
-      <div className="command-card p-5 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-white/10">
-          <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-[#00F0FF]/10 border border-[#00F0FF]/30 flex items-center justify-center">
-              <Compass size={14} className="text-[#00F0FF]" />
+      {/* ── INTERACTIVE GEOGRAPHIC SENTIMENT & VULNERABILITY MAP ── */}
+      <div
+        className="command-card flex flex-col gap-6"
+        style={{
+          padding: '32px 36px',
+          borderRadius: '18px',
+          background: '#0C1420',
+          border: '1px solid rgba(255, 255, 255, 0.1)',
+          boxShadow: '0 6px 24px rgba(0, 0, 0, 0.35)',
+        }}
+      >
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/10">
+          <div className="flex items-center gap-3.5">
+            <div
+              className="rounded-xl bg-[#00F0FF]/10 border border-[#00F0FF]/30 flex items-center justify-center shrink-0 shadow-inner"
+              style={{ width: '44px', height: '44px', borderRadius: '12px' }}
+            >
+              <Compass size={20} className="text-[#00F0FF]" />
             </div>
             <div>
-              <h3 className="text-xs font-black uppercase text-[#EEF2FA] font-display tracking-wider">
+              <h3 className="text-xs sm:text-[14px] font-black uppercase text-[#EEF2FA] font-display tracking-wider">
                 Geographic Sentiment & Strategic Help Radar
               </h3>
-              <p className="text-[10.5px] text-[#8A9BB8]">
+              <p className="text-xs text-[#8A9BB8] mt-1">
                 Click any LGA territory on the map to pinpoint localized vulnerabilities, voter grievances, and immediate directives.
               </p>
             </div>
           </div>
 
           {/* Map Legend */}
-          <div className="flex items-center gap-3 text-[10px] font-bold uppercase">
-            <div className="flex items-center gap-1.5">
-              <div className="w-2.5 h-2.5 rounded-full bg-[#00E599] shadow-[0_0_6px_#00E599]" />
+          <div className="flex items-center gap-4 text-xs font-bold uppercase select-none">
+            <div className="flex items-center gap-2">
+              <div className="w-3 h-3 rounded-full bg-[#00E599] shadow-[0_0_8px_#00E599]" />
               <span className="text-[#00E599]">Favorable (65%+)</span>
             </div>
-            <div className="flex items-center gap-1.5">
-              <div className="w-2.5 h-2.5 rounded-full bg-[#F5B72B] shadow-[0_0_6px_#F5B72B]" />
+            <div className="flex items-center gap-2">
+              <div className="w-3 h-3 rounded-full bg-[#F5B72B] shadow-[0_0_8px_#F5B72B]" />
               <span className="text-[#F5B72B]">Battleground (60-65%)</span>
             </div>
-            <div className="flex items-center gap-1.5">
-              <div className="w-2.5 h-2.5 rounded-full bg-[#FF4D6D] shadow-[0_0_6px_#FF4D6D]" />
+            <div className="flex items-center gap-2">
+              <div className="w-3 h-3 rounded-full bg-[#FF4D6D] shadow-[0_0_8px_#FF4D6D]" />
               <span className="text-[#FF4D6D]">Help Needed (&lt;60%)</span>
             </div>
           </div>
         </div>
 
         {/* Map + Deep Tactical Detail Deck */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7 items-stretch">
           {/* SVG Map (7 cols) */}
-          <div className="lg:col-span-7 rounded-2xl bg-[#070D18] border border-white/10 p-4 relative overflow-hidden flex flex-col justify-between min-h-[380px]">
+          <div
+            className="lg:col-span-7 rounded-2xl bg-[#070D18] border border-white/10 relative overflow-hidden flex flex-col justify-between min-h-[440px] shadow-inner"
+            style={{ padding: '24px 28px', borderRadius: '16px' }}
+          >
             {/* Map Header Overlay */}
-            <div className="flex items-center justify-between z-10">
-              <div className="flex items-center gap-1.5 bg-[#0C1420]/90 px-3 py-1 rounded-lg border border-white/10 text-xs">
-                <MapPin size={13} className="text-[#00F0FF]" />
+            <div className="flex items-center justify-between z-10 mb-2">
+              <div
+                className="flex items-center gap-2 bg-[#0C1420]/90 border border-white/10 text-xs shadow-sm select-none"
+                style={{ padding: '7px 16px', borderRadius: '8px' }}
+              >
+                <MapPin size={14} className="text-[#00F0FF]" />
                 <span className="text-[#EEF2FA] font-bold">Abia North Senatorial District</span>
               </div>
-              <span className="text-[10px] text-[#8A9BB8] font-mono-num">
+              <span className="text-xs text-[#8A9BB8] font-mono-num select-none">
                 Selected: <strong className="text-[#00F0FF]">{currentLga.name} LGA</strong>
               </span>
             </div>
 
             {/* SVG Interactive Territories */}
-            <div className="w-full flex items-center justify-center my-2">
-              <svg viewBox="0 0 490 280" className="w-full max-h-[300px] select-none">
+            <div className="w-full flex items-center justify-center my-3">
+              <svg viewBox="0 0 490 280" className="w-full max-h-[320px] select-none">
                 <defs>
                   <filter id="glow-cyan" x="-20%" y="-20%" width="140%" height="140%">
                     <feDropShadow dx="0" dy="0" stdDeviation="6" floodColor="#00F0FF" floodOpacity="0.8" />
@@ -498,15 +595,15 @@ function CampaignSentimentContent() {
                         x={lga.labelX}
                         y={lga.labelY}
                         textAnchor="middle"
-                        className="text-[11px] font-black uppercase tracking-wider fill-[#EEF2FA] pointer-events-none drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]"
+                        className="text-[11.5px] font-black uppercase tracking-wider fill-[#EEF2FA] pointer-events-none drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]"
                       >
                         {lga.name}
                       </text>
                       <text
                         x={lga.labelX}
-                        y={lga.labelY + 13}
+                        y={lga.labelY + 14}
                         textAnchor="middle"
-                        className="text-[9.5px] font-mono-num font-bold pointer-events-none drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]"
+                        className="text-[10px] font-mono-num font-bold pointer-events-none drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]"
                         fill={lga.strokeColor}
                       >
                         {lga.sentiment}%
@@ -518,7 +615,7 @@ function CampaignSentimentContent() {
             </div>
 
             {/* Quick LGA Selector Buttons underneath map */}
-            <div className="grid grid-cols-5 gap-1.5 z-10 pt-2 border-t border-white/5">
+            <div className="grid grid-cols-5 gap-2 z-10 pt-3 border-t border-white/5">
               {LGA_SENTIMENT_DATA.map((lga) => {
                 const isSelected = lga.id === selectedLgaId;
                 return (
@@ -526,9 +623,9 @@ function CampaignSentimentContent() {
                     key={lga.id}
                     type="button"
                     onClick={() => setSelectedLgaId(lga.id)}
-                    className={`py-1.5 px-2 rounded-lg text-[10px] font-bold uppercase transition-all truncate ${
+                    className={`py-2 px-3 rounded-lg text-xs font-bold uppercase transition-all truncate select-none ${
                       isSelected
-                        ? 'bg-[#00F0FF] text-black shadow-[0_0_10px_rgba(0,240,255,0.4)]'
+                        ? 'bg-[#00F0FF] text-[#060B14] font-black shadow-[0_0_12px_rgba(0,240,255,0.4)]'
                         : 'bg-[#0C1420] text-[#8A9BB8] hover:text-white hover:bg-white/5 border border-white/5'
                     }`}
                   >
@@ -540,103 +637,128 @@ function CampaignSentimentContent() {
           </div>
 
           {/* Deep Localized Tactical Directives Card (5 cols) */}
-          <div className="lg:col-span-5 command-card p-5 space-y-4 border border-white/10 bg-[#0C1420]/95">
-            {/* Header with Urgency Badge */}
-            <div className="flex items-center justify-between pb-3 border-b border-white/10">
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="text-base font-black text-[#EEF2FA] tracking-wide">{currentLga.name} LGA</span>
-                  <span
-                    className={`text-[9.5px] font-black uppercase px-2 py-0.5 rounded-full border ${
+          <div
+            className="lg:col-span-5 rounded-2xl flex flex-col justify-between border border-white/10 bg-[#080E1A] shadow-inner"
+            style={{ padding: '28px 32px', borderRadius: '16px' }}
+          >
+            <div>
+              {/* Header with Urgency Badge */}
+              <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-5">
+                <div>
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-base sm:text-lg font-black text-[#EEF2FA] tracking-wide">
+                      {currentLga.name} LGA
+                    </span>
+                    <span
+                      className={`inline-flex items-center justify-center text-[10.5px] font-black uppercase border leading-normal select-none ${
+                        currentLga.urgency === 'critical'
+                          ? 'bg-[#FF4D6D]/15 text-[#FF4D6D] border-[#FF4D6D]/30'
+                          : currentLga.urgency === 'warning'
+                            ? 'bg-[#F5B72B]/15 text-[#F5B72B] border-[#F5B72B]/30'
+                            : 'bg-[#00E599]/15 text-[#00E599] border-[#00E599]/30'
+                      }`}
+                      style={{ padding: '5px 12px', borderRadius: '6px' }}
+                    >
+                      {currentLga.status}
+                    </span>
+                  </div>
+                  <div className="text-xs text-[#8A9BB8] mt-1">Localized Intelligence & Directive Plan</div>
+                </div>
+                <div className="text-right">
+                  <div className="text-2xl font-black font-mono-num text-[#00F0FF]">{currentLga.sentiment}%</div>
+                  <div className="text-[10px] text-[#8A9BB8] uppercase font-bold tracking-wider">Favorability Score</div>
+                </div>
+              </div>
+
+              {/* Turnout Risk & Swing Stats */}
+              <div className="grid grid-cols-2 gap-4 mb-5 text-xs">
+                <div
+                  className="rounded-xl bg-white/[0.03] border border-white/10 flex flex-col justify-center"
+                  style={{ padding: '16px 18px', borderRadius: '12px' }}
+                >
+                  <div className="text-[10.5px] text-[#8A9BB8] uppercase font-bold tracking-wider mb-1">
+                    Turnout Trajectory
+                  </div>
+                  <div
+                    className={`text-sm font-bold ${
                       currentLga.urgency === 'critical'
-                        ? 'bg-[#FF4D6D]/15 text-[#FF4D6D] border-[#FF4D6D]/30'
+                        ? 'text-[#FF4D6D]'
                         : currentLga.urgency === 'warning'
-                        ? 'bg-[#F5B72B]/15 text-[#F5B72B] border-[#F5B72B]/30'
-                        : 'bg-[#00E599]/15 text-[#00E599] border-[#00E599]/30'
+                          ? 'text-[#F5B72B]'
+                          : 'text-[#00E599]'
                     }`}
                   >
-                    {currentLga.status}
-                  </span>
-                </div>
-                <div className="text-[11px] text-[#8A9BB8] mt-0.5">Localized Intelligence & Directive Plan</div>
-              </div>
-              <div className="text-right">
-                <div className="text-xl font-black font-mono-num text-[#00F0FF]">{currentLga.sentiment}%</div>
-                <div className="text-[9px] text-[#8A9BB8]">Favorability Score</div>
-              </div>
-            </div>
-
-            {/* Turnout Risk & Swing Stats */}
-            <div className="grid grid-cols-2 gap-2.5 text-xs">
-              <div className="p-2.5 rounded-lg bg-[#111B2B] border border-white/5">
-                <div className="text-[10px] text-[#8A9BB8] uppercase font-bold">Turnout Trajectory</div>
-                <div
-                  className={`text-xs font-bold mt-0.5 ${
-                    currentLga.urgency === 'critical'
-                      ? 'text-[#FF4D6D]'
-                      : currentLga.urgency === 'warning'
-                      ? 'text-[#F5B72B]'
-                      : 'text-[#00E599]'
-                  }`}
-                >
-                  {currentLga.turnoutVariance}
-                </div>
-              </div>
-
-              <div className="p-2.5 rounded-lg bg-[#111B2B] border border-white/5">
-                <div className="text-[10px] text-[#8A9BB8] uppercase font-bold">High-Swing Units</div>
-                <div className="text-xs font-bold text-[#F5B72B] mt-0.5">{currentLga.swingPUs} Polling Units</div>
-              </div>
-            </div>
-
-            {/* The Vulnerability / Why it needs help */}
-            <div className="p-3.5 rounded-xl bg-[#111B2B] border border-white/10 space-y-1.5">
-              <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#FF4D6D] uppercase tracking-wider">
-                <AlertTriangle size={13} />
-                <span>Primary Vulnerability & Grievance</span>
-              </div>
-              <p className="text-xs text-[#EEF2FA] font-medium leading-relaxed">{currentLga.vulnerabilityDetail}</p>
-            </div>
-
-            {/* Strategic Action Plan: What to do */}
-            <div className="space-y-2">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-[#00F0FF] flex items-center gap-1.5">
-                <Zap size={13} />
-                <span>Tactical Directives for Field Desk</span>
-              </div>
-
-              <div className="space-y-1.5">
-                {currentLga.recommendedActions.map((action, i) => (
-                  <div
-                    key={i}
-                    className="p-2 rounded-lg bg-[#111B2B]/60 border border-white/5 flex items-start gap-2 text-xs"
-                  >
-                    <CheckCircle2 size={13} className="text-[#00E599] shrink-0 mt-0.5" />
-                    <span className="text-[#D1D9E6] leading-snug">{action}</span>
+                    {currentLga.turnoutVariance}
                   </div>
-                ))}
+                </div>
+
+                <div
+                  className="rounded-xl bg-white/[0.03] border border-white/10 flex flex-col justify-center"
+                  style={{ padding: '16px 18px', borderRadius: '12px' }}
+                >
+                  <div className="text-[10.5px] text-[#8A9BB8] uppercase font-bold tracking-wider mb-1">
+                    High-Swing Units
+                  </div>
+                  <div className="text-sm font-bold text-[#F5B72B]">{currentLga.swingPUs} Polling Units</div>
+                </div>
+              </div>
+
+              {/* The Vulnerability / Why it needs help */}
+              <div
+                className="rounded-xl bg-[#111B2B] border border-white/10 mb-5"
+                style={{ padding: '20px 22px', borderRadius: '14px' }}
+              >
+                <div className="flex items-center gap-2 text-xs font-bold text-[#FF4D6D] uppercase tracking-wider mb-2">
+                  <AlertTriangle size={15} />
+                  <span>Primary Vulnerability & Grievance</span>
+                </div>
+                <p className="text-xs sm:text-[13px] text-[#EEF2FA] font-medium leading-relaxed mb-0">
+                  {currentLga.vulnerabilityDetail}
+                </p>
+              </div>
+
+              {/* Strategic Action Plan: What to do */}
+              <div className="space-y-3 mb-6">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#00F0FF] flex items-center gap-2">
+                  <Zap size={14} />
+                  <span>Tactical Directives for Field Desk</span>
+                </div>
+
+                <div className="space-y-2">
+                  {currentLga.recommendedActions.map((action, i) => (
+                    <div
+                      key={i}
+                      className="rounded-lg bg-[#111B2B]/70 border border-white/5 flex items-start gap-2.5 text-xs sm:text-[12.5px]"
+                      style={{ padding: '12px 16px', borderRadius: '10px' }}
+                    >
+                      <CheckCircle2 size={15} className="text-[#00E599] shrink-0 mt-0.5" />
+                      <span className="text-[#D1D9E6] leading-relaxed">{action}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
 
             {/* Interactive Action Dispatch Button */}
-            <div className="pt-2 border-t border-white/10">
+            <div className="pt-4 border-t border-white/10 mt-auto">
               <button
                 type="button"
                 onClick={() => handleActionDispatch(currentLga.id)}
-                className={`w-full py-2.5 px-4 rounded-xl text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                className={`w-full rounded-xl text-xs sm:text-[13px] font-black uppercase tracking-wider flex items-center justify-center gap-2.5 transition-all cursor-pointer select-none shadow-md ${
                   dispatchedActions[currentLga.id]
                     ? 'bg-[#00E599] text-black shadow-[0_0_15px_#00E599]'
                     : 'bg-[#00F0FF] hover:bg-[#38F2FF] text-black shadow-[0_0_15px_rgba(0,240,255,0.3)]'
                 }`}
+                style={{ minHeight: '46px', padding: '12px 24px', borderRadius: '10px' }}
               >
                 {dispatchedActions[currentLga.id] ? (
                   <>
-                    <CheckCircle2 size={15} />
+                    <CheckCircle2 size={16} />
                     <span>{currentLga.dispatchedFeedback}</span>
                   </>
                 ) : (
                   <>
-                    <Send size={14} />
+                    <Send size={15} />
                     <span>{currentLga.actionBtnText}</span>
                   </>
                 )}
@@ -647,30 +769,48 @@ function CampaignSentimentContent() {
       </div>
 
       {/* ── Live Grassroots Listening Feed with Filters ── */}
-      <div className="command-card p-5 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
-          <div className="flex items-center gap-2">
-            <Radio size={16} className="text-[#00E599]" />
+      <div
+        className="command-card flex flex-col gap-6"
+        style={{
+          padding: '32px 36px',
+          borderRadius: '18px',
+          background: '#0C1420',
+          border: '1px solid rgba(255, 255, 255, 0.1)',
+          boxShadow: '0 6px 24px rgba(0, 0, 0, 0.35)',
+        }}
+      >
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/10">
+          <div className="flex items-center gap-3.5">
+            <div
+              className="rounded-xl bg-[#00E599]/10 border border-[#00E599]/30 flex items-center justify-center shrink-0 shadow-inner"
+              style={{ width: '44px', height: '44px', borderRadius: '12px' }}
+            >
+              <Radio size={20} className="text-[#00E599]" />
+            </div>
             <div>
-              <h3 className="text-xs font-black uppercase text-[#EEF2FA] font-display tracking-wider">
+              <h3 className="text-xs sm:text-[14px] font-black uppercase text-[#EEF2FA] font-display tracking-wider">
                 Live Grassroots Electorate Pulse & Media Monitoring
               </h3>
-              <p className="text-[10px] text-[#8A9BB8]">Real-time social feeds, radio call-ins, and agent dispatches</p>
+              <p className="text-xs text-[#8A9BB8] mt-1">Real-time social feeds, radio call-ins, and agent dispatches</p>
             </div>
           </div>
 
           {/* Social Filter Tabs */}
-          <div className="flex items-center bg-[#0C1420] p-1 rounded-lg border border-white/10 shrink-0 text-xs gap-1">
+          <div
+            className="flex items-center gap-2 rounded-xl bg-[#070D18] border border-white/15 shadow-[inset_0_1px_3px_rgba(0,0,0,0.6)] shrink-0"
+            style={{ padding: '6px 8px', borderRadius: '12px' }}
+          >
             {(['all', 'positive', 'neutral', 'negative'] as const).map((tab) => (
               <button
                 key={tab}
                 type="button"
                 onClick={() => setSocialFeedFilter(tab)}
-                className={`px-2.5 py-1 rounded text-[10px] font-bold uppercase transition-all ${
+                className={`inline-flex items-center justify-center min-w-[70px] rounded-lg text-xs font-bold tracking-wider uppercase transition-all cursor-pointer select-none ${
                   socialFeedFilter === tab
-                    ? 'bg-[#00F0FF] text-black font-black shadow-[0_0_8px_rgba(0,240,255,0.3)]'
-                    : 'text-[#8A9BB8] hover:text-white'
+                    ? 'bg-[#00F0FF] text-[#060B14] font-black shadow-[0_0_14px_rgba(0,240,255,0.4)] ring-1 ring-[#00F0FF]/80'
+                    : 'text-[#8A9BB8] hover:text-[#EEF2FA] hover:bg-white/[0.08]'
                 }`}
+                style={{ height: '38px', padding: '0 16px', borderRadius: '8px', lineHeight: '1.4' }}
               >
                 {tab}
               </button>
@@ -678,36 +818,44 @@ function CampaignSentimentContent() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredFeed.map((item, idx) => {
             const isPos = item.sentiment === 'Positive';
             const isNeg = item.sentiment === 'Negative';
-            const badgeBg = isPos ? 'bg-[#00E599]/15 text-[#00E599]' : isNeg ? 'bg-[#FF4D6D]/15 text-[#FF4D6D]' : 'bg-[#F5B72B]/15 text-[#F5B72B]';
+            const badgeBg = isPos
+              ? 'bg-[#00E599]/15 text-[#00E599] border border-[#00E599]/30'
+              : isNeg
+                ? 'bg-[#FF4D6D]/15 text-[#FF4D6D] border border-[#FF4D6D]/30'
+                : 'bg-[#F5B72B]/15 text-[#F5B72B] border border-[#F5B72B]/30';
 
             return (
               <div
                 key={idx}
                 onClick={() => setSelectedLgaId(item.lgaId)}
-                className="p-3.5 rounded-xl bg-[#0C1420]/80 border border-white/5 hover:border-[#00F0FF]/40 transition-all flex flex-col justify-between space-y-2.5 cursor-pointer group"
+                className="rounded-xl bg-[#080E1A] border border-white/10 hover:border-[#00F0FF]/40 transition-all flex flex-col justify-between cursor-pointer group shadow-sm hover:shadow-xl hover:bg-[#0C1420]"
+                style={{ padding: '24px 26px', borderRadius: '16px', minHeight: '190px' }}
               >
                 <div>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-bold text-[#00F0FF] text-[11px]">{item.source}</span>
-                    <span className="text-[10px] text-[#506080] flex items-center gap-1">
-                      <Clock size={10} />
+                  <div className="flex items-center justify-between text-xs mb-1.5">
+                    <span className="font-bold text-[#00F0FF] text-xs sm:text-[12.5px]">{item.source}</span>
+                    <span className="text-[11px] text-[#8A9BB8] flex items-center gap-1.5">
+                      <Clock size={11} />
                       <span>{item.time}</span>
                     </span>
                   </div>
-                  <div className="text-[10px] text-[#8A9BB8] mt-0.5">{item.channel}</div>
+                  <div className="text-[11px] text-[#8A9BB8] mb-3">{item.channel}</div>
 
-                  <p className="text-[#D1D9E6] text-xs leading-relaxed mt-2">{item.text}</p>
+                  <p className="text-[#D1D9E6] text-xs sm:text-[13px] leading-relaxed mb-4">{item.text}</p>
                 </div>
 
-                <div className="flex items-center justify-between pt-2 border-t border-white/5 text-[10.5px]">
-                  <span className="font-semibold text-[#EEF2FA] group-hover:text-[#00F0FF] transition-colors">
+                <div className="flex items-center justify-between pt-3.5 mt-auto border-t border-white/10 text-xs">
+                  <span className="font-bold text-[#EEF2FA] group-hover:text-[#00F0FF] transition-colors">
                     {item.lga}
                   </span>
-                  <span className={`px-2 py-0.5 rounded font-bold uppercase text-[9px] ${badgeBg}`}>
+                  <span
+                    className={`inline-flex items-center justify-center font-bold uppercase leading-normal select-none ${badgeBg}`}
+                    style={{ padding: '5px 12px', borderRadius: '6px', fontSize: '10.5px' }}
+                  >
                     Polarity: {item.polarityScore}
                   </span>
                 </div>

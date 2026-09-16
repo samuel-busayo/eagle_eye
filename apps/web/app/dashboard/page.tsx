@@ -482,7 +482,7 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="space-y-8 sm:space-y-9 lg:space-y-10 max-w-[1920px] mx-auto animate-command-fade w-full min-w-0">
+    <div className="flex flex-col gap-8 sm:gap-10 max-w-[1920px] mx-auto animate-command-fade w-full min-w-0">
       {/* ── ROW 0: Hero Command Directive (Sentinel & MyPortal Hero) ── */}
       <MissionBrief state={simState} />
 
@@ -492,7 +492,10 @@ export default function DashboardPage() {
       {/* ── ROW 2: Command & Control Deck (Map + Live Feed + Tactical Advisory) ── */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-6 items-stretch">
         {/* Geo Intel Map — dominant 6 cols */}
-        <div className="lg:col-span-6 command-card p-6 sm:p-7 rounded-2xl overflow-hidden h-[580px] flex flex-col shadow-xl">
+        <div
+          className="lg:col-span-6 command-card rounded-2xl overflow-hidden h-[610px] flex flex-col shadow-xl"
+          style={{ padding: '24px 28px', boxSizing: 'border-box' }}
+        >
           <LiveMap
             selectedLga={simState.selectedLga}
             onSelectLga={handleSelectLga}
@@ -508,7 +511,10 @@ export default function DashboardPage() {
         </div>
 
         {/* Live Operations Feed — 3 cols */}
-        <div className="lg:col-span-3 command-card p-6 sm:p-7 rounded-2xl overflow-hidden h-[580px] flex flex-col shadow-xl">
+        <div
+          className="lg:col-span-3 command-card rounded-2xl overflow-hidden h-[610px] flex flex-col shadow-xl"
+          style={{ padding: '24px 28px', boxSizing: 'border-box' }}
+        >
           <LiveOperationsFeed
             events={simState.activityFeed}
             onViewAll={handleViewAllResults}
@@ -517,7 +523,10 @@ export default function DashboardPage() {
         </div>
 
         {/* Tactical Intel Advisory — 3 cols */}
-        <div className="lg:col-span-3 command-card p-6 sm:p-7 rounded-2xl overflow-hidden h-[580px] flex flex-col shadow-xl">
+        <div
+          className="lg:col-span-3 command-card rounded-2xl overflow-hidden h-[610px] flex flex-col shadow-xl"
+          style={{ padding: '24px 28px', boxSizing: 'border-box' }}
+        >
           <QuickInsights
             insights={simState.quickInsights}
             onItemClick={(item) => {
@@ -532,7 +541,10 @@ export default function DashboardPage() {
       </div>
 
       {/* ── ROW 3: Incident Management Table ── */}
-      <div className="command-card p-6 sm:p-7 rounded-2xl min-h-[340px]">
+      <div
+        className="command-card rounded-2xl min-h-[340px]"
+        style={{ padding: '24px 28px' }}
+      >
         <RecentIncidents
           incidents={simState.incidents}
           onIncidentClick={handleIncidentClick}
@@ -549,7 +561,10 @@ export default function DashboardPage() {
       {/* ── ROW 6: Collation & Ward Performance Decks ── */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
         {/* Vote Distribution */}
-        <div className="command-card p-5 sm:p-6 rounded-2xl flex flex-col justify-between min-h-[380px]">
+        <div
+          className="command-card rounded-2xl flex flex-col justify-between min-h-[380px]"
+          style={{ padding: '24px 28px' }}
+        >
           <ResultsOverview
             candidates={simState.candidates}
             totalVotes={simState.candidates.reduce((acc, c) => acc + c.votes, 0)}
@@ -558,7 +573,10 @@ export default function DashboardPage() {
         </div>
 
         {/* LGA Node Collation Table */}
-        <div className="command-card p-5 sm:p-6 rounded-2xl flex flex-col justify-between min-h-[380px]">
+        <div
+          className="command-card rounded-2xl flex flex-col justify-between min-h-[380px]"
+          style={{ padding: '24px 28px' }}
+        >
           <LgaPerformance
             lgas={simState.lgas}
             recentlyUpdatedLga={recentlyUpdatedLga}
@@ -568,7 +586,10 @@ export default function DashboardPage() {
         </div>
 
         {/* Submission Velocity Table */}
-        <div className="md:col-span-2 lg:col-span-1 command-card p-5 sm:p-6 rounded-2xl flex flex-col justify-between min-h-[380px]">
+        <div
+          className="md:col-span-2 lg:col-span-1 command-card rounded-2xl flex flex-col justify-between min-h-[380px]"
+          style={{ padding: '24px 28px' }}
+        >
           <TopWards
             wards={simState.topWards}
             recentlyUpdatedWard={recentlyUpdatedWard}

@@ -68,28 +68,31 @@ const CVE_DATA = [
 
 export function SecurityTrendsDeck() {
   return (
-    <div className="space-y-4 lg:space-y-4.5 select-none">
+    <div className="space-y-4 lg:space-y-5 select-none">
       {/* ══ ROW A: Security trends (7 cols) + Attack sources (5 cols) ══ */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-4.5">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5">
         {/* Security Trends - 24h Chart */}
-        <div className="lg:col-span-7 command-card p-5 sm:p-6 flex flex-col justify-between min-h-[340px]">
-          <div className="flex items-center justify-between pb-3.5 mb-2 border-b border-white/[0.07]">
+        <div
+          className="lg:col-span-7 command-card flex flex-col justify-between min-h-[340px]"
+          style={{ padding: '24px 28px' }}
+        >
+          <div className="flex items-center justify-between pb-4 mb-3 border-b border-white/[0.08]">
             <div>
-              <div className="flex items-center gap-2 mb-1">
-                <Activity size={13} className="text-[#00D4FF]" />
-                <span className="text-[10px] font-black tracking-[0.16em] uppercase text-[#00D4FF]">
+              <div className="flex items-center gap-2 mb-1.5">
+                <Activity size={14} className="text-[#00D4FF]" />
+                <span className="text-[10.5px] font-black tracking-[0.16em] uppercase text-[#00D4FF]">
                   ANALYTICS
                 </span>
               </div>
-              <h3 className="text-sm sm:text-base font-bold text-[#F1F5FB] tracking-tight font-display">
+              <h3 className="text-base font-bold text-[#F1F5FB] tracking-tight font-display">
                 Security trends · 24h
               </h3>
-              <p className="text-[11.5px] text-[#6E8098] mt-0.5">
+              <p className="text-[12px] text-[#8A9BB8] mt-0.5 font-medium">
                 Detected vs Blocked events across district telemetry
               </p>
             </div>
 
-            <div className="flex items-center gap-3 text-[10px] font-bold">
+            <div className="flex items-center gap-3.5 text-[11px] font-bold">
               <span className="flex items-center gap-1.5 text-[#00D4FF]">
                 <span className="w-2 h-2 rounded-full bg-[#00D4FF]" />
                 Detected
@@ -145,19 +148,22 @@ export function SecurityTrendsDeck() {
         </div>
 
         {/* Attack sources Donut + Threat Types Bars */}
-        <div className="lg:col-span-5 command-card p-5 sm:p-6 flex flex-col justify-between min-h-[340px]">
-          <div className="flex items-center justify-between pb-3.5 mb-2 border-b border-white/[0.07]">
+        <div
+          className="lg:col-span-5 command-card flex flex-col justify-between min-h-[340px]"
+          style={{ padding: '24px 28px' }}
+        >
+          <div className="flex items-center justify-between pb-4 mb-3 border-b border-white/[0.08]">
             <div>
-              <div className="flex items-center gap-2 mb-1">
-                <PieIcon size={13} className="text-[#F5B72B]" />
-                <span className="text-[10px] font-black tracking-[0.16em] uppercase text-[#F5B72B]">
+              <div className="flex items-center gap-2 mb-1.5">
+                <PieIcon size={14} className="text-[#F5B72B]" />
+                <span className="text-[10.5px] font-black tracking-[0.16em] uppercase text-[#F5B72B]">
                   DISTRIBUTION
                 </span>
               </div>
-              <h3 className="text-sm sm:text-base font-bold text-[#F1F5FB] tracking-tight font-display">
+              <h3 className="text-base font-bold text-[#F1F5FB] tracking-tight font-display">
                 Attack sources
               </h3>
-              <p className="text-[11.5px] text-[#6E8098] mt-0.5">
+              <p className="text-[12px] text-[#8A9BB8] mt-0.5 font-medium">
                 3,582 anomalous signals detected
               </p>
             </div>
@@ -203,31 +209,43 @@ export function SecurityTrendsDeck() {
       </div>
 
       {/* ══ ROW B: Network Security (4 tiles) + CVE Statistics (Stacked Bars) ══ */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-4.5">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5">
         {/* Network Security 4 Tiles */}
-        <div className="lg:col-span-7 command-card p-5 sm:p-6 flex flex-col justify-between min-h-[300px]">
-          <div className="flex items-center justify-between pb-3.5 mb-3 border-b border-white/[0.07]">
+        <div
+          className="lg:col-span-7 command-card flex flex-col justify-between min-h-[300px]"
+          style={{ padding: '24px 28px' }}
+        >
+          <div className="flex items-center justify-between pb-4 mb-4 border-b border-white/[0.08]">
             <div>
-              <div className="flex items-center gap-2 mb-1">
-                <ShieldCheck size={13} className="text-[#00E599]" />
-                <span className="text-[10px] font-black tracking-[0.16em] uppercase text-[#00E599]">
+              <div className="flex items-center gap-2 mb-1.5">
+                <ShieldCheck size={14} className="text-[#00E599]" />
+                <span className="text-[10.5px] font-black tracking-[0.16em] uppercase text-[#00E599]">
                   INFRASTRUCTURE
                 </span>
               </div>
-              <h3 className="text-sm sm:text-base font-bold text-[#F1F5FB] tracking-tight font-display">
+              <h3 className="text-base font-bold text-[#F1F5FB] tracking-tight font-display">
                 Network security
               </h3>
-              <p className="text-[11.5px] text-[#6E8098] mt-0.5">
+              <p className="text-[12px] text-[#8A9BB8] mt-0.5 font-medium">
                 Edge & internal district nodes status
               </p>
             </div>
 
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[9.5px] font-bold text-[#00E599] border border-[#00E599]/30 bg-[#00E599]/10 leading-none">
+            <span
+              className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#00E599] shrink-0 select-none"
+              style={{
+                background: 'rgba(0, 229, 153, 0.1)',
+                border: '1px solid rgba(0, 229, 153, 0.3)',
+                borderRadius: '8px',
+                padding: '6px 14px',
+                lineHeight: 1.2,
+              }}
+            >
               ● Firewall Active
             </span>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 my-auto">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 my-auto">
             {[
               { label: 'ENDPOINTS', val: '4,821', sub: '99% OK', icon: Cpu, col: '#00D4FF' },
               { label: 'SERVERS', val: '312', sub: '99% OK', icon: Server, col: '#00E599' },
@@ -238,47 +256,88 @@ export function SecurityTrendsDeck() {
               return (
                 <div
                   key={i}
-                  className="p-3.5 rounded-xl border border-white/[0.06] bg-[#0A1220]/70"
+                  className="flex flex-col justify-between transition-colors hover:border-white/[0.14]"
+                  style={{
+                    padding: '16px 16px',
+                    borderRadius: '12px',
+                    minHeight: '110px',
+                    background: 'rgba(10, 18, 32, 0.75)',
+                    border: '1px solid rgba(255, 255, 255, 0.08)',
+                  }}
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <Icon size={14} style={{ color: node.col }} />
-                    <span className="text-[9px] font-bold text-[#00E599]">{node.sub}</span>
+                    <div
+                      className="flex items-center justify-center shrink-0"
+                      style={{
+                        width: '28px',
+                        height: '28px',
+                        borderRadius: '7px',
+                        background: `${node.col}18`,
+                        border: `1px solid ${node.col}33`,
+                        color: node.col,
+                      }}
+                    >
+                      <Icon size={15} />
+                    </div>
+                    <span
+                      className="text-[10px] font-bold shrink-0 select-none font-mono-num"
+                      style={{
+                        color: '#00E599',
+                        background: 'rgba(0, 229, 153, 0.1)',
+                        border: '1px solid rgba(0, 229, 153, 0.25)',
+                        padding: '2px 7px',
+                        borderRadius: '5px',
+                        lineHeight: 1.2,
+                      }}
+                    >
+                      {node.sub}
+                    </span>
                   </div>
-                  <div className="font-mono text-xl font-black text-white">{node.val}</div>
-                  <div className="text-[8.5px] font-bold tracking-wider text-[#6E8098] mt-0.5 uppercase">
-                    {node.label}
+                  <div>
+                    <div className="font-mono text-xl sm:text-2xl font-black text-[#EEF2FA] leading-tight mb-1">
+                      {node.val}
+                    </div>
+                    <div className="text-[10px] font-bold tracking-[0.12em] text-[#8A9BB8] uppercase">
+                      {node.label}
+                    </div>
                   </div>
                 </div>
               );
             })}
           </div>
 
-          <div className="mt-4 pt-3 flex items-center justify-between border-t border-white/[0.05] text-[10px] text-[#6E8098]">
-            <span className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#00E599]" />
+          <div
+            className="flex items-center justify-between border-t border-white/[0.08] text-[11px] text-[#8A9BB8]"
+            style={{ marginTop: '16px', paddingTop: '14px' }}
+          >
+            <span className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#00E599] shadow-[0_0_8px_rgba(0,229,153,0.6)]" />
               Healthy · 12 rules updated
             </span>
-            <span className="text-[#00D4FF]">Endpoint EDR Protected (8,324 agents online)</span>
+            <span className="text-[#00D4FF] font-medium">Endpoint EDR Protected (8,324 agents online)</span>
           </div>
         </div>
 
         {/* CVE Statistics Stacked Bars */}
-        <div className="lg:col-span-5 command-card p-5 sm:p-6 flex flex-col justify-between min-h-[300px]">
-          <div className="flex items-center justify-between pb-3.5 mb-2 border-b border-white/[0.07]">
+        <div
+          className="lg:col-span-5 command-card flex flex-col justify-between min-h-[300px]"
+          style={{ padding: '24px 28px' }}
+        >
+          <div className="flex items-center justify-between pb-4 mb-3 border-b border-white/[0.08]">
             <div>
-              <div className="flex items-center gap-2 mb-1">
-                <Layers size={13} className="text-[#FF4D6D]" />
-                <span className="text-[10px] font-black tracking-[0.16em] uppercase text-[#FF4D6D]">
+              <div className="flex items-center gap-2 mb-1.5">
+                <Layers size={14} className="text-[#FF4D6D]" />
+                <span className="text-[10.5px] font-black tracking-[0.16em] uppercase text-[#FF4D6D]">
                   VULNERABILITIES
                 </span>
               </div>
-              <h3 className="text-sm sm:text-base font-bold text-[#F1F5FB] tracking-tight font-display">
+              <h3 className="text-base font-bold text-[#F1F5FB] tracking-tight font-display">
                 CVE statistics
               </h3>
-              <p className="text-[11.5px] text-[#6E8098] mt-0.5">By severity · 9 month audit</p>
+              <p className="text-[12px] text-[#8A9BB8] mt-0.5 font-medium">By severity · 9 month audit</p>
             </div>
 
-            <div className="flex items-center gap-2 text-[9.5px] font-bold">
+            <div className="flex items-center gap-2.5 text-[10.5px] font-bold select-none">
               <span className="flex items-center gap-1 text-[#FF4D6D]">● Crit</span>
               <span className="flex items-center gap-1 text-[#F5B72B]">● High</span>
               <span className="flex items-center gap-1 text-[#00D4FF]">● Med</span>

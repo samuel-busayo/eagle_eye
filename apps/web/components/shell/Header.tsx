@@ -29,6 +29,7 @@ export function Header({ currentArea = 'Abia North', onToggleSidebar }: HeaderPr
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [timeString, setTimeString] = useState('');
   const [dateString, setDateString] = useState('');
+  const [securityNotice, setSecurityNotice] = useState(false);
 
   useEffect(() => {
     setUser(getUser() || { name: 'Chinedu Okafor', role: 'Campaign Director' });
@@ -157,37 +158,54 @@ export function Header({ currentArea = 'Abia North', onToggleSidebar }: HeaderPr
             style={{ background: 'rgba(255,255,255,0.08)' }}
           />
 
-          {/* Encrypted badge */}
-          <div
-            className="hidden lg:inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-lg shrink-0"
-            style={{ background: 'rgba(0,229,153,0.12)', border: '1px solid rgba(0,229,153,0.35)' }}
+          {/* Encrypted status button */}
+          <button
+            type="button"
+            onClick={() => {
+              setSecurityNotice(true);
+              setTimeout(() => setSecurityNotice(false), 3500);
+            }}
+            className="hidden lg:inline-flex items-center justify-center gap-2.5 px-5 py-2.5 min-h-[40px] rounded-lg cursor-pointer transition-all duration-150 shrink-0 text-[13px] font-semibold leading-normal select-none group shadow-sm active:scale-[0.98]"
+            style={{
+              background: 'rgba(0, 229, 153, 0.12)',
+              border: '1.5px solid rgba(0, 229, 153, 0.45)',
+              boxShadow: '0 0 14px rgba(0, 229, 153, 0.14)',
+              padding: '9px 20px',
+              borderRadius: '8px',
+            }}
+            title="Click to verify End-to-End Cryptographic Security status"
           >
-            <Shield size={14} style={{ color: '#00E599' }} />
-            <span className="text-xs font-semibold tracking-wide leading-none" style={{ color: '#00E599' }}>
+            <Shield size={16} className="shrink-0 text-[#00E599] group-hover:scale-110 transition-transform" />
+            <span className="text-[#00E599]">
               Encrypted
             </span>
-          </div>
+          </button>
 
-          {/* Simulator */}
+          {/* Simulator button */}
           <button
             type="button"
             onClick={() => setIsDemoModalOpen(true)}
-            className="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg cursor-pointer transition-all shrink-0 text-xs font-bold leading-none"
+            className="hidden sm:inline-flex items-center justify-center gap-2.5 px-5 py-2.5 min-h-[40px] rounded-lg cursor-pointer transition-all duration-150 shrink-0 text-[13px] font-semibold leading-normal select-none group shadow-sm active:scale-[0.98]"
             style={{
-              background: 'rgba(245,183,43,0.12)',
-              border: '1px solid rgba(245,183,43,0.35)',
+              background: 'rgba(245, 183, 43, 0.14)',
+              border: '1.5px solid rgba(245, 183, 43, 0.5)',
               color: '#F5B72B',
+              boxShadow: '0 0 14px rgba(245, 183, 43, 0.18)',
+              padding: '9px 20px',
+              borderRadius: '8px',
             }}
             onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.background = 'rgba(245,183,43,0.2)';
-              (e.currentTarget as HTMLElement).style.borderColor = 'rgba(245,183,43,0.5)';
+              (e.currentTarget as HTMLElement).style.background = 'rgba(245, 183, 43, 0.24)';
+              (e.currentTarget as HTMLElement).style.borderColor = 'rgba(245, 183, 43, 0.75)';
+              (e.currentTarget as HTMLElement).style.boxShadow = '0 0 18px rgba(245, 183, 43, 0.28)';
             }}
             onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.background = 'rgba(245,183,43,0.12)';
-              (e.currentTarget as HTMLElement).style.borderColor = 'rgba(245,183,43,0.35)';
+              (e.currentTarget as HTMLElement).style.background = 'rgba(245, 183, 43, 0.14)';
+              (e.currentTarget as HTMLElement).style.borderColor = 'rgba(245, 183, 43, 0.5)';
+              (e.currentTarget as HTMLElement).style.boxShadow = '0 0 14px rgba(245, 183, 43, 0.18)';
             }}
           >
-            <Zap size={14} />
+            <Zap size={16} className="shrink-0 text-[#F5B72B] group-hover:scale-110 transition-transform" />
             <span>Simulator</span>
           </button>
 
@@ -316,6 +334,14 @@ export function Header({ currentArea = 'Abia North', onToggleSidebar }: HeaderPr
       </header>
 
       <DemoControlsModal isOpen={isDemoModalOpen} onClose={() => setIsDemoModalOpen(false)} />
+
+      {/* Security Toast when Encrypted button is clicked */}
+      {securityNotice && (
+        <div className="fixed top-20 right-6 z-[99999] bg-[#0A1624] border border-[#00E599]/60 text-[#00E599] text-xs font-semibold px-5 py-3 rounded-xl shadow-[0_16px_48px_rgba(0,0,0,0.8)] flex items-center gap-3 animate-command-fade">
+          <Shield size={16} className="text-[#00E599] shrink-0" />
+          <span>Security Protocol Active: End-to-End Cryptographic Tunnel (AES-256-GCM / Ed25519)</span>
+        </div>
+      )}
     </>
   );
 }

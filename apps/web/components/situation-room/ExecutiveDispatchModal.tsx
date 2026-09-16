@@ -108,8 +108,11 @@ export function ExecutiveDispatchModal({
     >
       <div className="space-y-4">
         {/* Discrepancy Context Warning */}
-        <div className="p-3 rounded-xl bg-[#F5B72B]/10 border border-[#F5B72B]/40 text-xs text-[#F3F6FC] flex items-start gap-2.5">
-          <AlertTriangle size={17} className="text-[#F5B72B] shrink-0 mt-0.5" />
+        <div
+          className="bg-[#F5B72B]/10 border border-[#F5B72B]/40 text-xs text-[#F3F6FC] flex items-start gap-3"
+          style={{ padding: '16px 20px', borderRadius: '12px' }}
+        >
+          <AlertTriangle size={18} className="text-[#F5B72B] shrink-0 mt-0.5" />
           <div className="leading-relaxed">
             Target Operation: <strong>Ohafia Ward 7 Collation Discrepancy (+282 votes / 5.84%)</strong>.
             Authorized under Campaign Operations Emergency Protocol Level 2.
@@ -118,35 +121,47 @@ export function ExecutiveDispatchModal({
 
         {/* Rapid Response Team Selection */}
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-[#8B9AB5] mb-2">
+          <label className="block text-xs font-bold uppercase tracking-wider text-[#8B9AB5] mb-2.5">
             Select Rapid Response Detachment
           </label>
-          <div className="grid grid-cols-1 gap-2.5">
+          <div className="grid grid-cols-1 gap-3">
             {RAPID_UNITS.map((unit) => {
               const isSel = unit.callsign === selectedCallsign;
               return (
                 <div
                   key={unit.callsign}
                   onClick={() => setSelectedCallsign(unit.callsign)}
-                  className={`p-3.5 rounded-xl border transition-all cursor-pointer ${
+                  className={`border transition-all cursor-pointer ${
                     isSel
                       ? 'bg-[#18263D] border-[#F5B72B] shadow-[0_0_15px_rgba(245,183,43,0.2)]'
                       : 'bg-[#111B2B] border-[#1D304A] hover:border-[#294362]'
                   }`}
+                  style={{ padding: '16px 18px', borderRadius: '12px' }}
                 >
                   <div className="flex items-center justify-between text-xs mb-1.5">
-                    <span className="font-bold text-[#F3F6FC] flex items-center gap-1.5">
-                      <Car size={14} className={isSel ? 'text-[#F5B72B]' : 'text-[#8B9AB5]'} />
+                    <span className="font-bold text-[#F3F6FC] flex items-center gap-2">
+                      <Car size={15} className={isSel ? 'text-[#F5B72B]' : 'text-[#8B9AB5]'} />
                       <span>{unit.callsign}</span>
                     </span>
-                    <span className="text-[10px] font-mono-num font-bold text-[#22C55E]">
+                    <span
+                      className="text-[10px] font-mono-num font-bold text-[#00E599]"
+                      style={{
+                        padding: '2px 8px',
+                        borderRadius: '5px',
+                        background: 'rgba(0, 229, 153, 0.1)',
+                        border: '1px solid rgba(0, 229, 153, 0.25)',
+                      }}
+                    >
                       ETA ~{unit.eta} MINS
                     </span>
                   </div>
 
-                  <div className="text-[11px] text-[#8B9AB5]">{unit.type}</div>
+                  <div className="text-[11.5px] text-[#8B9AB5]">{unit.type}</div>
 
-                  <div className="mt-2.5 pt-2 border-t border-[#1D304A]/60 grid grid-cols-2 gap-2 text-[10px] text-[#8B9AB5]">
+                  <div
+                    className="border-t border-[#1D304A]/60 grid grid-cols-2 gap-2 text-[10.5px] text-[#8B9AB5]"
+                    style={{ marginTop: '12px', paddingTop: '10px' }}
+                  >
                     <div>Lead: <strong className="text-[#F3F6FC]">{unit.leadOfficer}</strong></div>
                     <div>Vehicle: <span className="text-[#F3F6FC]">{unit.vehicle}</span></div>
                   </div>
@@ -157,7 +172,10 @@ export function ExecutiveDispatchModal({
         </div>
 
         {/* Mission Parameters */}
-        <div className="space-y-3.5 bg-[#0D1624] border border-[#1D304A] rounded-xl p-4 text-xs">
+        <div
+          className="space-y-4 bg-[#0D1624] border border-[#1D304A] text-xs"
+          style={{ padding: '20px 22px', borderRadius: '14px' }}
+        >
           <div>
             <label className="block text-[11px] text-[#8B9AB5] mb-1.5">Target Collation Center</label>
             <input

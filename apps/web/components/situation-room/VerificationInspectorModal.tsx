@@ -74,9 +74,12 @@ export function VerificationInspectorModal({
     >
       <div className="space-y-4">
         {/* Queue Overview Pills */}
-        <div className="flex items-center justify-between pb-3 border-b border-[#1D304A]">
-          <div className="flex items-center gap-2 text-xs">
-            <span className="text-[#8B9AB5] text-[11px] uppercase font-bold">Queue:</span>
+        <div
+          className="flex items-center justify-between border-b border-[#1D304A]"
+          style={{ paddingBottom: '14px', marginBottom: '16px' }}
+        >
+          <div className="flex items-center gap-2.5 text-xs">
+            <span className="text-[#8B9AB5] text-[11px] uppercase font-bold mr-1">Queue:</span>
             <span className="status-pill status-pill-blue">
               {items.filter((i) => i.status === 'pending').length} Pending Signature
             </span>
@@ -89,40 +92,45 @@ export function VerificationInspectorModal({
         </div>
 
         {/* Master-Detail Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 min-h-[440px]">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 min-h-[440px]">
           {/* Left: Queue List */}
-          <div className="md:col-span-4 space-y-2 max-h-[500px] overflow-y-auto pr-1">
+          <div className="md:col-span-4 space-y-3 max-h-[520px] overflow-y-auto pr-1 custom-scrollbar">
             {items.map((item) => {
               const isSel = item.id === selectedItem?.id;
               return (
                 <div
                   key={item.id}
                   onClick={() => setSelectedId(item.id)}
-                  className={`p-3 rounded-xl border transition-all cursor-pointer ${
+                  className={`border transition-all cursor-pointer ${
                     isSel
                       ? 'bg-[#18263D] border-[#3B82F6] shadow-[0_0_15px_rgba(59,130,246,0.2)]'
                       : 'bg-[#111B2B] border-[#1D304A] hover:border-[#294362]'
                   }`}
+                  style={{ padding: '14px 16px', borderRadius: '12px' }}
                 >
-                  <div className="flex items-center justify-between text-xs mb-1">
+                  <div className="flex items-center justify-between text-xs mb-1.5">
                     <span className="font-bold text-[#F3F6FC]">{item.id}</span>
                     <span
-                      className={`inline-flex items-center justify-center font-mono text-[10px] font-bold px-2.5 py-1 rounded-md leading-none ${
+                      className={`inline-flex items-center justify-center font-mono text-[10px] font-bold leading-none ${
                         item.status === 'verified'
                           ? 'bg-[#22C55E]/10 text-[#22C55E] border border-[#22C55E]/40'
                           : 'bg-[#F5B72B]/10 text-[#F5B72B] border border-[#F5B72B]/40'
                       }`}
+                      style={{ padding: '3px 8px', borderRadius: '5px' }}
                     >
                       {item.status === 'verified' ? 'VERIFIED' : `OCR: ${item.ocrScore}%`}
                     </span>
                   </div>
 
-                  <div className="text-[11px] font-semibold text-[#F3F6FC] truncate">{item.name}</div>
-                  <div className="text-[10px] text-[#8B9AB5] mt-1 truncate">
+                  <div className="text-[12px] font-semibold text-[#F3F6FC] truncate">{item.name}</div>
+                  <div className="text-[11px] text-[#8B9AB5] mt-1 truncate">
                     {item.ward} • {item.lga}
                   </div>
 
-                  <div className="mt-2 pt-1.5 border-t border-[#1D304A]/60 flex items-center justify-between text-[10px]">
+                  <div
+                    className="border-t border-[#1D304A]/60 flex items-center justify-between text-[10px]"
+                    style={{ marginTop: '10px', paddingTop: '8px' }}
+                  >
                     <span className="text-[#53627A]">{item.timestamp}</span>
                     <span
                       className={
@@ -139,10 +147,16 @@ export function VerificationInspectorModal({
 
           {/* Right: Detailed Scan & Forensic Inspector */}
           {selectedItem && (
-            <div className="md:col-span-8 bg-[#111B2B] border border-[#1D304A] rounded-xl p-4 flex flex-col justify-between space-y-4">
+            <div
+              className="md:col-span-8 bg-[#111B2B] border border-[#1D304A] flex flex-col justify-between"
+              style={{ padding: '22px 24px', borderRadius: '14px' }}
+            >
               <div className="space-y-4">
                 {/* Header of selected unit */}
-                <div className="flex items-start justify-between pb-3 border-b border-[#1D304A]">
+                <div
+                  className="flex items-start justify-between border-b border-[#1D304A]"
+                  style={{ paddingBottom: '14px' }}
+                >
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="font-mono font-black text-sm text-[#F5B72B]">{selectedItem.id}</span>
@@ -163,80 +177,147 @@ export function VerificationInspectorModal({
                 </div>
 
                 {/* Side-by-side Dual Scan Simulation & Extracted Scores */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Left: EC8A Form OCR Scan representation */}
-                  <div className="bg-[#0D1624] border border-[#1D304A] rounded-lg p-3 space-y-2 relative overflow-hidden">
-                    <div className="flex items-center justify-between text-[10px] font-bold text-[#8B9AB5] border-b border-[#1D304A] pb-1">
+                  <div
+                    className="bg-[#0D1624] border border-[#1D304A] relative overflow-hidden flex flex-col justify-between"
+                    style={{ padding: '16px 18px', borderRadius: '10px' }}
+                  >
+                    <div
+                      className="flex items-center justify-between text-[10.5px] font-bold text-[#8B9AB5] border-b border-[#1D304A]"
+                      style={{ paddingBottom: '8px', marginBottom: '10px' }}
+                    >
                       <span>INEC FORM EC8A(I) SCAN</span>
-                      <span className="text-[#22C55E]">STAMP VALID</span>
+                      <span
+                        className="text-[#00E599] font-bold"
+                        style={{
+                          padding: '2px 7px',
+                          borderRadius: '4px',
+                          background: 'rgba(0, 229, 153, 0.1)',
+                          border: '1px solid rgba(0, 229, 153, 0.25)',
+                        }}
+                      >
+                        STAMP VALID
+                      </span>
                     </div>
 
                     {/* Simulated Form graphic */}
-                    <div className="p-2.5 rounded bg-[#162235] border border-[#1D304A] space-y-1.5 font-mono text-[11px]">
-                      <div className="flex justify-between text-[10px] text-[#8B9AB5] border-b border-[#1D304A] pb-1">
+                    <div
+                      className="bg-[#162235] border border-[#1D304A] font-mono text-[11px]"
+                      style={{ padding: '12px 14px', borderRadius: '8px', marginBottom: '10px' }}
+                    >
+                      <div
+                        className="flex justify-between text-[10px] text-[#8B9AB5] border-b border-[#1D304A]"
+                        style={{ paddingBottom: '6px', marginBottom: '8px' }}
+                      >
                         <span>P.U. CODE: {selectedItem.id}</span>
-                        <span className="text-[#00F0FF]">DUAL OCR: {selectedItem.ocrScore}%</span>
+                        <span className="text-[#00F0FF] font-bold">DUAL OCR: {selectedItem.ocrScore}%</span>
                       </div>
-                      {selectedItem.votes.map((v) => (
-                        <div key={v.party} className="flex justify-between items-center py-0.5">
-                          <span className="font-bold text-[#F3F6FC]">{v.party}:</span>
-                          <span className="bg-[#0D1624] px-2 py-0.5 rounded text-right font-black text-[#F5B72B] min-w-[40px]">
-                            {v.votes}
-                          </span>
-                        </div>
-                      ))}
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                        {selectedItem.votes.map((v) => (
+                          <div key={v.party} className="flex justify-between items-center py-0.5">
+                            <span className="font-bold text-[#F3F6FC]">{v.party}:</span>
+                            <span
+                              className="inline-flex items-center justify-end bg-[#0D1624] text-right font-black text-[#F5B72B] border border-white/10"
+                              style={{
+                                padding: '3px 10px',
+                                borderRadius: '5px',
+                                minWidth: '48px',
+                                height: '24px',
+                                lineHeight: 1,
+                              }}
+                            >
+                              {v.votes}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
 
-                    <div className="text-[10px] text-[#8B9AB5] flex items-center justify-between pt-1">
+                    <div
+                      className="text-[10.5px] text-[#8B9AB5] flex items-center justify-between border-t border-[#1D304A]/60"
+                      style={{ paddingTop: '8px' }}
+                    >
                       <span>Accredited BVAS: 315</span>
-                      <span>Total Votes: {selectedItem.votes.reduce((a, b) => a + b.votes, 0)}</span>
+                      <span className="font-semibold text-[#EEF2FA]">Total Votes: {selectedItem.votes.reduce((a, b) => a + b.votes, 0)}</span>
                     </div>
                   </div>
 
                   {/* Right: Forensic Verification Checklist */}
-                  <div className="bg-[#0D1624] border border-[#1D304A] rounded-lg p-3 space-y-2">
-                    <div className="text-[10px] font-bold text-[#8B9AB5] border-b border-[#1D304A] pb-1 uppercase">
-                      Forensic Authentication Checklist
-                    </div>
-
-                    <div className="space-y-1.5 text-xs">
-                      <div className="flex items-center justify-between py-0.5">
-                        <div className="flex items-center gap-1.5">
-                          <CheckCircle2 size={13} className="text-[#22C55E]" />
-                          <span className="text-[#F3F6FC] text-[11px]">Agent Biometric Token</span>
-                        </div>
-                        <span className="text-[10px] text-[#22C55E] font-mono">Matched</span>
+                  <div
+                    className="bg-[#0D1624] border border-[#1D304A] flex flex-col justify-between"
+                    style={{ padding: '16px 18px', borderRadius: '10px' }}
+                  >
+                    <div>
+                      <div
+                        className="text-[10.5px] font-bold text-[#8B9AB5] border-b border-[#1D304A] uppercase tracking-wider"
+                        style={{ paddingBottom: '8px', marginBottom: '10px' }}
+                      >
+                        Forensic Authentication Checklist
                       </div>
 
-                      <div className="flex items-center justify-between py-0.5">
-                        <div className="flex items-center gap-1.5">
-                          <CheckCircle2 size={13} className="text-[#22C55E]" />
-                          <span className="text-[#F3F6FC] text-[11px]">GPS Geofence (14m radius)</span>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                        <div className="flex items-center justify-between py-0.5">
+                          <div className="flex items-center gap-2">
+                            <CheckCircle2 size={14} className="text-[#00E599] shrink-0" />
+                            <span className="text-[#F3F6FC] text-xs">Agent Biometric Token</span>
+                          </div>
+                          <span
+                            className="text-[10px] font-mono font-bold text-[#00E599]"
+                            style={{ padding: '2px 6px', borderRadius: '4px', background: 'rgba(0,229,153,0.1)' }}
+                          >
+                            Matched
+                          </span>
                         </div>
-                        <span className="text-[10px] text-[#22C55E] font-mono">Valid</span>
-                      </div>
 
-                      <div className="flex items-center justify-between py-0.5">
-                        <div className="flex items-center gap-1.5">
-                          <CheckCircle2 size={13} className="text-[#22C55E]" />
-                          <span className="text-[#F3F6FC] text-[11px]">INEC IReV Form Hash</span>
+                        <div className="flex items-center justify-between py-0.5">
+                          <div className="flex items-center gap-2">
+                            <CheckCircle2 size={14} className="text-[#00E599] shrink-0" />
+                            <span className="text-[#F3F6FC] text-xs">GPS Geofence (14m radius)</span>
+                          </div>
+                          <span
+                            className="text-[10px] font-mono font-bold text-[#00E599]"
+                            style={{ padding: '2px 6px', borderRadius: '4px', background: 'rgba(0,229,153,0.1)' }}
+                          >
+                            Valid
+                          </span>
                         </div>
-                        <span className="text-[10px] text-[#22C55E] font-mono">Matched</span>
-                      </div>
 
-                      <div className="flex items-center justify-between py-0.5">
-                        <div className="flex items-center gap-1.5">
-                          <CheckCircle2 size={13} className="text-[#22C55E]" />
-                          <span className="text-[#F3F6FC] text-[11px]">Presiding Officer Stamp</span>
+                        <div className="flex items-center justify-between py-0.5">
+                          <div className="flex items-center gap-2">
+                            <CheckCircle2 size={14} className="text-[#00E599] shrink-0" />
+                            <span className="text-[#F3F6FC] text-xs">INEC IReV Form Hash</span>
+                          </div>
+                          <span
+                            className="text-[10px] font-mono font-bold text-[#00E599]"
+                            style={{ padding: '2px 6px', borderRadius: '4px', background: 'rgba(0,229,153,0.1)' }}
+                          >
+                            Matched
+                          </span>
                         </div>
-                        <span className="text-[10px] text-[#22C55E] font-mono">Affixed</span>
+
+                        <div className="flex items-center justify-between py-0.5">
+                          <div className="flex items-center gap-2">
+                            <CheckCircle2 size={14} className="text-[#00E599] shrink-0" />
+                            <span className="text-[#F3F6FC] text-xs">Presiding Officer Stamp</span>
+                          </div>
+                          <span
+                            className="text-[10px] font-mono font-bold text-[#00E599]"
+                            style={{ padding: '2px 6px', borderRadius: '4px', background: 'rgba(0,229,153,0.1)' }}
+                          >
+                            Affixed
+                          </span>
+                        </div>
                       </div>
                     </div>
 
                     {/* Cryptographic SHA Stamp */}
-                    <div className="p-2 rounded bg-[#111B2B] border border-[#1D304A] text-[10px] font-mono text-[#8B9AB5]">
+                    <div
+                      className="bg-[#111B2B] border border-[#1D304A] text-[10.5px] font-mono text-[#8B9AB5]"
+                      style={{ padding: '10px 12px', borderRadius: '8px', marginTop: '12px' }}
+                    >
                       <div className="text-[#53627A]">LEDGER SHA-256 HASH:</div>
-                      <div className="text-[#00F0FF] truncate mt-0.5">
+                      <div className="text-[#00F0FF] truncate mt-0.5 font-bold">
                         {selectedItem.signatureHash || 'e84f2b9a1c0d481f9a882bb31c920ef135...'}
                       </div>
                     </div>
@@ -245,26 +326,30 @@ export function VerificationInspectorModal({
               </div>
 
               {/* Action Bar */}
-              <div className="pt-3 border-t border-[#1D304A] flex items-center justify-between">
+              <div
+                className="border-t border-[#1D304A] flex items-center justify-between"
+                style={{ marginTop: '18px', paddingTop: '16px' }}
+              >
                 <div className="text-xs text-[#8B9AB5]">
                   {selectedItem.status === 'verified' ? (
-                    <span className="text-[#22C55E] flex items-center gap-1.5 font-bold">
-                      <ShieldCheck size={15} />
+                    <span className="text-[#00E599] flex items-center gap-1.5 font-bold">
+                      <ShieldCheck size={16} />
                       <span>Cryptographically Sealed by Director</span>
                     </span>
                   ) : (
-                    <span className="text-[#F5B72B] flex items-center gap-1.5">
-                      <Lock size={14} />
+                    <span className="text-[#F5B72B] flex items-center gap-1.5 font-medium">
+                      <Lock size={15} />
                       <span>Pending Director cryptographic sign-off</span>
                     </span>
                   )}
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-3">
                   <button
                     type="button"
                     onClick={onClose}
-                    className="px-3 py-2 rounded-lg bg-[#162235] hover:bg-[#1D304A] text-xs font-bold text-[#8B9AB5] hover:text-[#F3F6FC] cursor-pointer"
+                    className="bg-[#162235] hover:bg-[#1D304A] text-[13px] font-medium text-[#8B9AB5] hover:text-[#F3F6FC] cursor-pointer transition-colors"
+                    style={{ height: '38px', padding: '8px 18px', borderRadius: '8px' }}
                   >
                     Close
                   </button>
@@ -274,14 +359,18 @@ export function VerificationInspectorModal({
                       type="button"
                       onClick={handleSign}
                       disabled={isSigning}
-                      className="btn-command-gold text-xs px-4 py-2 flex items-center gap-1.5 cursor-pointer shadow-[0_0_15px_rgba(245,183,43,0.3)]"
+                      className="btn-command-gold text-[13px] flex items-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(245,183,43,0.3)]"
+                      style={{ height: '38px', padding: '8px 20px', borderRadius: '8px' }}
                     >
-                      <Sparkles size={14} />
+                      <Sparkles size={15} />
                       <span>{isSigning ? 'Affixing Digital Seal…' : 'Affix Director Signature & Approve'}</span>
                     </button>
                   ) : (
-                    <span className="px-3 py-1.5 rounded-lg bg-[#22C55E]/10 text-[#22C55E] border border-[#22C55E]/40 text-xs font-bold flex items-center gap-1">
-                      <Award size={14} />
+                    <span
+                      className="bg-[#00E599]/15 text-[#00E599] border border-[#00E599]/40 text-[12px] font-semibold flex items-center gap-1.5 select-none"
+                      style={{ height: '38px', padding: '8px 18px', borderRadius: '8px' }}
+                    >
+                      <Award size={15} />
                       <span>Verified</span>
                     </span>
                   )}
