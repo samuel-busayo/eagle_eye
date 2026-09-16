@@ -1,0 +1,12 @@
+# Exclude NestJS backend from Vercel deployment
+# (NestJS runs separately — only the Next.js app is deployed to Vercel)
+apps/api
+apps/api/**
+
+# Exclude docs and other non-essential files
+docs
+packages/seed-data
+
+# Common ignores
+node_modules
+.turbo

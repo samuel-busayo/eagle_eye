@@ -3,7 +3,9 @@
  * All calls include the JWT from localStorage.
  */
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000';
+// In production (Vercel), calls go to Next.js Route Handlers at /api/...
+// In local dev with NestJS running, set NEXT_PUBLIC_API_URL=http://localhost:4000
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? '/api';
 
 function getToken(): string | null {
   if (typeof window === 'undefined') return null;

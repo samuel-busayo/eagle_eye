@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 /**
- * Eagle Eye 2027 — Route Protection Middleware
+ * Eagle Eye 2027 — Route Protection Proxy
  *
  * Authentication token is stored in localStorage (client-side only).
  * For server-side route protection, we use a cookie called `eagle_auth`
@@ -14,7 +14,7 @@ import { NextRequest, NextResponse } from 'next/server';
 const PROTECTED_PREFIX = '/dashboard';
 const LOGIN_PATH = '/login';
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Check for the auth cookie (set at login, cleared at logout)
@@ -37,6 +37,6 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  // Run middleware on all routes except static assets and API routes
+  // Run proxy on all routes except static assets and API routes
   matcher: ['/((?!_next/static|_next/image|favicon.ico|.*\\.png|.*\\.jpg|.*\\.svg|.*\\.ico).*)'],
 };
