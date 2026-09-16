@@ -131,12 +131,20 @@ export type DashboardLevel = 'district' | 'lga' | 'ward';
 export function fetchSummary(level: DashboardLevel = 'district', id?: string) {
   const params = new URLSearchParams({ level });
   if (id) params.set('id', id);
+  // Pass startedAt so the server can compute time-based simulation progress
+  const startedAt =
+    typeof window !== 'undefined' ? localStorage.getItem('eagle_demo_started') : null;
+  if (startedAt) params.set('startedAt', startedAt);
   return apiFetch<any>(`/dashboard/summary?${params}`);
 }
 
 export function fetchWards(lgaId?: string) {
-  const params = lgaId ? `?lga_id=${lgaId}` : '';
-  return apiFetch<any>(`/dashboard/wards${params}`);
+  const startedAt =
+    typeof window !== 'undefined' ? localStorage.getItem('eagle_demo_started') : null;
+  const params = new URLSearchParams();
+  if (lgaId) params.set('lga_id', lgaId);
+  if (startedAt) params.set('startedAt', startedAt);
+  return apiFetch<any>(`/dashboard/wards${params.toString() ? '?' + params : ''}`);
 }
 
 export function fetchActivity(lgaId?: string) {
@@ -153,8 +161,19 @@ export async function resetDemo() {
       method: 'POST',
       headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}) },
     });
-    return res.json();
+    const data = await res.json();
+    // Store the reset timestamp so all subsequent fetches can calculate progress
+    const resetAt = data.resetAt ?? Date.now();
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('eagle_demo_started', String(resetAt));
+    }
+    return data;
   } catch {
-    return { ok: true, message: 'Demo reset locally' };
+    // Offline fallback — still reset the local timer
+    const resetAt = Date.now();
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('eagle_demo_started', String(resetAt));
+    }
+    return { ok: true, resetAt, message: 'Demo reset locally' };
   }
 }
