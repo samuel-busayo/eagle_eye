@@ -40,10 +40,10 @@ function TrendBadge({
 
   return (
     <div
-      className="flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full"
+      className="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-lg shrink-0 leading-none"
       style={{ color: c.color, background: c.bg }}
     >
-      <Icon size={11} />
+      <Icon size={13} />
       <span>{value}</span>
     </div>
   );
@@ -53,6 +53,11 @@ export function OperationalStatusStrip({ state, onKpiClick }: OperationalStatusS
   const { kpis, candidates } = state;
   const leader = [...candidates].sort((a, b) => b.votes - a.votes)[0];
   const totalVotes = candidates.reduce((acc, c) => acc + c.votes, 0);
+
+  const totalUnits = kpis.pollingUnits.count || 546;
+  const reportingUnits = kpis.pollingUnits.reportingCount ?? totalUnits;
+  const unitPct = totalUnits > 0 ? ((reportingUnits / totalUnits) * 100).toFixed(1) : '100.0';
+  const unitPctFormatted = unitPct.endsWith('.0') ? unitPct.slice(0, -2) : unitPct;
 
   const metrics = [
     {
@@ -73,9 +78,9 @@ export function OperationalStatusStrip({ state, onKpiClick }: OperationalStatusS
       iconBg: 'rgba(34,197,94,0.12)',
       Icon: FileCheck,
       eyebrow: 'Reporting Units',
-      value: `${kpis.pollingUnits.reportingCount}`,
-      sub: `of ${kpis.pollingUnits.count} total (86.9%)`,
-      trend: { value: '+12%', type: 'success' as const },
+      value: `${reportingUnits}`,
+      sub: `of ${totalUnits} total (${unitPctFormatted}%)`,
+      trend: { value: unitPctFormatted === '100' ? '100%' : `+${unitPctFormatted}%`, type: 'success' as const },
     },
     {
       id: 'completeness',
@@ -113,53 +118,45 @@ export function OperationalStatusStrip({ state, onKpiClick }: OperationalStatusS
   ];
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3 select-none">
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-5 select-none">
       {metrics.map((m) => {
         const Icon = m.Icon;
         return (
           <div
             key={m.id}
             onClick={() => onKpiClick?.(m.id)}
-            className={`${m.cardClass} p-5 flex flex-col justify-between cursor-pointer min-h-[185px] hover:-translate-y-0.5 transition-transform duration-200`}
+            className={`${m.cardClass} px-6 pt-6 pb-6 rounded-2xl flex flex-col cursor-pointer hover:-translate-y-0.5 transition-all duration-200 border shadow-lg`}
           >
-            {/* Top row: icon + trend */}
-            <div className="flex items-center justify-between mb-4">
+            {/* Top row: icon + trend badge */}
+            <div className="flex items-center justify-between mb-6">
               <div
-                className="w-10 h-10 rounded-xl flex items-center justify-center"
-                style={{ background: m.iconBg }}
+                className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-sm"
+                style={{
+                  background: m.iconBg,
+                  border: `1px solid ${m.iconColor}25`,
+                }}
               >
-                <Icon size={18} style={{ color: m.iconColor }} />
+                <Icon size={19} style={{ color: m.iconColor }} />
               </div>
               <TrendBadge {...m.trend} />
             </div>
 
             {/* Eyebrow label */}
             <div
-              className="text-[10px] font-bold tracking-[0.1em] uppercase mb-1.5"
+              className="text-[11.5px] font-bold tracking-[0.13em] uppercase mb-2.5"
               style={{ color: m.iconColor }}
             >
               {m.eyebrow}
             </div>
 
-            {/* Giant stat */}
-            <div
-              className="font-mono-num leading-none"
-              style={{
-                fontSize: '2rem',
-                fontWeight: 700,
-                letterSpacing: '-0.04em',
-                color: '#F1F5FB',
-              }}
-            >
+            {/* Big number — dominates the card like the reference */}
+            <div className="font-mono-num leading-none text-[44px] sm:text-[50px] font-black tracking-tight text-[#F1F5FB] mb-5">
               <AnimatedNumber value={m.value} />
             </div>
 
-            {/* Subtext */}
-            <div
-              className="mt-auto pt-3 text-[11px]"
-              style={{ color: '#4B5C72', borderTop: '1px solid rgba(255,255,255,0.05)' }}
-            >
-              {m.sub}
+            {/* Subtext footer */}
+            <div className="mt-auto pt-4 text-[12px] leading-snug border-t border-white/[0.1] text-[#8A9BB8] truncate">
+              <span className="truncate block">{m.sub}</span>
             </div>
           </div>
         );

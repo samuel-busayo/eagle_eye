@@ -64,14 +64,14 @@ export function RecentIncidents({
       <div className="flex-1 overflow-x-auto overflow-y-auto custom-scrollbar min-w-0">
         <table className="w-full text-left border-collapse min-w-[650px]">
           <thead>
-            <tr className="border-b border-white/[0.05] text-[#55677D] text-[9px] font-bold tracking-[0.14em] uppercase">
-              <th className="py-2.5 px-3">INCIDENT</th>
-              <th className="py-2.5 px-3">SEVERITY</th>
-              <th className="py-2.5 px-3">OWNER</th>
-              <th className="py-2.5 px-3">STATUS</th>
-              <th className="py-2.5 px-3">PROGRESS</th>
-              <th className="py-2.5 px-3">SLA</th>
-              <th className="py-2.5 px-2 text-right"></th>
+            <tr className="border-b border-white/[0.05] text-[#55677D] text-[9.5px] font-bold tracking-[0.14em] uppercase">
+              <th className="py-3 px-4">INCIDENT</th>
+              <th className="py-3 px-4">SEVERITY</th>
+              <th className="py-3 px-4">OWNER</th>
+              <th className="py-3 px-4">STATUS</th>
+              <th className="py-3 px-4">PROGRESS</th>
+              <th className="py-3 px-4">SLA</th>
+              <th className="py-3 px-3 text-right"></th>
             </tr>
           </thead>
           <tbody className="divide-y divide-white/[0.04]">
@@ -133,7 +133,7 @@ export function RecentIncidents({
                   className="group hover:bg-white/[0.03] transition-colors cursor-pointer"
                 >
                   {/* Incident code + title */}
-                  <td className="py-3 px-3">
+                  <td className="py-3.5 px-4">
                     <div className="font-mono text-[10px] font-bold text-[#64748B] group-hover:text-[#00F0FF] transition-colors">
                       {key}
                     </div>
@@ -143,19 +143,19 @@ export function RecentIncidents({
                   </td>
 
                   {/* Severity badge */}
-                  <td className="py-3 px-3">
+                  <td className="py-3.5 px-4">
                     {isCritical ? (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[9px] font-black tracking-wider uppercase border border-[#FF4D6D]/40 bg-[#FF4D6D]/10 text-[#FF4D6D]">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black tracking-wider uppercase border border-[#FF4D6D]/40 bg-[#FF4D6D]/10 text-[#FF4D6D] leading-none">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D6D]" />
                         CRITICAL
                       </span>
                     ) : isHigh ? (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[9px] font-black tracking-wider uppercase border border-[#F5B72B]/40 bg-[#F5B72B]/10 text-[#F5B72B]">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black tracking-wider uppercase border border-[#F5B72B]/40 bg-[#F5B72B]/10 text-[#F5B72B] leading-none">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#F5B72B]" />
                         HIGH
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[9px] font-black tracking-wider uppercase border border-[#00D4FF]/40 bg-[#00D4FF]/10 text-[#00D4FF]">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black tracking-wider uppercase border border-[#00D4FF]/40 bg-[#00D4FF]/10 text-[#00D4FF] leading-none">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#00D4FF]" />
                         MEDIUM
                       </span>
@@ -163,10 +163,10 @@ export function RecentIncidents({
                   </td>
 
                   {/* Owner */}
-                  <td className="py-3 px-3">
-                    <div className="flex items-center gap-2">
+                  <td className="py-3.5 px-4">
+                    <div className="flex items-center gap-2.5">
                       <div
-                        className="w-5.5 h-5.5 rounded-full flex items-center justify-center text-[9px] font-bold text-white shrink-0"
+                        className="w-6 h-6 rounded-full flex items-center justify-center text-[9px] font-bold text-white shrink-0"
                         style={{ background: owner.bg }}
                       >
                         {owner.initials}
@@ -176,9 +176,9 @@ export function RecentIncidents({
                   </td>
 
                   {/* Status */}
-                  <td className="py-3 px-3">
+                  <td className="py-3.5 px-4">
                     <span
-                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[9.5px] font-bold tracking-wide border"
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold tracking-wide border capitalize leading-none"
                       style={{
                         background: st.bg,
                         color: st.text,
@@ -191,7 +191,7 @@ export function RecentIncidents({
                   </td>
 
                   {/* Progress bar */}
-                  <td className="py-3 px-3 w-32">
+                  <td className="py-3.5 px-4 w-32">
                     <div className="flex items-center gap-2">
                       <div className="flex-1 h-1.5 rounded-full bg-white/[0.08] overflow-hidden">
                         <div

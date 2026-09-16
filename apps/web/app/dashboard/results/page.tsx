@@ -166,7 +166,7 @@ export default function ResultsPage() {
                 setSelectedLga(lga);
                 setSelectedWard(null);
               }}
-              className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition-all cursor-pointer ${
+              className={`inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-[11px] font-bold leading-none transition-all cursor-pointer ${
                 selectedLga === lga
                   ? 'bg-[#F5B72B] text-[#070B12] shadow-[0_0_12px_rgba(245,183,43,0.3)]'
                   : 'bg-[#111B2B] text-[#8B9AB5] hover:text-[#F3F6FC] hover:bg-[#162235] border border-[#1D304A]'

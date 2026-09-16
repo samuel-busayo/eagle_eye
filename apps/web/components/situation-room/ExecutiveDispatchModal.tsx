@@ -121,20 +121,20 @@ export function ExecutiveDispatchModal({
           <label className="block text-xs font-bold uppercase tracking-wider text-[#8B9AB5] mb-2">
             Select Rapid Response Detachment
           </label>
-          <div className="grid grid-cols-1 gap-2">
+          <div className="grid grid-cols-1 gap-2.5">
             {RAPID_UNITS.map((unit) => {
               const isSel = unit.callsign === selectedCallsign;
               return (
                 <div
                   key={unit.callsign}
                   onClick={() => setSelectedCallsign(unit.callsign)}
-                  className={`p-3 rounded-xl border transition-all cursor-pointer ${
+                  className={`p-3.5 rounded-xl border transition-all cursor-pointer ${
                     isSel
                       ? 'bg-[#18263D] border-[#F5B72B] shadow-[0_0_15px_rgba(245,183,43,0.2)]'
                       : 'bg-[#111B2B] border-[#1D304A] hover:border-[#294362]'
                   }`}
                 >
-                  <div className="flex items-center justify-between text-xs mb-1">
+                  <div className="flex items-center justify-between text-xs mb-1.5">
                     <span className="font-bold text-[#F3F6FC] flex items-center gap-1.5">
                       <Car size={14} className={isSel ? 'text-[#F5B72B]' : 'text-[#8B9AB5]'} />
                       <span>{unit.callsign}</span>
@@ -146,7 +146,7 @@ export function ExecutiveDispatchModal({
 
                   <div className="text-[11px] text-[#8B9AB5]">{unit.type}</div>
 
-                  <div className="mt-2 pt-1.5 border-t border-[#1D304A]/60 grid grid-cols-2 gap-2 text-[10px] text-[#8B9AB5]">
+                  <div className="mt-2.5 pt-2 border-t border-[#1D304A]/60 grid grid-cols-2 gap-2 text-[10px] text-[#8B9AB5]">
                     <div>Lead: <strong className="text-[#F3F6FC]">{unit.leadOfficer}</strong></div>
                     <div>Vehicle: <span className="text-[#F3F6FC]">{unit.vehicle}</span></div>
                   </div>
@@ -157,23 +157,23 @@ export function ExecutiveDispatchModal({
         </div>
 
         {/* Mission Parameters */}
-        <div className="space-y-3 bg-[#0D1624] border border-[#1D304A] rounded-xl p-3.5 text-xs">
+        <div className="space-y-3.5 bg-[#0D1624] border border-[#1D304A] rounded-xl p-4 text-xs">
           <div>
-            <label className="block text-[11px] text-[#8B9AB5] mb-1">Target Collation Center</label>
+            <label className="block text-[11px] text-[#8B9AB5] mb-1.5">Target Collation Center</label>
             <input
               type="text"
               value={destination}
               onChange={(e) => setDestination(e.target.value)}
-              className="w-full bg-[#111B2B] border border-[#294362] rounded px-3 py-1.5 text-xs text-[#F3F6FC]"
+              className="w-full bg-[#111B2B] border border-[#294362] rounded-lg px-3.5 py-2.5 text-xs text-[#F3F6FC] outline-none transition-colors focus:border-[#00F0FF]"
             />
           </div>
 
           <div>
-            <label className="block text-[11px] text-[#8B9AB5] mb-1">Mission Mandate & Rules of Engagement</label>
+            <label className="block text-[11px] text-[#8B9AB5] mb-1.5">Mission Mandate & Rules of Engagement</label>
             <select
               value={missionMandate}
               onChange={(e) => setMissionMandate(e.target.value)}
-              className="w-full bg-[#111B2B] border border-[#294362] rounded px-3 py-1.5 text-xs text-[#F3F6FC]"
+              className="w-full bg-[#111B2B] border border-[#294362] rounded-lg px-3.5 py-2.5 text-xs text-[#F3F6FC] outline-none transition-colors focus:border-[#00F0FF]"
             >
               <option value="Physical EC8A Form Retabulation & Presiding Officer Deposition">
                 Physical EC8A Form Retabulation & Presiding Officer Deposition
@@ -190,7 +190,7 @@ export function ExecutiveDispatchModal({
             </select>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 pt-1 text-[11px]">
+          <div className="grid grid-cols-2 gap-2 pt-1.5 text-[11px]">
             <div className="flex items-center gap-1.5 text-[#8B9AB5]">
               <Radio size={13} className="text-[#00F0FF]" />
               <span>Frequency:</span>
@@ -205,11 +205,11 @@ export function ExecutiveDispatchModal({
         </div>
 
         {/* Buttons */}
-        <div className="pt-2 flex justify-end gap-2">
+        <div className="pt-3 flex justify-end gap-3">
           <button
             type="button"
             onClick={onClose}
-            className="px-3 py-2 rounded-lg bg-[#162235] hover:bg-[#1D304A] text-xs font-bold text-[#8B9AB5] hover:text-[#F3F6FC] cursor-pointer"
+            className="px-4 py-2.5 rounded-lg bg-[#162235] hover:bg-[#1D304A] text-xs font-bold text-[#8B9AB5] hover:text-[#F3F6FC] cursor-pointer transition-colors"
           >
             Cancel
           </button>
@@ -217,7 +217,7 @@ export function ExecutiveDispatchModal({
             type="button"
             onClick={handleDispatch}
             disabled={isSubmitting}
-            className="btn-command-gold text-xs px-5 py-2 flex items-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(245,183,43,0.3)]"
+            className="btn-command-gold text-xs px-5 py-2.5 flex items-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(245,183,43,0.3)]"
           >
             <Send size={14} />
             <span>{isSubmitting ? 'Transmitting Deployment Order…' : 'Authorize Field Dispatch'}</span>

@@ -60,10 +60,10 @@ export function AppShell({ children, currentArea = 'ABIA NORTH' }: AppShellProps
         />
         <main
           id="main-scroll-container"
-          className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-3.5 sm:p-5 lg:p-7"
+          className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-4 sm:p-6 lg:p-7 xl:p-8"
           style={{ background: 'transparent' }}
         >
-          <div className="content-frame pb-16">{children}</div>
+          <div className="content-frame max-w-[1920px] mx-auto pb-10">{children}</div>
         </main>
       </div>
     </div>

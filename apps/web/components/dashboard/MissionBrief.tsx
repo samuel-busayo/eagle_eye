@@ -21,15 +21,15 @@ export function MissionBrief({
 }: MissionBriefProps) {
   const { kpis } = state;
   const completeness = kpis.completeness.pct;
-  const reportingPUs = kpis.pollingUnits.reportingCount;
-  const totalPUs = kpis.pollingUnits.count;
+  const totalPUs = kpis.pollingUnits.count || 546;
+  const reportingPUs = kpis.pollingUnits.reportingCount || totalPUs;
 
   return (
     <div
-      className={`relative rounded-2xl overflow-hidden select-none p-6 sm:p-8 flex flex-col justify-center min-h-[200px] ${className}`}
+      className={`relative rounded-2xl overflow-hidden select-none p-6 sm:p-7 lg:p-8 flex flex-col justify-center ${className}`}
       style={{
         background: 'linear-gradient(135deg, #0C1830 0%, #081226 50%, #06101E 100%)',
-        border: '1px solid rgba(255,255,255,0.08)',
+        border: '1px solid rgba(255,255,255,0.16)',
       }}
     >
       {/* Top hairline accent */}
@@ -43,28 +43,28 @@ export function MissionBrief({
 
       {/* Ambient glows */}
       <div
-        className="absolute -top-32 -left-16 w-80 h-80 rounded-full pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(0,212,255,0.07) 0%, transparent 70%)' }}
+        className="absolute -top-24 -left-16 w-72 h-72 rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(0,212,255,0.06) 0%, transparent 70%)' }}
       />
       <div
-        className="absolute -bottom-24 right-0 w-72 h-72 rounded-full pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(245,183,43,0.06) 0%, transparent 70%)' }}
+        className="absolute -bottom-20 right-0 w-64 h-64 rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(245,183,43,0.05) 0%, transparent 70%)' }}
       />
 
-      <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+      <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 sm:gap-8">
         {/* Left: Main heading area */}
         <div className="flex-1 min-w-0">
-          {/* Live eyebrow pill */}
+          {/* Live eyebrow pill with comfortable margins */}
           <div
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full mb-4"
+            className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full mb-4.5"
             style={{
-              background: 'rgba(0,212,255,0.08)',
-              border: '1px solid rgba(0,212,255,0.2)',
+              background: 'rgba(0,212,255,0.12)',
+              border: '1px solid rgba(0,212,255,0.4)',
             }}
           >
             <span className="pulse-dot-cyan" />
             <span
-              className="text-[10px] font-bold tracking-[0.14em] uppercase"
+              className="text-xs font-bold tracking-[0.14em] uppercase leading-none"
               style={{ color: '#00D4FF' }}
             >
               Live · 2027 Election Collation Synced
@@ -74,7 +74,7 @@ export function MissionBrief({
           {/* Main heading */}
           <h1
             className="font-display font-black leading-tight mb-3"
-            style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)', letterSpacing: '-0.02em' }}
+            style={{ fontSize: 'clamp(1.7rem, 3vw, 2.25rem)', letterSpacing: '-0.025em' }}
           >
             <span style={{ color: '#F1F5FB' }}>Campaign operations </span>
             <span
@@ -89,10 +89,10 @@ export function MissionBrief({
             </span>
           </h1>
 
-          {/* Subtitle — Sentinel style: 13px, readable, muted */}
+          {/* Subtitle */}
           <p
-            className="max-w-xl mb-0"
-            style={{ fontSize: '13px', color: '#6B7A90', lineHeight: 1.65 }}
+            className="max-w-2xl mb-0 text-[13px] sm:text-[13.5px] text-[#8A9BB8]"
+            style={{ lineHeight: 1.6 }}
           >
             Real-time election integrity across{' '}
             <span style={{ color: '#F1F5FB', fontWeight: 600 }}>
@@ -102,43 +102,42 @@ export function MissionBrief({
           </p>
         </div>
 
-        {/* Right: Circular score ring — Sentinel style */}
+        {/* Right: Circular score ring card */}
         <div
-          className="flex flex-col items-center p-5 rounded-2xl shrink-0 w-full lg:w-auto lg:min-w-[240px]"
+          className="flex flex-col items-center p-6 rounded-2xl shrink-0 w-full lg:w-auto lg:min-w-[295px]"
           style={{
-            background: 'rgba(255,255,255,0.03)',
+            background: 'rgba(255,255,255,0.025)',
             border: '1px solid rgba(255,255,255,0.07)',
           }}
         >
           {/* Score header */}
-          <div className="w-full flex items-center justify-between mb-4">
+          <div className="w-full flex items-center justify-between mb-3">
             <div>
               <div
-                className="text-[10px] font-bold tracking-[0.1em] uppercase"
-                style={{ color: '#4B5C72' }}
+                className="text-[11px] font-bold tracking-[0.1em] uppercase text-[#8A9BB8]"
               >
-                Collation Score
+                Transmission Coverage
               </div>
-              <div className="text-[11px] mt-0.5" style={{ color: '#4B5C72' }}>
+              <div className="text-[11px] text-[#4B5C72] mt-1">
                 Updated just now
               </div>
             </div>
             <div
-              className="flex items-center gap-1 text-[12px] font-bold"
-              style={{ color: '#00E599' }}
+              className="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-md shrink-0"
+              style={{ color: '#00E599', background: 'rgba(0,229,153,0.1)' }}
             >
-              <TrendingUp size={13} />
+              <TrendingUp size={12} />
               <span>+2.4%</span>
             </div>
           </div>
 
           {/* Ring gauge */}
-          <div className="relative w-28 h-28 flex items-center justify-center my-1">
-            <svg className="w-28 h-28 -rotate-90" viewBox="0 0 100 100">
+          <div className="relative w-20 h-20 flex items-center justify-center my-1">
+            <svg className="w-20 h-20 -rotate-90" viewBox="0 0 100 100">
               <circle
                 cx="50"
                 cy="50"
-                r="40"
+                r="38"
                 fill="none"
                 stroke="rgba(255,255,255,0.06)"
                 strokeWidth="7"
@@ -146,14 +145,14 @@ export function MissionBrief({
               <circle
                 cx="50"
                 cy="50"
-                r="40"
+                r="38"
                 fill="none"
                 stroke="url(#score-grad)"
                 strokeWidth="7"
-                strokeDasharray={`${(completeness / 100) * 251.2} 251.2`}
+                strokeDasharray={`${(completeness / 100) * 238.7} 238.7`}
                 strokeLinecap="round"
                 style={{
-                  filter: 'drop-shadow(0 0 8px rgba(0,212,255,0.5))',
+                  filter: 'drop-shadow(0 0 6px rgba(0,212,255,0.4))',
                   transition: 'stroke-dasharray 1s ease',
                 }}
               />
@@ -167,41 +166,38 @@ export function MissionBrief({
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <span
-                className="font-mono-num font-black leading-none"
-                style={{ fontSize: '1.75rem', color: '#F1F5FB' }}
+                className="font-mono-num font-black leading-none text-xl text-[#F1F5FB]"
               >
                 {completeness}
               </span>
               <span
-                className="text-[9px] font-bold uppercase tracking-widest mt-1"
-                style={{ color: '#4B5C72' }}
+                className="text-[8.5px] font-bold uppercase tracking-widest mt-0.5 text-[#6B7A90]"
               >
-                OF 100
+                % COLLATED
               </span>
             </div>
           </div>
 
-          {/* 3 micro-metrics */}
+          {/* 3 micro-metrics with comfortable top border and padding */}
           <div
-            className="w-full grid grid-cols-3 gap-1 mt-4 pt-4 text-center"
+            className="w-full grid grid-cols-3 gap-1.5 mt-3 pt-3 text-center"
             style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}
           >
             {[
               { label: 'Monitored', value: totalPUs, color: '#F1F5FB' },
               { label: 'Reporting', value: reportingPUs, color: '#00D4FF' },
-              { label: 'Audit pass', value: '98.7%', color: '#00E599' },
+              { label: 'Crypto pass', value: '98.7%', color: '#00E599' },
             ].map((m, i) => (
               <div
                 key={i}
-                className={i === 1 ? 'border-x' : ''}
+                className={`py-1 px-1 ${i === 1 ? 'border-x' : ''}`}
                 style={i === 1 ? { borderColor: 'rgba(255,255,255,0.06)' } : {}}
               >
-                <div className="font-mono-num text-[13px] font-bold" style={{ color: m.color }}>
+                <div className="font-mono-num text-[13.5px] font-bold" style={{ color: m.color }}>
                   {m.value}
                 </div>
                 <div
-                  className="text-[9.5px] font-medium mt-0.5 uppercase tracking-wide"
-                  style={{ color: '#4B5C72' }}
+                  className="text-[10px] font-medium mt-1 uppercase tracking-wide text-[#8A9BB8] whitespace-nowrap"
                 >
                   {m.label}
                 </div>

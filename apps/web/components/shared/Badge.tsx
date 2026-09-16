@@ -70,8 +70,8 @@ export function Badge({ variant, children, icon = true, className = '' }: BadgeP
 
   return (
     <span className={`status-pill ${styleClass} ${className}`}>
-      {icon && <span className={`inline-block w-1.5 h-1.5 rounded-full ${dotColor}`} />}
-      {children || defaultLabel}
+      {icon && <span className={`inline-block w-1.5 h-1.5 rounded-full shrink-0 ${dotColor}`} />}
+      <span>{children || defaultLabel}</span>
     </span>
   );
 }

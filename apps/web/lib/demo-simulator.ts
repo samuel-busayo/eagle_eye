@@ -108,8 +108,8 @@ class DemoSimulatorStore {
           severity: 'success',
         };
 
-        const updatedReporting = Math.min(512, this.state.kpis.pollingUnits.reportingCount + 1);
-        const updatedPct = Number(((updatedReporting / 512) * 100).toFixed(1));
+        const updatedReporting = Math.min(546, this.state.kpis.pollingUnits.reportingCount + 1);
+        const updatedPct = Number(((updatedReporting / 546) * 100).toFixed(1));
 
         this.state = {
           ...this.state,

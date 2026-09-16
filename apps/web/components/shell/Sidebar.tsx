@@ -1,13 +1,12 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   LayoutDashboard,
   Brain,
   Megaphone,
-  Radio,
   Boxes,
   Tv,
   BarChart3,
@@ -18,7 +17,6 @@ import {
   Settings,
   Shield,
   X,
-  ChevronRight,
 } from 'lucide-react';
 
 interface NavItem {
@@ -75,10 +73,12 @@ const NAV_SECTIONS: NavSection[] = [
 
 export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
   const pathname = usePathname();
+  const [hovered, setHovered] = useState(false);
+
+  const expanded = hovered || isOpen;
 
   return (
     <>
-      {/* Mobile Backdrop */}
       {isOpen && (
         <div
           className="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 lg:hidden"
@@ -88,78 +88,73 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
       )}
 
       <aside
-        className={`w-[256px] shrink-0 flex flex-col justify-between select-none h-screen lg:h-full overflow-y-auto custom-scrollbar fixed lg:static inset-y-0 left-0 z-50 transition-transform duration-300 ease-in-out ${
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        className={`shrink-0 flex flex-col justify-between select-none h-screen lg:h-full overflow-y-auto overflow-x-hidden custom-scrollbar fixed lg:static inset-y-0 left-0 z-50 ${
           isOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full lg:translate-x-0'
-        }`}
+        } transition-[transform] lg:transition-none`}
         style={{
           background: '#080D18',
           borderRight: '1px solid rgba(255,255,255,0.06)',
+          width: expanded ? '220px' : '64px',
+          transition: 'width 0.2s ease-in-out',
         }}
       >
-        {/* Brand */}
         <div>
           <div
-            className="h-[64px] flex items-center justify-between px-5"
+            className="h-[64px] flex items-center px-4 shrink-0"
             style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}
           >
-            <div className="flex items-center gap-3">
-              {/* Eagle Eye official logo */}
-              <div
-                className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 p-0.5 overflow-hidden"
-                style={{
-                  background: 'rgba(245,183,43,0.08)',
-                  border: '1px solid rgba(245,183,43,0.3)',
-                }}
-              >
-                <img
-                  src="/logo.png"
-                  alt="Eagle Eye Logo"
-                  className="w-full h-full object-contain"
-                />
-              </div>
+            <div
+              className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 p-0.5 overflow-hidden"
+              style={{
+                background: 'rgba(245,183,43,0.08)',
+                border: '1px solid rgba(245,183,43,0.3)',
+              }}
+            >
+              <img src="/logo.png" alt="Eagle Eye" className="w-full h-full object-contain" />
+            </div>
 
-              <div>
-                <div
-                  className="text-[13px] font-black tracking-[0.1em] leading-none"
-                  style={{ color: '#F1F5FB' }}
-                >
-                  Eagle Eye
-                </div>
-                <div
-                  className="text-[9px] font-semibold tracking-[0.14em] mt-0.5 uppercase"
-                  style={{ color: '#4B5C72' }}
-                >
-                  2027 · Campaign Intel
-                </div>
+            <div
+              className="ml-3 overflow-hidden"
+              style={{
+                opacity: expanded ? 1 : 0,
+                width: expanded ? '130px' : '0px',
+                transition: 'opacity 0.15s ease, width 0.2s ease',
+              }}
+            >
+              <div className="text-[13px] font-black tracking-[0.1em] leading-none whitespace-nowrap" style={{ color: '#F1F5FB' }}>
+                Eagle Eye
+              </div>
+              <div className="text-[9px] font-semibold tracking-[0.14em] mt-0.5 uppercase whitespace-nowrap" style={{ color: '#4B5C72' }}>
+                2027 · Campaign Intel
               </div>
             </div>
 
             <button
               type="button"
               onClick={onClose}
-              className="lg:hidden p-1.5 rounded-md transition-colors"
+              className="lg:hidden p-1.5 rounded-md transition-colors ml-auto"
               style={{ color: '#4B5C72' }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.color = '#F1F5FB';
-                (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.06)';
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.color = '#4B5C72';
-                (e.currentTarget as HTMLElement).style.background = 'transparent';
-              }}
               aria-label="Close menu"
             >
               <X size={15} />
             </button>
           </div>
 
-          {/* Navigation */}
-          <nav className="pt-4 pb-4">
+          <nav className="pt-3 pb-4">
             {NAV_SECTIONS.map((section, si) => (
-              <div key={section.title} className={si > 0 ? 'mt-5' : ''}>
+              <div key={section.title} className={si > 0 ? 'mt-4' : ''}>
                 <div
-                  className="px-5 pb-1.5 text-[9.5px] font-bold tracking-[0.16em] uppercase"
-                  style={{ color: '#2B3B50' }}
+                  className="pb-1 text-[9.5px] font-bold tracking-[0.16em] uppercase whitespace-nowrap"
+                  style={{
+                    color: '#2B3B50',
+                    paddingLeft: '18px',
+                    opacity: expanded ? 1 : 0,
+                    height: expanded ? '18px' : '0px',
+                    overflow: 'hidden',
+                    transition: 'opacity 0.15s ease, height 0.2s ease',
+                  }}
                 >
                   {section.title}
                 </div>
@@ -175,15 +170,18 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
                         <Link
                           href={item.href}
                           onClick={onClose}
-                          className="flex items-center gap-3 mx-2 px-3 py-2.5 rounded-lg relative transition-all duration-150 group"
+                          title={!expanded ? item.name : undefined}
+                          className="flex items-center mx-2 rounded-lg relative transition-all duration-150"
                           style={{
                             background: isActive ? 'rgba(245,183,43,0.08)' : 'transparent',
                             color: isActive ? '#F5B72B' : '#6B7A90',
+                            padding: expanded ? '10px 12px' : '10px 0',
+                            justifyContent: expanded ? 'flex-start' : 'center',
+                            gap: expanded ? '12px' : '0',
                           }}
                           onMouseEnter={(e) => {
                             if (!isActive) {
-                              (e.currentTarget as HTMLElement).style.background =
-                                'rgba(255,255,255,0.04)';
+                              (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.04)';
                               (e.currentTarget as HTMLElement).style.color = '#C4CDD9';
                             }
                           }}
@@ -194,17 +192,32 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
                             }
                           }}
                         >
-                          <Icon
-                            size={14}
-                            style={{ color: isActive ? '#F5B72B' : '#3D506A', flexShrink: 0 }}
-                          />
-                          <span className="text-[13px] font-medium flex-1 truncate">
+                          <div className="relative">
+                            <Icon size={16} style={{ color: isActive ? '#F5B72B' : '#3D506A', flexShrink: 0 }} />
+                            {item.badge && !expanded && (
+                              <span
+                                className="absolute -top-1 -right-1 w-1.5 h-1.5 rounded-full"
+                                style={{ background: '#F87171' }}
+                              />
+                            )}
+                          </div>
+
+                          <span
+                            className="text-[13px] font-medium truncate whitespace-nowrap"
+                            style={{
+                              opacity: expanded ? 1 : 0,
+                              flex: expanded ? 1 : 0,
+                              width: expanded ? 'auto' : '0px',
+                              overflow: 'hidden',
+                              transition: 'opacity 0.15s ease, flex 0.2s ease',
+                            }}
+                          >
                             {item.name}
                           </span>
 
-                          {item.badge && (
+                          {item.badge && expanded && (
                             <span
-                              className="text-[9px] font-bold px-1.5 py-0.5 rounded-full ml-auto leading-none"
+                              className="inline-flex items-center justify-center text-[10px] font-bold px-2 py-0.5 rounded-full ml-auto leading-none"
                               style={{
                                 background: 'rgba(239,68,68,0.15)',
                                 color: '#F87171',
@@ -213,15 +226,6 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
                             >
                               {item.badge}
                             </span>
-                          )}
-
-                          {isActive && (
-                            <div
-                              className="absolute right-3 opacity-50"
-                              style={{ color: '#F5B72B' }}
-                            >
-                              <ChevronRight size={12} />
-                            </div>
                           )}
                         </Link>
                       </li>
@@ -233,66 +237,46 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
           </nav>
         </div>
 
-        {/* Bottom — Defense Posture Card (Sentinel-matched) */}
-        <div className="p-3 mt-auto" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-          <div
-            className="p-4 rounded-xl"
-            style={{
-              background: 'linear-gradient(135deg, #0E1A2E 0%, #09111F 100%)',
-              border: '1px solid rgba(255,255,255,0.08)',
-            }}
-          >
-            {/* Header row */}
-            <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-1.5">
-                <Shield size={12} style={{ color: '#00D4FF' }} />
-                <span
-                  className="text-[10px] font-bold tracking-widest uppercase"
-                  style={{ color: '#4B5C72' }}
-                >
-                  Campaign Posture
+        <div className="p-2.5 mt-auto shrink-0" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+          {expanded ? (
+            <div
+              className="p-3.5 rounded-xl"
+              style={{
+                background: 'linear-gradient(135deg, #0E1A2E 0%, #09111F 100%)',
+                border: '1px solid rgba(255,255,255,0.08)',
+              }}
+            >
+              <div className="flex items-center justify-between mb-2.5">
+                <div className="flex items-center gap-1.5">
+                  <Shield size={12} style={{ color: '#00D4FF' }} />
+                  <span className="text-[9.5px] font-bold tracking-widest uppercase" style={{ color: '#6B7A90' }}>
+                    Campaign Posture
+                  </span>
+                </div>
+                <span className="inline-flex items-center justify-center text-[10px] font-black px-2 py-0.5 rounded-md leading-none" style={{ background: 'rgba(0,229,153,0.12)', color: '#00E599', border: '1px solid rgba(0,229,153,0.25)' }}>
+                  A+
                 </span>
               </div>
-              <span
-                className="text-[11px] font-black px-2 py-0.5 rounded-md"
-                style={{
-                  background: 'rgba(0,229,153,0.12)',
-                  color: '#00E599',
-                  border: '1px solid rgba(0,229,153,0.25)',
-                }}
-              >
-                A+
-              </span>
+              <div className="flex items-baseline gap-2 mb-1">
+                <span className="text-lg font-black leading-none" style={{ color: '#00E599', fontFamily: 'var(--font-mono, monospace)' }}>A+</span>
+                <span className="text-xs font-semibold text-[#F1F5FB] truncate">All systems operational</span>
+              </div>
+              <div className="text-[10px] text-[#4B5C72] truncate">Audit engine · 100% integrity</div>
+              <div className="flex items-center gap-2 mt-2.5 pt-2" style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+                <span className="pulse-dot-green" />
+                <span className="text-[9.5px] font-bold text-[#00E599]">ONLINE</span>
+                <span className="text-[9.5px] ml-auto text-[#4B5C72] font-mono-num">Eagle Eye 2027</span>
+              </div>
             </div>
-
-            {/* Grade display */}
-            <div
-              className="text-[24px] font-black leading-none mb-1"
-              style={{ color: '#00E599', fontFamily: 'var(--font-mono, monospace)' }}
-            >
-              A+
+          ) : (
+            <div className="flex flex-col items-center gap-1 py-2">
+              <div className="relative">
+                <Shield size={18} style={{ color: '#3D506A' }} />
+                <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full border-2 border-[#080D18]" style={{ background: '#00E599' }} />
+              </div>
+              <span className="text-[7px] font-bold tracking-wider uppercase" style={{ color: '#2B3B50' }}>A+</span>
             </div>
-            <div className="text-[13px] font-semibold" style={{ color: '#F1F5FB' }}>
-              All systems operational
-            </div>
-            <div className="text-[11px] mt-0.5" style={{ color: '#4B5C72' }}>
-              Audit engine · 100% integrity
-            </div>
-
-            {/* Status row */}
-            <div
-              className="flex items-center gap-2 mt-3 pt-3"
-              style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}
-            >
-              <span className="pulse-dot-green" />
-              <span className="text-[10px] font-bold" style={{ color: '#00E599' }}>
-                ONLINE
-              </span>
-              <span className="text-[10px] ml-auto" style={{ color: '#2B3B50' }}>
-                Eagle Eye 2027
-              </span>
-            </div>
-          </div>
+          )}
         </div>
       </aside>
     </>

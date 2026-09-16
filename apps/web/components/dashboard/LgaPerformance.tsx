@@ -53,10 +53,10 @@ export function LgaPerformance({
         <table className="tactical-table w-full min-w-[320px]">
           <thead>
             <tr>
-              <th className="py-2 px-2 text-[8.5px] whitespace-nowrap">LGA Node</th>
-              <th className="py-2 px-2 text-[8.5px] whitespace-nowrap">Transmitted</th>
-              <th className="py-2 px-2 text-[8.5px] whitespace-nowrap">Units</th>
-              <th className="py-2 px-2 text-[8.5px] text-right whitespace-nowrap">
+              <th className="py-2.5 px-3 text-[9px] whitespace-nowrap">LGA Node</th>
+              <th className="py-2.5 px-3 text-[9px] whitespace-nowrap">Transmitted</th>
+              <th className="py-2.5 px-3 text-[9px] whitespace-nowrap">Units</th>
+              <th className="py-2.5 px-3 text-[9px] text-right whitespace-nowrap">
                 Lead Candidate
               </th>
             </tr>
@@ -91,7 +91,7 @@ export function LgaPerformance({
                       : 'hover:bg-[#121A2A]'
                   }`}
                 >
-                  <td className="py-2 px-2 whitespace-nowrap">
+                  <td className="py-2.5 px-3 whitespace-nowrap">
                     <div className="flex items-center gap-2">
                       <div
                         className={`w-2 h-2 rounded-full shrink-0 transition-colors ${
@@ -103,14 +103,14 @@ export function LgaPerformance({
                         {lga.name}
                       </span>
                       {isRecentlyActive && (
-                        <span className="inline-flex items-center gap-0.5 text-[8px] font-black uppercase px-1 py-0.2 rounded bg-[#00F0FF]/20 text-[#00F0FF] border border-[#00F0FF]/30 animate-pulse shrink-0">
+                        <span className="inline-flex items-center gap-1 text-[8.5px] font-black uppercase px-1.5 py-0.5 rounded bg-[#00F0FF]/20 text-[#00F0FF] border border-[#00F0FF]/30 animate-pulse shrink-0">
                           <Activity size={8} />
                           <span>LIVE</span>
                         </span>
                       )}
                     </div>
                   </td>
-                  <td className="py-2 px-2 whitespace-nowrap">
+                  <td className="py-2.5 px-3 whitespace-nowrap">
                     <div className="flex items-center gap-2">
                       <div className="w-12 sm:w-14 h-1.5 rounded-full overflow-hidden bg-[#1E293B]">
                         <div
@@ -134,13 +134,13 @@ export function LgaPerformance({
                       </span>
                     </div>
                   </td>
-                  <td className="py-2 px-2 font-mono-num text-xs whitespace-nowrap">
+                  <td className="py-2.5 px-3 font-mono-num text-xs whitespace-nowrap">
                     <span className="text-[#EEF2FA] font-bold">
                       <AnimatedNumber value={reportedCount} duration={1000} />
                     </span>
                     <span className="text-[#506080]"> / {lga.totalPUs}</span>
                   </td>
-                  <td className="py-2 px-2 text-right whitespace-nowrap">
+                  <td className="py-2.5 px-3 text-right whitespace-nowrap">
                     <div className="flex items-center justify-end gap-1.5">
                       {lga.trendAlert ? (
                         <TrendingDown size={11} className="text-[#FF4D6D] shrink-0" />
@@ -155,7 +155,7 @@ export function LgaPerformance({
                       </span>
                       {partyCode && (
                         <span
-                          className="text-[8px] font-black uppercase px-1 py-0.2 rounded shrink-0 border"
+                          className="inline-flex items-center justify-center text-[8.5px] font-black uppercase px-1.5 py-0.5 rounded shrink-0 border"
                           style={{
                             background: `${lga.leadPartyColor || '#3B82F6'}20`,
                             color: lga.leadPartyColor || '#3B82F6',

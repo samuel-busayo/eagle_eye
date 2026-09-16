@@ -104,7 +104,7 @@ export function IncidentTriageModal({
                 key={sev}
                 type="button"
                 onClick={() => setFilterSeverity(sev)}
-                className={`px-2.5 py-1 rounded text-xs font-bold transition-all cursor-pointer ${
+                className={`inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-xs font-bold leading-none transition-all cursor-pointer ${
                   filterSeverity === sev
                     ? 'bg-[#EF4444] text-white shadow-[0_0_10px_rgba(239,68,68,0.3)]'
                     : 'bg-[#111B2B] text-[#8B9AB5] hover:text-[#F3F6FC] border border-[#1D304A]'
@@ -245,7 +245,7 @@ export function IncidentTriageModal({
                   >
                     <div className="flex items-center justify-between text-xs mb-1">
                       <span className="font-bold text-[#F3F6FC]">{inc.type}</span>
-                      <span className={`font-mono text-[10px] uppercase font-black px-1.5 py-0.5 rounded border ${sevColor}`}>
+                      <span className={`inline-flex items-center justify-center font-mono text-[10px] uppercase font-black px-2.5 py-1 rounded-md leading-none border ${sevColor}`}>
                         {inc.severity}
                       </span>
                     </div>

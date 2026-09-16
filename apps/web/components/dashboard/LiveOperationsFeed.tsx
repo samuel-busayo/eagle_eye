@@ -40,41 +40,43 @@ export function LiveOperationsFeed({
   });
 
   return (
-    <div className={`flex flex-col h-full justify-between select-none ${className}`}>
+    <div className={`flex flex-col h-full select-none ${className}`}>
       {/* Header with Title + Filter Pills */}
-      <div>
-        <div className="flex items-center justify-between pb-3 mb-3 shrink-0 border-b border-white/10">
+      <div className="shrink-0 mb-4">
+        <div className="flex items-center justify-between pb-4 mb-4 shrink-0 border-b border-white/[0.08]">
           <div>
-            <div className="flex items-center gap-2 mb-0.5">
-              <span className="w-2 h-2 rounded-full bg-[#00F0FF] animate-pulse" />
-              <h3 className="text-xs font-black tracking-[0.12em] uppercase text-[#EEF2FA] font-display">
+            <div className="flex items-center gap-2.5 mb-1">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#00F0FF] animate-pulse" />
+              <h3 className="text-[13px] font-black tracking-[0.1em] uppercase text-[#EEF2FA] font-display">
                 Field Activity Feed
               </h3>
             </div>
-            <div className="text-[9px] font-semibold tracking-wider uppercase text-[#8A9BB8]">
-              Streaming events from 512 sensors
+            <div className="text-[11px] font-semibold tracking-wide uppercase text-[#8A9BB8]">
+              Streaming events from 546 sensors
             </div>
           </div>
 
           <button
             type="button"
             onClick={onViewAll}
-            className="flex items-center gap-1 cursor-pointer transition-opacity hover:opacity-80 text-[#00F0FF] text-[10px] font-bold tracking-wider uppercase"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg cursor-pointer transition-all hover:bg-[#00F0FF]/15 text-[#00F0FF] text-xs font-bold tracking-wider uppercase border border-[#00F0FF]/30 leading-none"
           >
             <span>View Log</span>
-            <ArrowUpRight size={11} />
+            <ArrowUpRight size={13} />
           </button>
         </div>
 
-        {/* Filter Pills with horizontal scroll/flex to prevent clipping */}
-        <div className="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-1 mb-2">
+        {/* Filter Pills with proper button padding and margins */}
+        <div className="flex items-center gap-2 overflow-x-auto custom-scrollbar pb-1 shrink-0">
           {(['All', 'Critical', 'Flagged', 'Verified'] as const).map((tab) => (
             <button
               key={tab}
               type="button"
               onClick={() => setFilter(tab)}
-              className={`soc-filter-pill whitespace-nowrap shrink-0 text-[8.5px] px-2 py-0.5 ${
-                filter === tab ? 'soc-filter-pill-active' : 'soc-filter-pill-inactive'
+              className={`px-3.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 text-xs font-semibold transition-all cursor-pointer leading-none ${
+                filter === tab
+                  ? 'bg-[#00F0FF] text-[#060B14] font-bold shadow-[0_0_12px_rgba(0,240,255,0.35)]'
+                  : 'bg-white/[0.04] text-[#8A9BB8] border border-white/[0.08] hover:text-[#F1F5FB] hover:bg-white/[0.08]'
               }`}
             >
               {tab}
@@ -83,9 +85,9 @@ export function LiveOperationsFeed({
         </div>
       </div>
 
-      {/* Events List */}
-      <div className="flex-1 overflow-y-auto custom-scrollbar space-y-2 pr-1 my-1">
-        {filteredEvents.slice(0, 6).map((evt, idx) => {
+      {/* Events List — Scrollable flex container with comfortable item breathing room */}
+      <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar space-y-2.5 pr-1">
+        {filteredEvents.map((evt, idx) => {
           const isCritical = evt.severity === 'critical' || evt.type === 'incident_created';
           const isFlagged = evt.type === 'reconciliation_flag';
           const isVerified = evt.type === 'result_verified' || evt.type === 'result_submitted';
@@ -121,16 +123,16 @@ export function LiveOperationsFeed({
             <div
               key={evt.id}
               onClick={() => onEventClick?.(evt)}
-              className="p-2.5 rounded-lg cursor-pointer transition-all duration-150 group border border-white/5 hover:border-[#00F0FF]/30 hover:bg-[#121A2A]"
+              className="px-5 py-4 rounded-xl cursor-pointer transition-all duration-150 group border border-white/[0.06] hover:border-[#00F0FF]/30 hover:bg-[#121A2A]"
               style={{
                 background: 'rgba(10, 16, 28, 0.65)',
               }}
             >
               {/* Top line: Status Badge + Tech ID + Timestamp */}
-              <div className="flex items-center justify-between gap-2 mb-1.5">
-                <div className="flex items-center gap-2">
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <div className="flex items-center gap-2.5">
                   <span
-                    className="text-[8px] font-black uppercase tracking-widest px-1.5 py-0.5 rounded"
+                    className="inline-flex items-center justify-center text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md leading-none"
                     style={{
                       background: badgeBg,
                       color: badgeColor,
@@ -139,24 +141,24 @@ export function LiveOperationsFeed({
                   >
                     {badgeText}
                   </span>
-                  <span className="font-mono-num text-[10px] font-bold text-[#8A9BB8]">
+                  <span className="font-mono-num text-[11px] font-bold text-[#8A9BB8]">
                     {techCode}
                   </span>
                 </div>
-                <div className="flex items-center gap-1 text-[9px] text-[#506080] font-mono-num">
-                  <Clock size={10} />
-                  <span>{evt.time || '12s ago'}</span>
+                <div className="flex items-center gap-1.5 text-[10px] text-[#6B7A90] font-mono-num">
+                  <Clock size={11} />
+                  <span>{evt.time}</span>
                 </div>
               </div>
 
               {/* Title */}
-              <div className="text-xs font-bold text-[#EEF2FA] leading-tight group-hover:text-[#00F0FF] transition-colors mb-1">
+              <div className="text-[13.5px] font-bold text-[#EEF2FA] group-hover:text-[#00F0FF] transition-colors leading-snug mb-2">
                 {evt.title}
               </div>
 
-              {/* Metadata */}
-              <div className="flex items-center gap-1.5 text-[10px] text-[#8A9BB8] truncate">
-                <MapPin size={10} className="text-[#506080] shrink-0" />
+              {/* Location */}
+              <div className="flex items-center gap-1.5 text-[12px] text-[#8A9BB8] truncate">
+                <MapPin size={11} className="shrink-0 text-[#6B7A90]" />
                 <span className="truncate">{evt.location}</span>
               </div>
             </div>
@@ -165,9 +167,9 @@ export function LiveOperationsFeed({
       </div>
 
       {/* Bottom Status Ticker */}
-      <div className="pt-2.5 mt-2 border-t border-white/5 flex items-center justify-between text-[10px] text-[#8A9BB8]">
-        <span className="flex items-center gap-1.5">
-          <Radio size={11} className="text-[#00E599]" />
+      <div className="pt-3 mt-2 border-t border-white/[0.06] flex items-center justify-between text-[10px] text-[#8A9BB8] shrink-0">
+        <span className="flex items-center gap-2">
+          <Radio size={12} className="text-[#00E599]" />
           <span>Real-time WebSocket active</span>
         </span>
         <span className="font-mono-num font-bold text-[#EEF2FA]">

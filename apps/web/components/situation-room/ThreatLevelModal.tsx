@@ -96,7 +96,7 @@ export function ThreatLevelModal({
                   {lvl.protocols.map((p, idx) => (
                     <span
                       key={idx}
-                      className="px-2 py-0.5 rounded bg-[#0D1624] text-[10px] text-[#8B9AB5] border border-[#1D304A]"
+                      className="inline-flex items-center px-2.5 py-1 rounded-md bg-[#0D1624] text-[10.5px] text-[#8B9AB5] border border-[#1D304A] leading-none"
                     >
                       • {p}
                     </span>

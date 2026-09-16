@@ -107,7 +107,7 @@ export function VerificationInspectorModal({
                   <div className="flex items-center justify-between text-xs mb-1">
                     <span className="font-bold text-[#F3F6FC]">{item.id}</span>
                     <span
-                      className={`font-mono text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                      className={`inline-flex items-center justify-center font-mono text-[10px] font-bold px-2.5 py-1 rounded-md leading-none ${
                         item.status === 'verified'
                           ? 'bg-[#22C55E]/10 text-[#22C55E] border border-[#22C55E]/40'
                           : 'bg-[#F5B72B]/10 text-[#F5B72B] border border-[#F5B72B]/40'

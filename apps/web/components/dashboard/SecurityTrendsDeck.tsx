@@ -222,7 +222,7 @@ export function SecurityTrendsDeck() {
               </p>
             </div>
 
-            <span className="px-2.5 py-0.5 rounded-full text-[9px] font-bold text-[#00E599] border border-[#00E599]/30 bg-[#00E599]/10">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[9.5px] font-bold text-[#00E599] border border-[#00E599]/30 bg-[#00E599]/10 leading-none">
               ● Firewall Active
             </span>
           </div>

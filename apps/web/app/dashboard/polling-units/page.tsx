@@ -71,7 +71,7 @@ export default function PollingUnitsPage() {
             </h2>
           </div>
           <p className="text-xs text-[#8B9AB5] mt-0.5">
-            512 active field sensor nodes, device biometric status, and cryptographic transmission
+            546 active field sensor nodes, device biometric status, and cryptographic transmission
             records.
           </p>
         </div>

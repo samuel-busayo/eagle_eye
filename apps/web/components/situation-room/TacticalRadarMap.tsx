@@ -104,7 +104,7 @@ export function TacticalRadarMap({
         <div className="flex items-center gap-3 text-xs">
           <div className="flex items-center gap-1.5 text-[#22C55E]">
             <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse" />
-            <span className="font-mono text-[11px]">498/512 Field Agents Checked In</span>
+            <span className="font-mono text-[11px]">532/546 Field Agents Checked In</span>
           </div>
 
           <div className="flex items-center gap-1.5 text-[#00F0FF] font-mono text-[11px]">

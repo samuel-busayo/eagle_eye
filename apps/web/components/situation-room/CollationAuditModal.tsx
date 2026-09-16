@@ -423,7 +423,7 @@ DIGITAL SEAL: Verified by Eagle Eye Situation Command Room Director
                       <div className="flex items-center gap-1.5">
                         <span>{ward.wardName}</span>
                         {ward.status === 'flagged' && (
-                          <span className="px-1.5 py-0.5 rounded bg-[#EF4444] text-[9px] font-black text-white uppercase">
+                          <span className="inline-flex items-center justify-center px-2.5 py-1 rounded-md bg-[#EF4444] text-[9.5px] font-black text-white uppercase leading-none">
                             FLAGGED
                           </span>
                         )}

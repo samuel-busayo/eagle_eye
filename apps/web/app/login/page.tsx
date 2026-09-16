@@ -315,7 +315,7 @@ export default function LoginPage() {
             {[
               {
                 icon: Globe,
-                value: '512',
+                value: '546',
                 label: 'Polling Units',
                 color: '#00F0FF',
                 sub: 'Abia North',

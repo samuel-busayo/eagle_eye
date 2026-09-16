@@ -80,19 +80,19 @@ export function ActiveUserSessions() {
         <div className="flex-1 overflow-x-auto custom-scrollbar">
           <table className="w-full text-left border-collapse min-w-[550px]">
             <thead>
-              <tr className="border-b border-white/[0.05] text-[#55677D] text-[9px] font-bold tracking-[0.14em] uppercase">
-                <th className="py-2.5 px-3">USER</th>
-                <th className="py-2.5 px-3">ROLE</th>
-                <th className="py-2.5 px-3">MFA</th>
-                <th className="py-2.5 px-3">LOCATION</th>
-                <th className="py-2.5 px-3">DEVICE</th>
-                <th className="py-2.5 px-3">RISK</th>
+              <tr className="border-b border-white/[0.05] text-[#55677D] text-[9.5px] font-bold tracking-[0.14em] uppercase">
+                <th className="py-3 px-4">USER</th>
+                <th className="py-3 px-4">ROLE</th>
+                <th className="py-3 px-4">MFA</th>
+                <th className="py-3 px-4">LOCATION</th>
+                <th className="py-3 px-4">DEVICE</th>
+                <th className="py-3 px-4">RISK</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/[0.04]">
               {SESSIONS.map((s, idx) => (
                 <tr key={idx} className="hover:bg-white/[0.02] transition-colors">
-                  <td className="py-3 px-3">
+                  <td className="py-3.5 px-4">
                     <div className="flex items-center gap-2.5">
                       <div
                         className="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold text-[#060B14] shrink-0"
@@ -108,33 +108,33 @@ export function ActiveUserSessions() {
                     </div>
                   </td>
 
-                  <td className="py-3 px-3 text-[11.5px] text-[#8FA8C8]">{s.role}</td>
+                  <td className="py-3.5 px-4 text-[11.5px] text-[#8FA8C8]">{s.role}</td>
 
-                  <td className="py-3 px-3">
+                  <td className="py-3.5 px-4">
                     {s.mfa ? (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#00E599]">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#00E599]">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#00E599]" />
                         Enabled
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#FF4D6D]">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#FF4D6D]">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D6D]" />
                         Disabled
                       </span>
                     )}
                   </td>
 
-                  <td className="py-3 px-3 text-[11.5px] text-[#6E8098]">{s.location}</td>
+                  <td className="py-3.5 px-4 text-[11.5px] text-[#6E8098]">{s.location}</td>
 
-                  <td className="py-3 px-3 text-[11.5px] text-[#6E8098]">{s.device}</td>
+                  <td className="py-3.5 px-4 text-[11.5px] text-[#6E8098]">{s.device}</td>
 
-                  <td className="py-3 px-3">
+                  <td className="py-3.5 px-4">
                     {s.risk === 'LOW' ? (
-                      <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black tracking-wider uppercase border border-[#00E599]/30 bg-[#00E599]/10 text-[#00E599]">
+                      <span className="inline-flex items-center justify-center px-2.5 py-1 rounded-full text-[9px] font-black tracking-wider uppercase border border-[#00E599]/30 bg-[#00E599]/10 text-[#00E599] leading-none">
                         LOW
                       </span>
                     ) : (
-                      <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black tracking-wider uppercase border border-[#FF4D6D]/30 bg-[#FF4D6D]/10 text-[#FF4D6D]">
+                      <span className="inline-flex items-center justify-center px-2.5 py-1 rounded-full text-[9px] font-black tracking-wider uppercase border border-[#FF4D6D]/30 bg-[#FF4D6D]/10 text-[#FF4D6D] leading-none">
                         HIGH
                       </span>
                     )}

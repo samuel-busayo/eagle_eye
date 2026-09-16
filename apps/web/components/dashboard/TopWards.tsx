@@ -53,10 +53,10 @@ export function TopWards({
         <table className="tactical-table w-full min-w-[280px]">
           <thead>
             <tr>
-              <th className="w-10 py-2 px-2 text-[8.5px] whitespace-nowrap">Rank</th>
-              <th className="py-2 px-2 text-[8.5px] whitespace-nowrap">Ward</th>
-              <th className="py-2 px-2 text-[8.5px] whitespace-nowrap">LGA</th>
-              <th className="py-2 px-2 text-[8.5px] text-right whitespace-nowrap">Completion</th>
+              <th className="w-10 py-2.5 px-3 text-[9px] whitespace-nowrap">Rank</th>
+              <th className="py-2.5 px-3 text-[9px] whitespace-nowrap">Ward</th>
+              <th className="py-2.5 px-3 text-[9px] whitespace-nowrap">LGA</th>
+              <th className="py-2.5 px-3 text-[9px] text-right whitespace-nowrap">Completion</th>
             </tr>
           </thead>
           <tbody>
@@ -77,26 +77,26 @@ export function TopWards({
                       : 'hover:bg-[#121A2A]'
                   }`}
                 >
-                  <td className="py-2 px-2 font-mono-num text-[10.5px] font-bold text-[#506080] group-hover:text-[#00F0FF] transition-colors whitespace-nowrap">
+                  <td className="py-2.5 px-3 font-mono-num text-[10.5px] font-bold text-[#506080] group-hover:text-[#00F0FF] transition-colors whitespace-nowrap">
                     #{ward.rank}
                   </td>
-                  <td className="py-2 px-2 whitespace-nowrap">
+                  <td className="py-2.5 px-3 whitespace-nowrap">
                     <div className="flex items-center gap-1.5">
                       <span className="font-bold text-xs text-[#EEF2FA] group-hover:text-[#00F0FF] transition-colors">
                         {ward.wardName}
                       </span>
                       {isRecentlyActive && (
-                        <span className="inline-flex items-center gap-0.5 text-[8px] font-black uppercase px-1 py-0.2 rounded bg-[#00F0FF]/20 text-[#00F0FF] border border-[#00F0FF]/30 animate-pulse shrink-0">
+                        <span className="inline-flex items-center gap-1 text-[8.5px] font-black uppercase px-1.5 py-0.5 rounded bg-[#00F0FF]/20 text-[#00F0FF] border border-[#00F0FF]/30 animate-pulse shrink-0">
                           <Activity size={8} />
                           <span>PULSE</span>
                         </span>
                       )}
                     </div>
                   </td>
-                  <td className="py-2 px-2 text-xs text-[#8A9BB8] whitespace-nowrap">
+                  <td className="py-2.5 px-3 text-xs text-[#8A9BB8] whitespace-nowrap">
                     {ward.lgaName}
                   </td>
-                  <td className="py-2 px-2 text-right whitespace-nowrap">
+                  <td className="py-2.5 px-3 text-right whitespace-nowrap">
                     <div className="flex items-center justify-end gap-2">
                       <div className="w-14 sm:w-20 h-1.5 rounded-full overflow-hidden bg-[#1E293B]">
                         <div

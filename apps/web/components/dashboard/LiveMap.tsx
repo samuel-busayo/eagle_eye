@@ -54,9 +54,9 @@ const LGA_REGIONS: LgaRegion[] = [
     status: 'healthy',
     fillColor: 'rgba(59, 130, 246, 0.12)',
     strokeColor: '#3B82F6',
-    reportingPct: 0,
-    reportingPUs: 0,
-    totalPUs: 76,
+    reportingPct: 100,
+    reportingPUs: 111,
+    totalPUs: 111,
   },
   {
     id: 'lga_isuikwuato',
@@ -67,9 +67,9 @@ const LGA_REGIONS: LgaRegion[] = [
     status: 'healthy',
     fillColor: 'rgba(6, 182, 212, 0.12)',
     strokeColor: '#06B6D4',
-    reportingPct: 0,
-    reportingPUs: 0,
-    totalPUs: 88,
+    reportingPct: 100,
+    reportingPUs: 115,
+    totalPUs: 115,
   },
   {
     id: 'lga_bende',
@@ -80,9 +80,9 @@ const LGA_REGIONS: LgaRegion[] = [
     status: 'healthy',
     fillColor: 'rgba(16, 185, 129, 0.12)',
     strokeColor: '#10B981',
-    reportingPct: 0,
-    reportingPUs: 0,
-    totalPUs: 104,
+    reportingPct: 100,
+    reportingPUs: 107,
+    totalPUs: 107,
   },
   {
     id: 'lga_ohafia',
@@ -93,9 +93,9 @@ const LGA_REGIONS: LgaRegion[] = [
     status: 'critical',
     fillColor: 'rgba(239, 68, 68, 0.15)',
     strokeColor: '#EF4444',
-    reportingPct: 0,
-    reportingPUs: 0,
-    totalPUs: 102,
+    reportingPct: 100,
+    reportingPUs: 117,
+    totalPUs: 117,
   },
   {
     id: 'lga_arochukwu',
@@ -106,9 +106,9 @@ const LGA_REGIONS: LgaRegion[] = [
     status: 'warning',
     fillColor: 'rgba(245, 183, 43, 0.12)',
     strokeColor: '#F5B72B',
-    reportingPct: 0,
-    reportingPUs: 0,
-    totalPUs: 98,
+    reportingPct: 100,
+    reportingPUs: 96,
+    totalPUs: 96,
   },
 ];
 
@@ -239,7 +239,7 @@ export function LiveMap({
 
   // Calculate live district totals
   const totalReportingPUs = lgas?.reduce((acc, l) => acc + (l.reportingPUs || 0), 0) ?? 0;
-  const totalPUsInDistrict = lgas?.reduce((acc, l) => acc + (l.totalPUs || 0), 0) ?? 512;
+  const totalPUsInDistrict = lgas?.reduce((acc, l) => acc + (l.totalPUs || 0), 0) ?? 546;
   const districtReportingPct =
     totalPUsInDistrict > 0 ? Number(((totalReportingPUs / totalPUsInDistrict) * 100).toFixed(1)) : 0;
 
@@ -323,31 +323,31 @@ export function LiveMap({
     : activeTransmission?.wardCleanName || 'Isuikwuato II';
 
   return (
-    <div className={`p-4 relative overflow-hidden flex flex-col h-full justify-between select-none ${className}`}>
+    <div className={`relative overflow-hidden flex flex-col h-full select-none ${className}`}>
       {/* Map Header */}
-      <div className="flex items-center justify-between z-10 pb-3 mb-2 shrink-0 border-b border-white/10">
-        <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-[#00F0FF] animate-pulse" />
+      <div className="flex items-center justify-between z-10 pb-3.5 mb-3 shrink-0 border-b border-white/[0.08]">
+        <div className="flex items-center gap-2.5">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#00F0FF] animate-pulse shrink-0" />
           <div>
             <h3 className="text-xs font-black tracking-[0.12em] uppercase text-[#EEF2FA] font-display">
               {geoLevel === 'LGA'
                 ? 'Geo Intel · 5 Senatorial LGAs'
                 : geoLevel === 'Ward'
-                  ? 'Geo Intel · 52 Electoral Wards'
-                  : 'Geo Intel · 512 Polling Units'}
+                  ? 'Geo Intel · 55 Electoral Wards'
+                  : 'Geo Intel · 546 Polling Units'}
             </h3>
-            <div className="text-[9px] font-semibold tracking-wider uppercase text-[#8A9BB8]">
+            <div className="text-[10px] font-semibold tracking-wider uppercase text-[#8A9BB8] mt-0.5">
               {geoLevel === 'LGA'
                 ? 'Abia North Senatorial District · Live Collation Surveillance'
                 : geoLevel === 'Ward'
                   ? 'Ward collation centers · Active signal telemetry'
-                  : 'Live telemetry surveillance · 512 polling unit nodes'}
+                  : 'Live telemetry surveillance · 546 polling unit nodes'}
             </div>
           </div>
         </div>
 
-        {/* Granularity Toggle Buttons */}
-        <div className="flex items-center gap-1 p-0.5 rounded-lg bg-[#0A1220] border border-white/10">
+        {/* Granularity Toggle Buttons with comfortable touch padding */}
+        <div className="flex items-center gap-1.5 p-1 rounded-lg bg-[#0A1220] border border-white/10">
           {(['LGA', 'Ward', 'PU'] as const).map((level) => (
             <button
               key={level}
@@ -357,18 +357,20 @@ export function LiveMap({
                 setHoveredItem(null);
                 setSelectedNodeId(null);
               }}
-              className={`soc-filter-pill cursor-pointer transition-all ${
-                geoLevel === level ? 'soc-filter-pill-active font-bold' : 'soc-filter-pill-inactive opacity-75 hover:opacity-100'
+              className={`px-3.5 py-1.5 rounded-md text-xs font-bold transition-all cursor-pointer ${
+                geoLevel === level
+                  ? 'bg-[#00F0FF] text-[#060B14] shadow-[0_0_12px_rgba(0,240,255,0.35)]'
+                  : 'text-[#8A9BB8] hover:text-[#EEF2FA] hover:bg-white/[0.06]'
               }`}
             >
-              {level === 'LGA' ? 'LGA' : level === 'Ward' ? 'Ward' : 'PU'}
+              {level}
             </button>
           ))}
         </div>
       </div>
 
       {/* Map Canvas with Tactical Terrain & Glowing Vector Overlay */}
-      <div className="relative flex-1 w-full rounded overflow-hidden border border-[#1D304A]/60 bg-[#04070B] flex items-center justify-center select-none shadow-[inset_0_0_60px_rgba(0,0,0,0.8)]">
+      <div className="relative flex-1 w-full rounded-lg overflow-hidden border border-white/[0.07] bg-[#04070E] flex items-center justify-center select-none shadow-[inset_0_0_50px_rgba(0,0,0,0.8)]">
         {/* Radar grid lines */}
         <div
           className="absolute inset-0 opacity-25 pointer-events-none"
@@ -384,7 +386,7 @@ export function LiveMap({
 
         {/* SVG Tactical Vector Map */}
         <svg
-          viewBox="90 50 380 235"
+          viewBox="85 45 385 245"
           className="w-full h-full cursor-grab active:cursor-grabbing transition-transform duration-300 ease-out"
           style={{ transform: `scale(${zoomLevel})` }}
         >
@@ -414,8 +416,8 @@ export function LiveMap({
 
             const isTransmitting = Boolean(
               recentlyUpdatedLga &&
-                (recentlyUpdatedLga.toLowerCase().includes(region.name.toLowerCase().replace(' lga', '')) ||
-                  region.name.toLowerCase().includes(recentlyUpdatedLga.toLowerCase()))
+              (recentlyUpdatedLga.toLowerCase().includes(region.name.toLowerCase().replace(' lga', '')) ||
+                region.name.toLowerCase().includes(recentlyUpdatedLga.toLowerCase()))
             );
 
             let fillColor = 'rgba(17, 27, 43, 0.45)';
@@ -531,8 +533,8 @@ export function LiveMap({
                       {isTransmitting
                         ? '● LIVE SYNC'
                         : reportingPUs > 0
-                        ? `${reportingPct}% · ${reportingPUs} PUs`
-                        : `0.0% · 0 PUs`}
+                          ? `${reportingPct}% · ${reportingPUs} PUs`
+                          : `0.0% · 0 PUs`}
                     </text>
                   </g>
                 )}
@@ -825,10 +827,10 @@ export function LiveMap({
         )}
 
         {/* Intelligence Overlay (Glass SOC Stats - True to Live Backend) */}
-        <div className="absolute top-3 left-3 z-20 flex gap-2.5 pointer-events-none">
+        <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-20 flex gap-2.5 pointer-events-none">
           {/* Main Coverage Stats */}
-          <div className="bg-[#0A1220]/90 backdrop-blur border border-white/10 rounded-lg p-2.5 shadow-xl pointer-events-auto">
-            <div className="text-[8.5px] font-bold tracking-widest text-[#8A9BB8] uppercase mb-1">
+          <div className="bg-[#0A1220]/95 backdrop-blur border border-white/10 rounded-xl p-3.5 sm:p-4 shadow-2xl pointer-events-auto min-w-[165px]">
+            <div className="text-[9px] font-bold tracking-widest text-[#8A9BB8] uppercase mb-1.5">
               {geoLevel === 'LGA'
                 ? 'Regional Coverage'
                 : geoLevel === 'Ward'
@@ -836,24 +838,24 @@ export function LiveMap({
                   : 'Live PU Telemetry'}
             </div>
             <div className="flex items-baseline gap-2 mb-1.5">
-              <div className="text-lg font-black text-[#00F0FF] font-mono-num leading-none">
+              <div className="text-lg sm:text-xl font-black text-[#00F0FF] font-mono-num leading-none">
                 {geoLevel === 'LGA'
                   ? `${totalReportingPUs > 0 ? lgas?.filter((l) => l.reportingPUs > 0).length : 0} / 5`
                   : geoLevel === 'Ward'
-                  ? `${totalReportingPUs} / 52`
-                  : `${districtReportingPct}%`}
+                    ? `${totalReportingPUs} / 52`
+                    : `${districtReportingPct}%`}
               </div>
-              <div className="text-[9.5px] font-semibold text-[#8A9BB8]">
+              <div className="text-[10px] font-semibold text-[#8A9BB8]">
                 {geoLevel === 'LGA'
                   ? 'LGAs Active'
                   : geoLevel === 'Ward'
-                  ? 'Wards Reporting'
-                  : `${totalReportingPUs}/${totalPUsInDistrict} PUs`}
+                    ? 'Wards Reporting'
+                    : `${totalReportingPUs}/${totalPUsInDistrict} PUs`}
               </div>
             </div>
 
             {/* Live Progress Bar */}
-            <div className="h-1 w-full bg-[#111B2B] rounded-full overflow-hidden mb-1">
+            <div className="h-1.5 w-full bg-[#111B2B] rounded-full overflow-hidden my-1.5">
               <div
                 className="h-full bg-[#00F0FF] transition-all duration-500"
                 style={{
@@ -862,25 +864,25 @@ export function LiveMap({
                 }}
               />
             </div>
-            <div className="text-[8px] font-bold text-[#00E599] uppercase tracking-wider">
+            <div className="text-[8.5px] font-bold text-[#00E599] uppercase tracking-wider">
               {totalReportingPUs > 0 ? `${totalReportingPUs} PUs collated (${districtReportingPct}%)` : 'Awaiting First Ballot'}
             </div>
           </div>
 
           {/* Incident Stats */}
-          <div className="bg-[#0A1220]/90 backdrop-blur border border-white/10 rounded-lg p-2.5 shadow-xl pointer-events-auto flex flex-col justify-center">
-            <div className="text-[8.5px] font-bold tracking-widest text-[#8A9BB8] uppercase mb-1">
+          <div className="bg-[#0A1220]/95 backdrop-blur border border-white/10 rounded-xl p-3.5 sm:p-4 shadow-2xl pointer-events-auto flex flex-col justify-center min-w-[145px]">
+            <div className="text-[9px] font-bold tracking-widest text-[#8A9BB8] uppercase mb-1.5">
               Active Alerts
             </div>
             <div className="flex items-center gap-2">
-              <div className="text-lg font-black text-[#FF4D6D] font-mono-num leading-none">
+              <div className="text-lg sm:text-xl font-black text-[#FF4D6D] font-mono-num leading-none">
                 {kpis?.activeIncidents?.count ?? 14}
               </div>
               <div className="flex flex-col">
-                <div className="text-[8px] font-black text-[#FF4D6D] uppercase tracking-wider leading-tight">
+                <div className="text-[8.5px] font-black text-[#FF4D6D] uppercase tracking-wider leading-tight">
                   {kpis?.activeIncidents?.critical ?? 3} CRITICAL
                 </div>
-                <div className="text-[8px] font-bold text-[#F5B72B] uppercase tracking-wider leading-tight">
+                <div className="text-[8.5px] font-bold text-[#F5B72B] uppercase tracking-wider leading-tight">
                   {kpis?.activeIncidents?.warnings ?? 11} WARNINGS
                 </div>
               </div>
@@ -889,53 +891,53 @@ export function LiveMap({
         </div>
 
         {/* Map Legend */}
-        <div className="absolute bottom-3 right-10 z-20 bg-[#0A1220]/90 backdrop-blur border border-white/10 rounded-lg px-2.5 py-1.5 flex items-center gap-3 pointer-events-auto shadow-md">
+        <div className="absolute bottom-3.5 right-13 z-20 bg-[#0A1220]/95 backdrop-blur border border-white/10 rounded-lg px-3.5 py-2 flex items-center gap-3.5 pointer-events-auto shadow-md">
           {geoLevel === 'LGA' ? (
             <>
               <div className="flex items-center gap-1.5 text-[8.5px] font-bold tracking-wider text-[#8A9BB8] uppercase">
                 <span className="w-2 h-2 rounded-sm bg-[#3B82F6]" />
-                <span>APC Lead</span>
+                <span>APC</span>
               </div>
               <div className="flex items-center gap-1.5 text-[8.5px] font-bold tracking-wider text-[#8A9BB8] uppercase">
                 <span className="w-2 h-2 rounded-sm bg-[#F5B72B]" />
-                <span>PDP Lead</span>
+                <span>PDP</span>
               </div>
               <div className="flex items-center gap-1.5 text-[8.5px] font-bold tracking-wider text-[#8A9BB8] uppercase">
                 <span className="w-2 h-2 rounded-sm bg-[#06B6D4]" />
-                <span>LP Lead</span>
+                <span>LP</span>
               </div>
               <div className="flex items-center gap-1.5 text-[8.5px] font-bold tracking-wider text-[#8A9BB8] uppercase">
                 <span className="w-2 h-2 rounded-sm bg-[#EF4444]" />
-                <span>Discrepancy</span>
+                <span>Alert</span>
               </div>
             </>
           ) : geoLevel === 'Ward' ? (
             <>
               <div className="flex items-center gap-1.5 text-[8.5px] font-bold tracking-wider text-[#8A9BB8] uppercase">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
+                <span className="w-2 h-2 rounded-full bg-[#10B981]" />
                 <span>Reporting</span>
               </div>
               <div className="flex items-center gap-1.5 text-[8.5px] font-bold tracking-wider text-[#8A9BB8] uppercase">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00D4FF]" />
+                <span className="w-2 h-2 rounded-full bg-[#00D4FF]" />
                 <span>Verified</span>
               </div>
               <div className="flex items-center gap-1.5 text-[8.5px] font-bold tracking-wider text-[#8A9BB8] uppercase">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444]" />
+                <span className="w-2 h-2 rounded-full bg-[#EF4444]" />
                 <span>Incident</span>
               </div>
             </>
           ) : (
             <>
               <div className="flex items-center gap-1.5 text-[8.5px] font-bold tracking-wider text-[#8A9BB8] uppercase">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00F0FF]" />
+                <span className="w-2 h-2 rounded-full bg-[#00F0FF]" />
                 <span>Transmitting</span>
               </div>
               <div className="flex items-center gap-1.5 text-[8.5px] font-bold tracking-wider text-[#8A9BB8] uppercase">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00D4FF]" />
+                <span className="w-2 h-2 rounded-full bg-[#00D4FF]" />
                 <span>Verified</span>
               </div>
               <div className="flex items-center gap-1.5 text-[8.5px] font-bold tracking-wider text-[#8A9BB8] uppercase">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444]" />
+                <span className="w-2 h-2 rounded-full bg-[#EF4444]" />
                 <span>Exception</span>
               </div>
             </>
@@ -943,22 +945,22 @@ export function LiveMap({
         </div>
 
         {/* Map Zoom Controls */}
-        <div className="absolute bottom-3 right-3 z-20 flex flex-col gap-1 pointer-events-auto">
+        <div className="absolute bottom-3.5 right-3.5 z-20 flex flex-col gap-1.5 pointer-events-auto">
           <button
             type="button"
             onClick={handleZoomIn}
-            className="w-6 h-6 rounded bg-[#0A1220]/90 border border-white/10 flex items-center justify-center text-[#8A9BB8] hover:text-[#EEF2FA] transition-colors cursor-pointer"
+            className="w-7 h-7 rounded-lg bg-[#0A1220]/90 border border-white/10 flex items-center justify-center text-[#8A9BB8] hover:text-[#EEF2FA] transition-colors cursor-pointer"
             title="Zoom In"
           >
-            <ZoomIn size={12} />
+            <ZoomIn size={13} />
           </button>
           <button
             type="button"
             onClick={handleZoomOut}
-            className="w-6 h-6 rounded bg-[#0A1220]/90 border border-white/10 flex items-center justify-center text-[#8A9BB8] hover:text-[#EEF2FA] transition-colors cursor-pointer"
+            className="w-7 h-7 rounded-lg bg-[#0A1220]/90 border border-white/10 flex items-center justify-center text-[#8A9BB8] hover:text-[#EEF2FA] transition-colors cursor-pointer"
             title="Zoom Out"
           >
-            <ZoomOut size={12} />
+            <ZoomOut size={13} />
           </button>
         </div>
       </div>

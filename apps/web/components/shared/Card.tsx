@@ -17,7 +17,7 @@ export function Card({ children, variant = 'standard', className = '', ...props 
     variantClass = 'command-card border-[#EF4444]/60 shadow-[0_0_16px_rgba(239,68,68,0.14)]';
 
   return (
-    <div className={`${variantClass} p-4 text-[#F3F6FC] ${className}`} {...props}>
+    <div className={`${variantClass} p-5 sm:p-6 text-[#F3F6FC] ${className}`} {...props}>
       {children}
     </div>
   );
@@ -41,9 +41,9 @@ export function CardHeader({
   className = '',
 }: CardHeaderProps) {
   return (
-    <div className={`flex items-center justify-between gap-2 mb-3 pb-1 ${className}`}>
-      <div className="flex items-center gap-2">
-        {icon && <span className="text-[#8B9AB5] flex items-center justify-center">{icon}</span>}
+    <div className={`flex items-center justify-between gap-3 mb-4 pb-2.5 border-b border-white/[0.06] ${className}`}>
+      <div className="flex items-center gap-2.5">
+        {icon && <span className="text-[#8B9AB5] flex items-center justify-center shrink-0">{icon}</span>}
         <h3 className="section-title text-[13px] tracking-wider text-[#F3F6FC]">{title}</h3>
       </div>
       <div>
@@ -53,7 +53,7 @@ export function CardHeader({
           <button
             type="button"
             onClick={onActionClick}
-            className="text-[11px] font-semibold text-[#8B9AB5] hover:text-[#F5B72B] transition-colors flex items-center gap-1 cursor-pointer"
+            className="text-[11px] font-semibold text-[#8B9AB5] hover:text-[#F5B72B] hover:bg-white/[0.04] px-2 py-1 rounded transition-colors flex items-center gap-1 cursor-pointer"
           >
             {actionText}
           </button>

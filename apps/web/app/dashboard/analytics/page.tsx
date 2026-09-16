@@ -541,7 +541,7 @@ export default function AnalyticsPage() {
               <span className="text-[10px] text-[#8B9AB5] uppercase font-bold">Benford&apos;s Law Score</span>
               <div className="text-base font-black text-[#22C55E] font-mono-num">96.2% Match</div>
               <p className="text-[11px] text-[#8B9AB5]">
-                Leading digit frequencies across 512 polling units conform to natural electoral distribution.
+                Leading digit frequencies across 546 polling units conform to natural electoral distribution.
               </p>
             </div>
 

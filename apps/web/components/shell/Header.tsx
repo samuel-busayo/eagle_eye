@@ -70,21 +70,21 @@ export function Header({ currentArea = 'Abia North', onToggleSidebar }: HeaderPr
   return (
     <>
       <header
-        className="h-[64px] shrink-0 flex items-center justify-between px-4 sm:px-6 sticky top-0 z-40"
+        className="h-[64px] shrink-0 flex items-center justify-between px-5 sm:px-7 sticky top-0 z-40"
         style={{
-          background: 'rgba(6, 11, 20, 0.92)',
+          background: 'rgba(6, 11, 20, 0.95)',
           backdropFilter: 'blur(20px) saturate(1.2)',
           WebkitBackdropFilter: 'blur(20px) saturate(1.2)',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
+          borderBottom: '1px solid rgba(255, 255, 255, 0.07)',
         }}
       >
         {/* ── LEFT — Mobile toggle + Breadcrumb ── */}
-        <div className="flex items-center gap-3 min-w-0">
+        <div className="flex items-center gap-3.5 min-w-0">
           {/* Mobile toggle */}
           <button
             type="button"
             onClick={onToggleSidebar}
-            className="lg:hidden flex items-center justify-center w-8 h-8 rounded-lg transition-all cursor-pointer"
+            className="lg:hidden flex items-center justify-center w-9 h-9 rounded-lg transition-all cursor-pointer"
             style={{
               color: '#4B5C72',
               border: '1px solid rgba(255,255,255,0.08)',
@@ -98,11 +98,11 @@ export function Header({ currentArea = 'Abia North', onToggleSidebar }: HeaderPr
             }}
             aria-label="Toggle navigation menu"
           >
-            <Menu size={15} />
+            <Menu size={16} />
           </button>
 
-          <div className="flex items-center gap-2">
-            <div className="w-2 h-2 rounded-full bg-[#00E599] shadow-[0_0_8px_#00E599]" />
+          <div className="flex items-center gap-2.5">
+            <div className="w-2.5 h-2.5 rounded-full bg-[#00E599] shadow-[0_0_8px_#00E599]" />
             <span className="text-[13px] sm:text-[14px] font-black tracking-[0.1em] uppercase text-[#F1F5FB] font-display">
               {currentArea}
             </span>
@@ -113,16 +113,16 @@ export function Header({ currentArea = 'Abia North', onToggleSidebar }: HeaderPr
         <div className="hidden md:flex flex-1 max-w-sm mx-6">
           <div className="relative w-full">
             <Search
-              size={13}
-              className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              size={14}
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
               style={{ color: '#4B5C72' }}
             />
             <input
               type="text"
               placeholder="Search wards, LGAs, incidents…"
-              className="w-full text-[12.5px] pl-9 pr-4 py-2 rounded-lg outline-none transition-all"
+              className="w-full text-xs pl-10 pr-4 py-2 h-10 rounded-xl outline-none transition-all"
               style={{
-                background: 'rgba(255,255,255,0.05)',
+                background: 'rgba(255,255,255,0.04)',
                 border: '1px solid rgba(255,255,255,0.07)',
                 color: '#F1F5FB',
                 fontFamily: 'inherit',
@@ -133,37 +133,37 @@ export function Header({ currentArea = 'Abia North', onToggleSidebar }: HeaderPr
               }}
               onBlur={(e) => {
                 (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.07)';
-                (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.05)';
+                (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.04)';
               }}
             />
           </div>
         </div>
 
         {/* ── RIGHT — Actions + User ── */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-3 sm:gap-4 shrink-0">
           {/* Live clock */}
-          <div className="hidden lg:flex flex-col items-end leading-tight">
+          <div className="hidden lg:flex flex-col items-end leading-tight mr-1">
             <span className="text-[13px] font-bold font-mono-num" style={{ color: '#F1F5FB' }}>
               {timeString}
             </span>
-            <span className="text-[10px]" style={{ color: '#4B5C72' }}>
+            <span className="text-[10.5px] mt-0.5" style={{ color: '#4B5C72' }}>
               {dateString}
             </span>
           </div>
 
           {/* Divider */}
           <div
-            className="hidden lg:block w-px h-5"
+            className="hidden lg:block w-px h-5 mx-0.5"
             style={{ background: 'rgba(255,255,255,0.08)' }}
           />
 
           {/* Encrypted badge */}
           <div
-            className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-lg"
-            style={{ background: 'rgba(0,229,153,0.07)', border: '1px solid rgba(0,229,153,0.15)' }}
+            className="hidden lg:inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-lg shrink-0"
+            style={{ background: 'rgba(0,229,153,0.12)', border: '1px solid rgba(0,229,153,0.35)' }}
           >
-            <Shield size={11} style={{ color: '#00E599' }} />
-            <span className="text-[10px] font-semibold tracking-wide" style={{ color: '#00E599' }}>
+            <Shield size={14} style={{ color: '#00E599' }} />
+            <span className="text-xs font-semibold tracking-wide leading-none" style={{ color: '#00E599' }}>
               Encrypted
             </span>
           </div>
@@ -172,31 +172,29 @@ export function Header({ currentArea = 'Abia North', onToggleSidebar }: HeaderPr
           <button
             type="button"
             onClick={() => setIsDemoModalOpen(true)}
-            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg cursor-pointer transition-all"
+            className="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg cursor-pointer transition-all shrink-0 text-xs font-bold leading-none"
             style={{
-              background: 'rgba(245,183,43,0.07)',
-              border: '1px solid rgba(245,183,43,0.15)',
+              background: 'rgba(245,183,43,0.12)',
+              border: '1px solid rgba(245,183,43,0.35)',
               color: '#F5B72B',
-              fontSize: '0.75rem',
-              fontWeight: 600,
             }}
             onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.background = 'rgba(245,183,43,0.12)';
-              (e.currentTarget as HTMLElement).style.borderColor = 'rgba(245,183,43,0.3)';
+              (e.currentTarget as HTMLElement).style.background = 'rgba(245,183,43,0.2)';
+              (e.currentTarget as HTMLElement).style.borderColor = 'rgba(245,183,43,0.5)';
             }}
             onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.background = 'rgba(245,183,43,0.07)';
-              (e.currentTarget as HTMLElement).style.borderColor = 'rgba(245,183,43,0.15)';
+              (e.currentTarget as HTMLElement).style.background = 'rgba(245,183,43,0.12)';
+              (e.currentTarget as HTMLElement).style.borderColor = 'rgba(245,183,43,0.35)';
             }}
           >
-            <Zap size={12} />
+            <Zap size={14} />
             <span>Simulator</span>
           </button>
 
           {/* Bell */}
           <button
             type="button"
-            className="relative flex items-center justify-center w-8 h-8 rounded-lg cursor-pointer transition-all"
+            className="relative flex items-center justify-center w-9 h-9 rounded-lg cursor-pointer transition-all"
             style={{
               color: '#4B5C72',
               border: '1px solid rgba(255,255,255,0.07)',
@@ -212,7 +210,7 @@ export function Header({ currentArea = 'Abia North', onToggleSidebar }: HeaderPr
             }}
             title="Alerts"
           >
-            <Bell size={14} />
+            <Bell size={15} />
             <span
               className="absolute -top-1 -right-1 flex items-center justify-center w-4 h-4 rounded-full text-[8px] font-black"
               style={{ background: '#EF4444', color: '#fff', border: '2px solid #060B14' }}
@@ -225,7 +223,7 @@ export function Header({ currentArea = 'Abia North', onToggleSidebar }: HeaderPr
           <button
             type="button"
             onClick={toggleFullscreen}
-            className="hidden sm:flex items-center justify-center w-8 h-8 rounded-lg cursor-pointer transition-all"
+            className="hidden sm:flex items-center justify-center w-9 h-9 rounded-lg cursor-pointer transition-all"
             style={{
               color: '#4B5C72',
               border: '1px solid rgba(255,255,255,0.07)',
@@ -240,21 +238,21 @@ export function Header({ currentArea = 'Abia North', onToggleSidebar }: HeaderPr
               (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.07)';
             }}
           >
-            {isFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
+            {isFullscreen ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
           </button>
 
           {/* Divider */}
-          <div className="w-px h-5" style={{ background: 'rgba(255,255,255,0.08)' }} />
+          <div className="w-px h-5 mx-0.5" style={{ background: 'rgba(255,255,255,0.08)' }} />
 
           {/* User avatar */}
           <div className="relative">
             <button
               type="button"
-              className="flex items-center gap-2.5 cursor-pointer transition-opacity hover:opacity-80"
+              className="flex items-center gap-2.5 cursor-pointer transition-all hover:bg-white/[0.04] px-2 py-1.5 rounded-xl"
               onClick={() => setShowUserMenu(!showUserMenu)}
             >
               <div
-                className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-[11px] font-black"
+                className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-xs font-black"
                 style={{
                   background: 'linear-gradient(135deg, #A855F7 0%, #7C3AED 100%)',
                   color: '#fff',
@@ -265,16 +263,14 @@ export function Header({ currentArea = 'Abia North', onToggleSidebar }: HeaderPr
               </div>
               <div className="text-left hidden sm:block">
                 <div
-                  className="text-[12.5px] font-semibold leading-none"
-                  style={{ color: '#F1F5FB' }}
+                  className="text-[12.5px] font-semibold leading-tight text-[#F1F5FB] truncate max-w-[130px]"
                 >
-                  {user?.name || 'Chinedu Okafor'}
+                  {user?.name || 'Campaign Director'}
                 </div>
-                <div className="text-[10px] mt-0.5" style={{ color: '#4B5C72' }}>
-                  {user?.role || 'Campaign Director'}
+                <div className="text-[10px] text-[#8A9BB8] font-mono-num leading-tight truncate max-w-[130px] mt-0.5">
+                  {user?.role || 'Director Operations'}
                 </div>
               </div>
-              <ChevronDown size={11} style={{ color: '#4B5C72' }} />
             </button>
 
             {/* Dropdown */}

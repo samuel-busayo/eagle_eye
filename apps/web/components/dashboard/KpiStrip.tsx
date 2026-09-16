@@ -181,7 +181,7 @@ export function KpiStrip({ state, onKpiClick }: KpiStripProps) {
           </div>
 
           {/* Sub-text */}
-          <div className="mt-2 text-[11.5px]" style={{ color: '#4B5C72' }}>
+          <div className="mt-2 text-[11.5px] text-[#8A9BB8] font-normal leading-snug">
             {card.sub}
           </div>
         </div>
