@@ -61,21 +61,30 @@ export default function LoginPage() {
     >
       {/* ═══════════════════════════════════════════════════════════
           LEFT COLUMN — Solid Dark Sentinel Container
-          Elevated luxury spacing, generous margins, and breathing room
+          Explicit inline styles guarantee luxury padding & margins
          ═══════════════════════════════════════════════════════════ */}
       <section
-        className="relative z-20 flex min-h-screen w-full flex-col justify-between overflow-y-auto bg-[#060B14] p-6 sm:p-10 lg:w-[540px] xl:w-[580px] lg:p-12 xl:p-14 shadow-[28px_0_60px_-10px_rgba(0,0,0,0.85)] border-r border-white/[0.08] custom-scrollbar"
+        className="relative z-20 flex min-h-screen w-full flex-col justify-between overflow-y-auto bg-[#060B14] lg:w-[560px] xl:w-[600px] border-r border-white/[0.08] custom-scrollbar"
         style={{
+          padding: '36px 44px',
           opacity: mounted ? 1 : 0,
           transform: mounted ? 'translateX(0)' : 'translateX(-24px)',
           transition: 'opacity 0.5s ease, transform 0.6s cubic-bezier(0.22,1,0.36,1)',
+          boxShadow: '28px 0 60px -10px rgba(0,0,0,0.85)',
         }}
       >
         {/* Top: Official Brand Logo & Identity */}
-        <div className="flex items-center justify-between mb-8 sm:mb-10 pb-6 border-b border-white/[0.06]">
+        <div
+          className="flex items-center justify-between"
+          style={{
+            marginBottom: '32px',
+            paddingBottom: '24px',
+            borderBottom: '1px solid rgba(255,255,255,0.08)',
+          }}
+        >
           <div className="flex items-center gap-4 group cursor-default">
             <div
-              className="relative flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl border border-[#F5B72B]/35 p-1.5 transition-transform duration-300 group-hover:scale-105"
+              className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#F5B72B]/35 p-1.5 transition-transform duration-300 group-hover:scale-105"
               style={{
                 background:
                   'linear-gradient(135deg, rgba(245,183,43,0.18) 0%, rgba(6,11,20,0.85) 100%)',
@@ -85,16 +94,40 @@ export default function LoginPage() {
               <img src="/logo.png" alt="Eagle Eye Logo" className="h-full w-full object-contain" />
             </div>
             <div>
-              <div className="text-[15px] font-black tracking-[0.22em] text-white">EAGLE EYE</div>
-              <div className="mt-0.5 text-[10px] font-bold tracking-[0.18em] text-[#F5B72B]">
+              <div
+                style={{
+                  fontSize: '15px',
+                  fontWeight: 900,
+                  letterSpacing: '0.22em',
+                  color: '#FFFFFF',
+                }}
+              >
+                EAGLE EYE
+              </div>
+              <div
+                style={{
+                  marginTop: '2px',
+                  fontSize: '10px',
+                  fontWeight: 700,
+                  letterSpacing: '0.18em',
+                  color: '#F5B72B',
+                }}
+              >
                 2027 ELECTION INTELLIGENCE
               </div>
             </div>
           </div>
 
           <div
-            className="hidden sm:flex items-center gap-2 rounded-xl border border-white/[0.12] px-4 py-2 text-[11px] font-bold tracking-[0.12em] text-[#8FA8C8] leading-normal"
-            style={{ background: 'rgba(255,255,255,0.04)' }}
+            className="hidden sm:flex items-center gap-2 rounded-xl border border-white/[0.12] leading-normal"
+            style={{
+              background: 'rgba(255,255,255,0.04)',
+              padding: '8px 16px',
+              fontSize: '11px',
+              fontWeight: 700,
+              letterSpacing: '0.12em',
+              color: '#8FA8C8',
+            }}
           >
             <span className="h-2 w-2 animate-pulse rounded-full bg-[#00E599]" />
             SECURE NODE
@@ -103,43 +136,92 @@ export default function LoginPage() {
 
         {/* Center: Main Elevated Login Card with Generous Margins & Padding */}
         <div
-          className="my-auto w-full max-w-[460px] mx-auto rounded-3xl border border-white/[0.1] p-8 sm:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.65)]"
+          className="my-auto w-full"
           style={{
-            background: 'linear-gradient(180deg, rgba(14,23,40,0.78) 0%, rgba(8,14,26,0.92) 100%)',
-            backdropFilter: 'blur(20px)',
+            maxWidth: '480px',
+            margin: 'auto',
+            padding: '40px 36px',
+            borderRadius: '24px',
+            background: 'linear-gradient(180deg, rgba(14,23,40,0.85) 0%, rgba(8,14,26,0.95) 100%)',
+            border: '1px solid rgba(255, 255, 255, 0.12)',
+            boxShadow: '0 24px 64px rgba(0,0,0,0.7)',
           }}
         >
-          {/* Header & Subtitle */}
-          <div className="mb-8">
+          {/* Header Badge & Title */}
+          <div style={{ marginBottom: '28px' }}>
             <div
-              className="mb-3.5 inline-flex items-center gap-2 rounded-xl border border-[#00F0FF]/30 px-3.5 py-1.5 text-[11px] font-black tracking-[0.16em] text-[#00F0FF]"
-              style={{ background: 'rgba(0,240,255,0.08)' }}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '6px 14px',
+                borderRadius: '10px',
+                background: 'rgba(0, 240, 255, 0.08)',
+                border: '1px solid rgba(0, 240, 255, 0.3)',
+                color: '#00F0FF',
+                fontSize: '11px',
+                fontWeight: 900,
+                letterSpacing: '0.16em',
+                marginBottom: '14px',
+              }}
             >
               <ScanLine size={14} className="text-[#00F0FF]" />
               DIRECTOR CONSOLE
             </div>
-            <h1 className="text-[2.25rem] font-black leading-[1.1] tracking-[-0.03em] text-white sm:text-[2.5rem]">
+            <h1
+              style={{
+                fontSize: '2.4rem',
+                fontWeight: 900,
+                lineHeight: 1.15,
+                letterSpacing: '-0.03em',
+                color: '#FFFFFF',
+                margin: '0 0 10px 0',
+              }}
+            >
               Welcome back.
             </h1>
-            <p className="mt-3 text-[14px] leading-relaxed text-[#8FA8C8]">
+            <p
+              style={{
+                fontSize: '14px',
+                lineHeight: '1.6',
+                color: '#8FA8C8',
+                margin: 0,
+              }}
+            >
               Sign in to access the Abia North command centre & live collation telemetry.
             </p>
           </div>
 
-          {/* Form with generous margins */}
-          <form onSubmit={handleSubmit} className="space-y-6">
+          {/* Form with explicit padding & margins */}
+          <form onSubmit={handleSubmit}>
             {/* Email field */}
-            <div className="space-y-2">
+            <div style={{ marginBottom: '22px' }}>
               <label
                 htmlFor="director-email"
-                className="block text-[11px] font-black tracking-[0.16em] text-[#8FA8C8] uppercase"
+                style={{
+                  display: 'block',
+                  fontSize: '11px',
+                  fontWeight: 900,
+                  letterSpacing: '0.16em',
+                  color: '#8FA8C8',
+                  textTransform: 'uppercase',
+                  marginBottom: '8px',
+                }}
               >
                 OFFICIAL EMAIL
               </label>
-              <div className="relative">
+              <div className="relative" style={{ width: '100%' }}>
                 <Mail
-                  size={17}
-                  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#64748B]"
+                  size={18}
+                  style={{
+                    position: 'absolute',
+                    left: '18px',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    color: '#64748B',
+                    pointerEvents: 'none',
+                    zIndex: 2,
+                  }}
                 />
                 <input
                   id="director-email"
@@ -149,31 +231,79 @@ export default function LoginPage() {
                   required
                   autoComplete="email"
                   placeholder="director@demo.com"
-                  className="w-full h-[52px] rounded-xl border border-white/[0.12] bg-[#0A111E] pl-12 pr-4 text-[14px] text-white placeholder-[#4A5A72] outline-none transition-all duration-200 focus:border-[#F5B72B]/60 focus:bg-[#0E1729] focus:shadow-[0_0_0_4px_rgba(245,183,43,0.12)]"
+                  style={{
+                    width: '100%',
+                    height: '54px',
+                    paddingLeft: '52px',
+                    paddingRight: '20px',
+                    paddingTop: '14px',
+                    paddingBottom: '14px',
+                    borderRadius: '14px',
+                    fontSize: '14px',
+                    color: '#FFFFFF',
+                    background: '#0A111E',
+                    border: '1px solid rgba(255, 255, 255, 0.14)',
+                    outline: 'none',
+                    boxSizing: 'border-box',
+                    transition: 'border-color 0.2s, box-shadow 0.2s',
+                  }}
+                  onFocus={(e) => {
+                    e.currentTarget.style.borderColor = '#F5B72B';
+                    e.currentTarget.style.boxShadow = '0 0 0 4px rgba(245, 183, 43, 0.14)';
+                  }}
+                  onBlur={(e) => {
+                    e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.14)';
+                    e.currentTarget.style.boxShadow = 'none';
+                  }}
                 />
               </div>
             </div>
 
             {/* Password field */}
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
+            <div style={{ marginBottom: '24px' }}>
+              <div className="flex items-center justify-between" style={{ marginBottom: '8px' }}>
                 <label
                   htmlFor="director-password"
-                  className="block text-[11px] font-black tracking-[0.16em] text-[#8FA8C8] uppercase"
+                  style={{
+                    display: 'block',
+                    fontSize: '11px',
+                    fontWeight: 900,
+                    letterSpacing: '0.16em',
+                    color: '#8FA8C8',
+                    textTransform: 'uppercase',
+                    margin: 0,
+                  }}
                 >
                   PASSWORD
                 </label>
                 <button
                   type="button"
-                  className="text-[11px] font-bold tracking-[0.08em] text-[#F5B72B] hover:underline"
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 700,
+                    letterSpacing: '0.08em',
+                    color: '#F5B72B',
+                    background: 'transparent',
+                    border: 'none',
+                    cursor: 'pointer',
+                    textDecoration: 'underline',
+                  }}
                 >
                   FORGOT?
                 </button>
               </div>
-              <div className="relative">
+              <div className="relative" style={{ width: '100%' }}>
                 <Lock
-                  size={17}
-                  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#64748B]"
+                  size={18}
+                  style={{
+                    position: 'absolute',
+                    left: '18px',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    color: '#64748B',
+                    pointerEvents: 'none',
+                    zIndex: 2,
+                  }}
                 />
                 <input
                   id="director-password"
@@ -182,22 +312,72 @@ export default function LoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   autoComplete="current-password"
-                  className="w-full h-[52px] rounded-xl border border-white/[0.12] bg-[#0A111E] pl-12 pr-12 text-[14px] text-white outline-none transition-all duration-200 focus:border-[#F5B72B]/60 focus:bg-[#0E1729] focus:shadow-[0_0_0_4px_rgba(245,183,43,0.12)]"
+                  style={{
+                    width: '100%',
+                    height: '54px',
+                    paddingLeft: '52px',
+                    paddingRight: '50px',
+                    paddingTop: '14px',
+                    paddingBottom: '14px',
+                    borderRadius: '14px',
+                    fontSize: '14px',
+                    color: '#FFFFFF',
+                    background: '#0A111E',
+                    border: '1px solid rgba(255, 255, 255, 0.14)',
+                    outline: 'none',
+                    boxSizing: 'border-box',
+                    transition: 'border-color 0.2s, box-shadow 0.2s',
+                  }}
+                  onFocus={(e) => {
+                    e.currentTarget.style.borderColor = '#F5B72B';
+                    e.currentTarget.style.boxShadow = '0 0 0 4px rgba(245, 183, 43, 0.14)';
+                  }}
+                  onBlur={(e) => {
+                    e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.14)';
+                    e.currentTarget.style.boxShadow = 'none';
+                  }}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#64748B] transition-colors hover:text-white hover:bg-white/[0.05]"
+                  style={{
+                    position: 'absolute',
+                    right: '16px',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    background: 'transparent',
+                    border: 'none',
+                    color: '#64748B',
+                    cursor: 'pointer',
+                    padding: '4px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
                 >
-                  {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
             </div>
 
             {/* Error banner */}
             {error && (
-              <div className="flex items-start gap-3 rounded-xl border border-[#EF4444]/35 bg-[#EF4444]/10 p-4 text-xs leading-relaxed text-[#FCA5A5]">
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  gap: '12px',
+                  borderRadius: '14px',
+                  border: '1px solid rgba(239, 68, 68, 0.35)',
+                  background: 'rgba(239, 68, 68, 0.1)',
+                  padding: '16px',
+                  fontSize: '12px',
+                  lineHeight: '1.5',
+                  color: '#FCA5A5',
+                  marginBottom: '20px',
+                }}
+              >
                 <AlertCircle size={16} className="mt-0.5 shrink-0 text-[#EF4444]" />
                 <span>{error}</span>
               </div>
@@ -208,10 +388,23 @@ export default function LoginPage() {
               type="submit"
               id="login-submit-btn"
               disabled={loading}
-              className="mt-6 flex w-full h-[54px] items-center justify-center gap-3 rounded-xl text-[14px] font-black tracking-[0.14em] text-[#050812] transition-all duration-200 active:scale-[0.98] disabled:opacity-70 cursor-pointer"
               style={{
+                width: '100%',
+                height: '54px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '12px',
+                borderRadius: '14px',
+                fontSize: '14px',
+                fontWeight: 900,
+                letterSpacing: '0.14em',
+                color: '#050812',
                 background: 'linear-gradient(135deg, #F5B72B 0%, #FFCA4B 60%, #E5A51E 100%)',
                 boxShadow: '0 10px 28px rgba(245,183,43,0.32)',
+                border: 'none',
+                cursor: 'pointer',
+                transition: 'transform 0.15s, opacity 0.15s',
               }}
             >
               {loading ? (
@@ -225,43 +418,108 @@ export default function LoginPage() {
             </button>
           </form>
 
-          {/* Quick Demo Credentials Autofill Card with generous padding & margins */}
+          {/* Quick Demo Credentials Card with generous padding & side margins */}
           <div
-            className="mt-7 flex items-center justify-between rounded-2xl border border-white/[0.1] p-4.5 sm:p-5 transition-all duration-200 hover:border-white/[0.18]"
             style={{
-              background: 'linear-gradient(135deg, rgba(18,29,51,0.85) 0%, rgba(12,20,36,0.95) 100%)',
+              marginTop: '28px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '16px',
+              borderRadius: '18px',
+              border: '1px solid rgba(255, 255, 255, 0.12)',
+              padding: '18px 22px',
+              background: 'linear-gradient(135deg, rgba(18,29,51,0.9) 0%, rgba(12,20,36,0.98) 100%)',
               boxShadow: '0 8px 24px rgba(0,0,0,0.35)',
             }}
           >
             <div className="flex items-center gap-3.5">
               <div
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#F5B72B]/30"
-                style={{ background: 'rgba(245,183,43,0.1)' }}
+                style={{
+                  display: 'flex',
+                  height: '42px',
+                  width: '42px',
+                  flexShrink: 0,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  borderRadius: '12px',
+                  border: '1px solid rgba(245, 183, 43, 0.3)',
+                  background: 'rgba(245, 183, 43, 0.1)',
+                }}
               >
-                <Sparkles size={16} className="text-[#F5B72B]" />
+                <Sparkles size={18} className="text-[#F5B72B]" />
               </div>
               <div>
-                <div className="text-[10px] font-bold tracking-[0.16em] text-[#8FA8C8] uppercase">
+                <div
+                  style={{
+                    fontSize: '10px',
+                    fontWeight: 800,
+                    letterSpacing: '0.16em',
+                    color: '#8FA8C8',
+                    textTransform: 'uppercase',
+                  }}
+                >
                   DEMO CREDENTIALS
                 </div>
-                <div className="mt-0.5 font-mono text-[12px] font-semibold text-white">
+                <div
+                  style={{
+                    marginTop: '2px',
+                    fontFamily: "'JetBrains Mono', monospace",
+                    fontSize: '13px',
+                    fontWeight: 700,
+                    color: '#FFFFFF',
+                  }}
+                >
                   director@demo.com
                 </div>
               </div>
             </div>
+
+            {/* Generously padded Use Demo button */}
             <button
               type="button"
               onClick={handleAutoFill}
               id="use-demo-btn"
-              className="rounded-xl border border-[#F5B72B]/40 bg-[#F5B72B]/12 px-4 py-2 text-[12px] font-black text-[#F5B72B] tracking-[0.05em] transition-all hover:bg-[#F5B72B]/22 hover:scale-[1.02] cursor-pointer"
+              style={{
+                padding: '9px 20px',
+                borderRadius: '12px',
+                fontSize: '12px',
+                fontWeight: 800,
+                letterSpacing: '0.05em',
+                color: '#F5B72B',
+                background: 'rgba(245, 183, 43, 0.12)',
+                border: '1px solid rgba(245, 183, 43, 0.45)',
+                cursor: 'pointer',
+                whiteSpace: 'nowrap',
+                transition: 'background 0.2s, transform 0.15s',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = 'rgba(245, 183, 43, 0.22)';
+                e.currentTarget.style.transform = 'scale(1.02)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = 'rgba(245, 183, 43, 0.12)';
+                e.currentTarget.style.transform = 'scale(1)';
+              }}
             >
               Use demo
             </button>
           </div>
         </div>
 
-        {/* Bottom: Node & Compliance Info with top margin and border */}
-        <div className="flex items-center justify-between mt-8 sm:mt-10 border-t border-white/[0.08] pt-6 text-[10px] font-bold tracking-[0.14em] text-[#5A6D88]">
+        {/* Bottom: Node & Compliance Info */}
+        <div
+          className="flex items-center justify-between"
+          style={{
+            marginTop: '32px',
+            paddingTop: '24px',
+            borderTop: '1px solid rgba(255,255,255,0.08)',
+            fontSize: '10px',
+            fontWeight: 700,
+            letterSpacing: '0.14em',
+            color: '#5A6D88',
+          }}
+        >
           <span className="flex items-center gap-2">
             <Radio size={12} className="text-[#00E599]" />
             ABIA OPERATIONS NODE 01
@@ -275,7 +533,6 @@ export default function LoginPage() {
 
       {/* ═══════════════════════════════════════════════════════════
           RIGHT COLUMN — High-Resolution Eagle Hero Image & Sentinel Story
-          Pure imagery with bottom-anchored intelligence stats
          ═══════════════════════════════════════════════════════════ */}
       <section className="relative hidden flex-1 flex-col justify-between overflow-hidden lg:flex">
         {/* Full-bleed background eagle image with slow-pan */}
@@ -293,11 +550,21 @@ export default function LoginPage() {
           }}
         />
 
-        {/* Top Right Live Badge with margins */}
-        <div className="relative z-10 m-8 xl:m-12 flex justify-end">
+        {/* Top Right Live Badge */}
+        <div
+          className="relative z-10 flex justify-end"
+          style={{ padding: '36px 48px' }}
+        >
           <div
-            className="inline-flex items-center gap-2.5 rounded-xl border border-[#00F0FF]/40 px-5 py-2.5 text-[11px] font-black tracking-[0.16em] text-[#00F0FF] leading-normal"
+            className="inline-flex items-center gap-2.5 leading-normal"
             style={{
+              padding: '10px 20px',
+              borderRadius: '12px',
+              fontSize: '11px',
+              fontWeight: 900,
+              letterSpacing: '0.16em',
+              color: '#00F0FF',
+              border: '1px solid rgba(0,240,255,0.4)',
               background: 'rgba(6,11,20,0.85)',
               backdropFilter: 'blur(16px)',
               boxShadow: '0 8px 24px rgba(0,0,0,0.5)',
@@ -309,7 +576,10 @@ export default function LoginPage() {
         </div>
 
         {/* Bottom-Anchored Headline & Live Stats with generous margins */}
-        <div className="relative z-10 m-8 xl:m-14 pb-4 max-w-3xl">
+        <div
+          className="relative z-10 max-w-3xl"
+          style={{ padding: '48px 56px' }}
+        >
           <h2
             className="font-black leading-[1.02] tracking-tight text-white"
             style={{
@@ -329,15 +599,23 @@ export default function LoginPage() {
             </span>
           </h2>
           <p
-            className="mt-4 text-[15px] leading-relaxed text-[#C8D5E8] max-w-2xl"
-            style={{ textShadow: '0 1px 12px rgba(0,0,0,0.7)' }}
+            className="text-[#C8D5E8] max-w-2xl"
+            style={{
+              marginTop: '16px',
+              fontSize: '15px',
+              lineHeight: '1.7',
+              textShadow: '0 1px 12px rgba(0,0,0,0.7)',
+            }}
           >
             Unified surveillance, real-time collation telemetry, and cryptographic verification for
             the 2027 Abia North Senatorial District election.
           </p>
 
           {/* Sentinel-styled 3-Metric Bottom Deck with generous luxury margins and padding */}
-          <div className="mt-9 grid grid-cols-3 gap-5">
+          <div
+            className="grid grid-cols-3 gap-5"
+            style={{ marginTop: '36px' }}
+          >
             {[
               {
                 icon: Globe,
@@ -363,30 +641,62 @@ export default function LoginPage() {
             ].map(({ icon: Icon, value, label, color, sub }) => (
               <div
                 key={label}
-                className="rounded-2xl border border-white/[0.12] transition-transform duration-200 hover:-translate-y-1"
+                className="transition-transform duration-200 hover:-translate-y-1"
                 style={{
                   padding: '24px 26px',
+                  borderRadius: '18px',
+                  border: '1px solid rgba(255, 255, 255, 0.12)',
                   background: 'rgba(6,11,20,0.85)',
                   backdropFilter: 'blur(20px)',
                   boxShadow: '0 14px 36px rgba(0,0,0,0.55)',
                 }}
               >
-                <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center justify-between" style={{ marginBottom: '12px' }}>
                   <div
-                    className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.1]"
-                    style={{ background: 'rgba(255,255,255,0.05)' }}
+                    style={{
+                      display: 'flex',
+                      height: '38px',
+                      width: '38px',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      borderRadius: '12px',
+                      border: '1px solid rgba(255, 255, 255, 0.1)',
+                      background: 'rgba(255, 255, 255, 0.05)',
+                    }}
                   >
                     <Icon size={18} style={{ color }} />
                   </div>
-                  <span className="text-[10px] font-bold text-[#6D819C] tracking-[0.08em]">{sub}</span>
+                  <span
+                    style={{
+                      fontSize: '10px',
+                      fontWeight: 700,
+                      color: '#6D819C',
+                      letterSpacing: '0.08em',
+                    }}
+                  >
+                    {sub}
+                  </span>
                 </div>
                 <div
-                  className="font-mono text-3xl font-black text-white"
-                  style={{ fontFamily: "'JetBrains Mono', monospace" }}
+                  style={{
+                    fontFamily: "'JetBrains Mono', monospace",
+                    fontSize: '28px',
+                    fontWeight: 900,
+                    color: '#FFFFFF',
+                  }}
                 >
                   {value}
                 </div>
-                <div className="mt-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#8FA8C8]">
+                <div
+                  style={{
+                    marginTop: '6px',
+                    fontSize: '10px',
+                    fontWeight: 700,
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.16em',
+                    color: '#8FA8C8',
+                  }}
+                >
                   {label}
                 </div>
               </div>
