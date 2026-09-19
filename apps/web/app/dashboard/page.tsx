@@ -438,9 +438,12 @@ export default function DashboardPage() {
     setSimState((prev) => ({ ...prev, selectedLga: lgaId }));
   }
 
-  function handleDrillDown(level: 'lga' | 'ward' | 'pu', id: string) {
+  function handleDrillDown(level: 'lga' | 'ward' | 'pu', id: string, name?: string) {
     if (level === 'pu') {
       setIsEvidenceModalOpen(true);
+    } else if (level === 'lga') {
+      const lgaName = name || id.replace('lga_', '');
+      router.push(`/dashboard/results?lga=${encodeURIComponent(lgaName)}`);
     } else {
       router.push(`/dashboard/results?level=${level}&id=${id}`);
     }
@@ -536,6 +539,7 @@ export default function DashboardPage() {
               handleSelectLga(matched ? matched.id : null);
             }}
             onViewDetailedReport={() => router.push('/dashboard/analytics')}
+            onViewSentimentReader={() => router.push('/dashboard/campaign')}
           />
         </div>
       </div>

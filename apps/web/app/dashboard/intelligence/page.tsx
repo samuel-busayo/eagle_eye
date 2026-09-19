@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
+import Link from 'next/link';
 import {
   Brain,
   Cpu,
@@ -21,6 +22,7 @@ import {
   Search,
   CheckCircle2,
   Lock,
+  Radio,
 } from 'lucide-react';
 import { fetchSummary, fetchWards } from '@/lib/api';
 import { AnimatedNumber } from '@/components/shared/AnimatedNumber';
@@ -241,6 +243,22 @@ export default function IntelligencePage() {
             <RefreshCw size={15} className={`text-[#F5B72B] shrink-0 ${isRefreshing ? 'animate-spin' : ''}`} />
             <span className="whitespace-nowrap">{isRefreshing ? 'Computing Models...' : 'Re-calculate Models'}</span>
           </button>
+          <Link
+            href="/dashboard/campaign"
+            className="inline-flex items-center justify-center bg-[#00F0FF]/10 hover:bg-[#00F0FF]/20 border border-[#00F0FF]/35 hover:border-[#00F0FF]/60 text-[#00F0FF] transition-all cursor-pointer shadow-md select-none"
+            style={{
+              padding: '12px 22px',
+              minHeight: '46px',
+              borderRadius: '10px',
+              gap: '10px',
+              fontSize: '13px',
+              fontWeight: 700,
+              lineHeight: 1.4,
+            }}
+          >
+            <Radio size={15} className="shrink-0 text-[#00F0FF]" />
+            <span className="whitespace-nowrap">Campaign & Sentiment →</span>
+          </Link>
           <span
             className="status-pill status-pill-gold inline-flex items-center justify-center shrink-0 select-none"
             style={{

@@ -7,6 +7,7 @@ import {
   LayoutDashboard,
   Brain,
   Megaphone,
+  Radio,
   Boxes,
   Tv,
   BarChart3,
@@ -163,7 +164,7 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
                     const Icon = item.icon;
                     const isActive =
                       pathname === item.href ||
-                      (item.href === '/dashboard/campaign' && pathname.startsWith('/dashboard/sentiment'));
+                      (item.href === '/dashboard/campaign' && (pathname.startsWith('/dashboard/campaign') || pathname.startsWith('/dashboard/sentiment')));
 
                     return (
                       <li key={item.name}>

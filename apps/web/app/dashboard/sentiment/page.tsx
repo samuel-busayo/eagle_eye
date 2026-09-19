@@ -1,9 +1,9 @@
 'use client';
 
 import React from 'react';
-import CampaignAndSentimentPage from '../campaign/page';
+import CampaignPage from '../campaign/page';
 
 export default function SentimentPage() {
-  // Seamlessly reuse the unified Campaign & Sentiment view
-  return <CampaignAndSentimentPage />;
+  // Seamlessly renders unified Campaign & Sentiment Command Center
+  return <CampaignPage />;
 }

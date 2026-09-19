@@ -1,8 +1,9 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { CommandCentreState } from '@/lib/demo-simulator';
-import { TrendingUp, Sparkles } from 'lucide-react';
+import { TrendingUp, Sparkles, Megaphone, Radio } from 'lucide-react';
 
 interface MissionBriefProps {
   state: CommandCentreState;
@@ -57,23 +58,33 @@ export function MissionBrief({
       <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 lg:gap-12">
         {/* Left: Main heading area */}
         <div className="flex-1 min-w-0">
-          {/* Live eyebrow pill with comfortable margins and soft 8px radius */}
-          <div
-            className="inline-flex items-center gap-2.5 mb-4"
-            style={{
-              background: 'rgba(0,212,255,0.1)',
-              border: '1px solid rgba(0,212,255,0.35)',
-              borderRadius: '8px',
-              padding: '8px 18px',
-            }}
-          >
-            <span className="pulse-dot-cyan" />
-            <span
-              className="text-[12px] font-bold tracking-[0.14em] uppercase"
-              style={{ color: '#00D4FF', lineHeight: 1.4 }}
+          {/* Live eyebrow pill + quick action pills */}
+          <div className="flex flex-wrap items-center gap-3 mb-4">
+            <div
+              className="inline-flex items-center gap-2.5"
+              style={{
+                background: 'rgba(0,212,255,0.1)',
+                border: '1px solid rgba(0,212,255,0.35)',
+                borderRadius: '8px',
+                padding: '7px 16px',
+              }}
             >
-              Live · 2027 Election Collation Synced
-            </span>
+              <span className="pulse-dot-cyan" />
+              <span
+                className="text-[12px] font-bold tracking-[0.14em] uppercase"
+                style={{ color: '#00D4FF', lineHeight: 1.4 }}
+              >
+                Live · 2027 Election Collation Synced
+              </span>
+            </div>
+
+            <Link
+              href="/dashboard/campaign"
+              className="inline-flex items-center gap-1.5 text-[11.5px] font-bold tracking-wider uppercase px-3.5 py-1.5 rounded-lg bg-[#F5B72B]/10 hover:bg-[#F5B72B]/20 text-[#F5B72B] border border-[#F5B72B]/30 transition-all cursor-pointer shadow-sm"
+            >
+              <Megaphone size={12} />
+              <span>Campaign & Voter Sentiment</span>
+            </Link>
           </div>
 
           {/* Main heading */}

@@ -1,0 +1,778 @@
+export interface PollingUnitHouseholdIntel {
+  id: string;
+  puId: string;
+  puName: string;
+  ward: string;
+  wardId: string;
+  lga: string;
+  registeredVoters: number; // Total on INEC register
+  totalHouseholds: number; // Mapped households in unit
+  canvassedHouseholds: number; // Visited by mobile agents
+  votersIdentified: number; // Registered voters found in canvassed households
+  pledgedVoters: number; // Convinced / committed voters
+  undecidedVoters: number; // Persuadable voters
+  oppositionVoters: number;
+  assignedAgentName: string;
+  assignedAgentPhone: string;
+  agentRole: 'PU Lead Agent' | 'Ward Field Supervisor' | 'Door-to-Door Canvasser';
+  agentDeviceId: string;
+  mobileRegistrationStatus: 'Registered via Mobile App' | 'Pending Verification' | 'Standby';
+  mobileAppSyncStatus: 'Live Synced' | 'Syncing (Field)' | 'Offline / Queued';
+  lastSyncTime: string;
+  topDoorstepIssue: string;
+}
+
+export interface CampaignActivityItem {
+  id: string;
+  title: string;
+  activityType:
+    | 'Mega Rally'
+    | 'Town Hall'
+    | 'Door-to-Door Canvass'
+    | 'Youth Sensitization'
+    | 'Market Women Outreach'
+    | 'PVC Collection Drive'
+    | 'Elders Council Consultation';
+  lga: string;
+  ward: string;
+  venue: string;
+  date: string;
+  time: string;
+  reportingAgent: string;
+  agentRole: string;
+  attendanceMobilized: number;
+  convincedVoters: number;
+  sentimentShift: string;
+  fieldFeedback: string;
+  status: 'Completed & Synced' | 'In Progress on Ground' | 'Scheduled';
+  mobileDeviceSync: {
+    deviceId: string;
+    gpsLocation: string;
+    syncTime: string;
+  };
+}
+
+export interface GroundFieldAgent {
+  id: string;
+  name: string;
+  role: 'LGA Field Director' | 'Ward Mobilization Lead' | 'PU Ground Agent' | 'Canvasser';
+  lga: string;
+  ward: string;
+  puAssigned: string;
+  phone: string;
+  agentDeviceId: string;
+  mobileRegistrationStatus: 'Registered via Mobile App' | 'Pending Verification' | 'Standby';
+  mobileAppStatus: 'Online / On Field' | 'Active Syncing' | 'Standby';
+  lastCheckIn: string;
+  householdsContacted: number;
+  votersPledged: number;
+  activitiesConducted: number;
+  coveragePct: number;
+}
+
+export interface MockElectionPUItem {
+  id: string;
+  lga: string;
+  ward: string;
+  puId: string;
+  puName: string;
+  pollRound: string;
+  sampleVoters: number;
+  registeredVoters: number;
+  dateConducted: string;
+  apcVotes: number;
+  pdpVotes: number;
+  lpVotes: number;
+  apgaVotes: number;
+  undecidedCount: number;
+  projectedWinner: string;
+  leadMarginPct: string;
+  swingTrajectory: string;
+}
+
+// ── Polling Unit & Household Data with Assigned Agents across all 5 LGAs ──
+export const PU_HOUSEHOLD_INTEL: PollingUnitHouseholdIntel[] = [
+  // ── OHAFIA LGA ──
+  {
+    id: 'PUH-001',
+    puId: 'PU-0234',
+    puName: 'Community Primary School, Asaga II',
+    ward: 'Ward 7 (Asaga/Ohafor)',
+    wardId: 'ward_oh_7',
+    lga: 'Ohafia',
+    registeredVoters: 550,
+    totalHouseholds: 184,
+    canvassedHouseholds: 162,
+    votersIdentified: 486,
+    pledgedVoters: 342,
+    undecidedVoters: 98,
+    oppositionVoters: 46,
+    assignedAgentName: 'Kalu Nnamdi',
+    assignedAgentPhone: '+234 803 241 9811',
+    agentRole: 'PU Lead Agent',
+    agentDeviceId: 'MBL-AGT-OH07',
+    mobileRegistrationStatus: 'Registered via Mobile App',
+    mobileAppSyncStatus: 'Live Synced',
+    lastSyncTime: '4 mins ago via Agent Mobile App',
+    topDoorstepIssue: 'Collation center transparency & rural access road repair',
+  },
+  {
+    id: 'PUH-002',
+    puId: 'PU-0311',
+    puName: 'Ebem Town Hall PU II',
+    ward: 'Ebem Ohafia',
+    wardId: 'ward_oh_2',
+    lga: 'Ohafia',
+    registeredVoters: 640,
+    totalHouseholds: 225,
+    canvassedHouseholds: 198,
+    votersIdentified: 560,
+    pledgedVoters: 412,
+    undecidedVoters: 104,
+    oppositionVoters: 44,
+    assignedAgentName: 'Ifeanyi Okoro',
+    assignedAgentPhone: '+234 805 119 7802',
+    agentRole: 'PU Lead Agent',
+    agentDeviceId: 'MBL-AGT-OH02',
+    mobileRegistrationStatus: 'Registered via Mobile App',
+    mobileAppSyncStatus: 'Live Synced',
+    lastSyncTime: '15 mins ago via Agent Mobile App',
+    topDoorstepIssue: 'Youth ICT skill incubation and clean borehole water supply',
+  },
+  {
+    id: 'PUH-003',
+    puId: 'PU-0105',
+    puName: 'Isiama Central School',
+    ward: 'Isiama Ohafia',
+    wardId: 'ward_oh_1',
+    lga: 'Ohafia',
+    registeredVoters: 580,
+    totalHouseholds: 195,
+    canvassedHouseholds: 170,
+    votersIdentified: 505,
+    pledgedVoters: 380,
+    undecidedVoters: 85,
+    oppositionVoters: 40,
+    assignedAgentName: 'Uchechukwu Kalu',
+    assignedAgentPhone: '+234 803 456 7890',
+    agentRole: 'Door-to-Door Canvasser',
+    agentDeviceId: 'MBL-AGT-OH01',
+    mobileRegistrationStatus: 'Registered via Mobile App',
+    mobileAppSyncStatus: 'Live Synced',
+    lastSyncTime: '22 mins ago via Agent Mobile App',
+    topDoorstepIssue: 'Market road clearing and rural clinic drug supply',
+  },
+
+  // ── BENDE LGA ──
+  {
+    id: 'PUH-004',
+    puId: 'PU-0187',
+    puName: 'Town Hall Bende Central',
+    ward: 'Ward 4 (Bende Central)',
+    wardId: 'ward_bd_4',
+    lga: 'Bende',
+    registeredVoters: 600,
+    totalHouseholds: 210,
+    canvassedHouseholds: 195,
+    votersIdentified: 540,
+    pledgedVoters: 428,
+    undecidedVoters: 74,
+    oppositionVoters: 38,
+    assignedAgentName: 'Hon. Chinedu Okezie',
+    assignedAgentPhone: '+234 802 334 5512',
+    agentRole: 'Ward Field Supervisor',
+    agentDeviceId: 'MBL-AGT-BD04',
+    mobileRegistrationStatus: 'Registered via Mobile App',
+    mobileAppSyncStatus: 'Live Synced',
+    lastSyncTime: '12 mins ago via Agent Mobile App',
+    topDoorstepIssue: 'Cocoa processing plant guarantees & farmer input support',
+  },
+  {
+    id: 'PUH-005',
+    puId: 'PU-0064',
+    puName: 'Item Central Square PU',
+    ward: 'Item Ward 3',
+    wardId: 'ward_bd_3',
+    lga: 'Bende',
+    registeredVoters: 590,
+    totalHouseholds: 198,
+    canvassedHouseholds: 188,
+    votersIdentified: 535,
+    pledgedVoters: 445,
+    undecidedVoters: 65,
+    oppositionVoters: 25,
+    assignedAgentName: 'Eze Sunday',
+    assignedAgentPhone: '+234 809 678 1234',
+    agentRole: 'PU Lead Agent',
+    agentDeviceId: 'MBL-AGT-BD03',
+    mobileRegistrationStatus: 'Registered via Mobile App',
+    mobileAppSyncStatus: 'Live Synced',
+    lastSyncTime: '5 mins ago via Agent Mobile App',
+    topDoorstepIssue: 'Rice mill machinery repair & farmer cooperative credit',
+  },
+  {
+    id: 'PUH-006',
+    puId: 'PU-0215',
+    puName: 'Igbere Community Hall',
+    ward: 'Igbere A',
+    wardId: 'ward_bd_7',
+    lga: 'Bende',
+    registeredVoters: 620,
+    totalHouseholds: 215,
+    canvassedHouseholds: 190,
+    votersIdentified: 545,
+    pledgedVoters: 460,
+    undecidedVoters: 55,
+    oppositionVoters: 30,
+    assignedAgentName: 'Chidi Agwu',
+    assignedAgentPhone: '+234 803 567 8901',
+    agentRole: 'PU Lead Agent',
+    agentDeviceId: 'MBL-AGT-BD07',
+    mobileRegistrationStatus: 'Registered via Mobile App',
+    mobileAppSyncStatus: 'Live Synced',
+    lastSyncTime: '9 mins ago via Agent Mobile App',
+    topDoorstepIssue: 'Drainage clearing along township perimeter road',
+  },
+
+  // ── UMUNNEOCHI LGA ──
+  {
+    id: 'PUH-007',
+    puId: 'PU-0089',
+    puName: 'Lomara Primary School',
+    ward: 'Isuochi I',
+    wardId: 'ward_um_1',
+    lga: 'Umunneochi',
+    registeredVoters: 480,
+    totalHouseholds: 160,
+    canvassedHouseholds: 135,
+    votersIdentified: 390,
+    pledgedVoters: 245,
+    undecidedVoters: 110,
+    oppositionVoters: 35,
+    assignedAgentName: 'Barr. Ngozi Ibe',
+    assignedAgentPhone: '+234 803 911 2045',
+    agentRole: 'Ward Field Supervisor',
+    agentDeviceId: 'MBL-AGT-UM01',
+    mobileRegistrationStatus: 'Registered via Mobile App',
+    mobileAppSyncStatus: 'Syncing (Field)',
+    lastSyncTime: '18 mins ago via Agent Mobile App',
+    topDoorstepIssue: 'Inter-communal road drainage & border ward security',
+  },
+  {
+    id: 'PUH-008',
+    puId: 'PU-0112',
+    puName: 'Nkwo Agu Community Hall',
+    ward: 'Isuochi II',
+    wardId: 'ward_um_2',
+    lga: 'Umunneochi',
+    registeredVoters: 510,
+    totalHouseholds: 170,
+    canvassedHouseholds: 140,
+    votersIdentified: 410,
+    pledgedVoters: 260,
+    undecidedVoters: 115,
+    oppositionVoters: 35,
+    assignedAgentName: 'Grace Kanu',
+    assignedAgentPhone: '+234 802 819 4432',
+    agentRole: 'PU Lead Agent',
+    agentDeviceId: 'MBL-AGT-UM02',
+    mobileRegistrationStatus: 'Registered via Mobile App',
+    mobileAppSyncStatus: 'Offline / Queued',
+    lastSyncTime: '35 mins ago (Offline Batch Synced)',
+    topDoorstepIssue: 'Feeder electricity line maintenance & agricultural transport',
+  },
+  {
+    id: 'PUH-009',
+    puId: 'PU-0044',
+    puName: 'Umuchieze Civic Ground',
+    ward: 'Umuchieze I',
+    wardId: 'ward_um_4',
+    lga: 'Umunneochi',
+    registeredVoters: 460,
+    totalHouseholds: 155,
+    canvassedHouseholds: 125,
+    votersIdentified: 370,
+    pledgedVoters: 230,
+    undecidedVoters: 105,
+    oppositionVoters: 35,
+    assignedAgentName: 'Sylvester Onyekwere',
+    assignedAgentPhone: '+234 805 678 9012',
+    agentRole: 'Door-to-Door Canvasser',
+    agentDeviceId: 'MBL-AGT-UM04',
+    mobileRegistrationStatus: 'Registered via Mobile App',
+    mobileAppSyncStatus: 'Live Synced',
+    lastSyncTime: '28 mins ago via Agent Mobile App',
+    topDoorstepIssue: 'Erosion containment along Umuchieze farm paths',
+  },
+
+  // ── ISUIKWUATO LGA ──
+  {
+    id: 'PUH-010',
+    puId: 'PU-0142',
+    puName: 'Uturu Central Civic Hall',
+    ward: 'Uturu Ward 10',
+    wardId: 'ward_is_10',
+    lga: 'Isuikwuato',
+    registeredVoters: 520,
+    totalHouseholds: 175,
+    canvassedHouseholds: 148,
+    votersIdentified: 435,
+    pledgedVoters: 295,
+    undecidedVoters: 95,
+    oppositionVoters: 45,
+    assignedAgentName: 'Comrade Obinna Okorafor',
+    assignedAgentPhone: '+234 806 720 1198',
+    agentRole: 'Ward Field Supervisor',
+    agentDeviceId: 'MBL-AGT-IS10',
+    mobileRegistrationStatus: 'Registered via Mobile App',
+    mobileAppSyncStatus: 'Live Synced',
+    lastSyncTime: '8 mins ago via Agent Mobile App',
+    topDoorstepIssue: 'University student shuttle guarantees & agrarian market tariffs',
+  },
+  {
+    id: 'PUH-011',
+    puId: 'PU-0078',
+    puName: 'Eluama Primary School',
+    ward: 'Eluama Ward 3',
+    wardId: 'ward_is_3',
+    lga: 'Isuikwuato',
+    registeredVoters: 490,
+    totalHouseholds: 165,
+    canvassedHouseholds: 138,
+    votersIdentified: 405,
+    pledgedVoters: 270,
+    undecidedVoters: 95,
+    oppositionVoters: 40,
+    assignedAgentName: 'Mrs. Chinyere Ndukwe',
+    assignedAgentPhone: '+234 803 789 0123',
+    agentRole: 'PU Lead Agent',
+    agentDeviceId: 'MBL-AGT-IS03',
+    mobileRegistrationStatus: 'Registered via Mobile App',
+    mobileAppSyncStatus: 'Live Synced',
+    lastSyncTime: '14 mins ago via Agent Mobile App',
+    topDoorstepIssue: 'Market stall expansion & clean water pumping station',
+  },
+
+  // ── AROCHUKWU LGA ──
+  {
+    id: 'PUH-012',
+    puId: 'PU-0198',
+    puName: 'Ututu Central Hall',
+    ward: 'Ututu Ward',
+    wardId: 'ward_ar_5',
+    lga: 'Arochukwu',
+    registeredVoters: 580,
+    totalHouseholds: 195,
+    canvassedHouseholds: 182,
+    votersIdentified: 512,
+    pledgedVoters: 395,
+    undecidedVoters: 82,
+    oppositionVoters: 35,
+    assignedAgentName: 'Chief Emeka Madu',
+    assignedAgentPhone: '+234 813 440 9231',
+    agentRole: 'PU Lead Agent',
+    agentDeviceId: 'MBL-AGT-AR05',
+    mobileRegistrationStatus: 'Registered via Mobile App',
+    mobileAppSyncStatus: 'Live Synced',
+    lastSyncTime: '2 mins ago via Agent Mobile App',
+    topDoorstepIssue: 'River crossing collation boats & telecom booster stations',
+  },
+  {
+    id: 'PUH-013',
+    puId: 'PU-0023',
+    puName: 'Aro North Civic Center',
+    ward: 'Aro North Ward 1',
+    wardId: 'ward_ar_1',
+    lga: 'Arochukwu',
+    registeredVoters: 610,
+    totalHouseholds: 205,
+    canvassedHouseholds: 190,
+    votersIdentified: 550,
+    pledgedVoters: 430,
+    undecidedVoters: 75,
+    oppositionVoters: 45,
+    assignedAgentName: 'Mazi Chukwuma Okoye',
+    assignedAgentPhone: '+234 803 890 1234',
+    agentRole: 'Ward Field Supervisor',
+    agentDeviceId: 'MBL-AGT-AR01',
+    mobileRegistrationStatus: 'Registered via Mobile App',
+    mobileAppSyncStatus: 'Live Synced',
+    lastSyncTime: '11 mins ago via Agent Mobile App',
+    topDoorstepIssue: 'Heritage site access & agricultural transport cooperatives',
+  },
+];
+
+// ── Campaign Field Activities (Rallies, Canvassing, Town Halls) ──
+export const INITIAL_CAMPAIGN_ACTIVITIES: CampaignActivityItem[] = [
+  {
+    id: 'ACT-001',
+    title: 'Ohafia Central Mega Town Hall & Infrastructure Charter',
+    activityType: 'Town Hall',
+    lga: 'Ohafia',
+    ward: 'Ward 7 (Asaga/Ohafor)',
+    venue: 'Ebem Civic Cultural Center, Ohafia',
+    date: 'Sep 12, 2027',
+    time: '10:00 AM - 2:30 PM',
+    reportingAgent: 'Kalu Nnamdi (Agent ID: AGT-0428)',
+    agentRole: 'PU Lead Agent / Field Reporter',
+    attendanceMobilized: 5120,
+    convincedVoters: 1840,
+    sentimentShift: '+6.4% Support Swing',
+    fieldFeedback: '1,840 undecided voters logged signed pledge cards after road infrastructure pledge was presented.',
+    status: 'Completed & Synced',
+    mobileDeviceSync: {
+      deviceId: 'MBL-AGT-OH07',
+      gpsLocation: '5.6142° N, 7.8209° E (Geotagged)',
+      syncTime: 'Sep 12, 3:15 PM',
+    },
+  },
+  {
+    id: 'ACT-002',
+    title: 'Bende Agrarian & Cocoa Farmers Mega Assembly',
+    activityType: 'Mega Rally',
+    lga: 'Bende',
+    ward: 'Ward 4 (Bende Central)',
+    venue: 'Bende Township Stadium, Bende',
+    date: 'Sep 10, 2027',
+    time: '11:00 AM - 4:00 PM',
+    reportingAgent: 'Hon. Chinedu Okezie (Agent ID: AGT-BD01)',
+    agentRole: 'LGA Field Coordinator',
+    attendanceMobilized: 8400,
+    convincedVoters: 2950,
+    sentimentShift: '+8.1% Support Swing',
+    fieldFeedback: 'Unanimous endorsement from 14 agrarian cooperative unions following crop price guarantee pact.',
+    status: 'Completed & Synced',
+    mobileDeviceSync: {
+      deviceId: 'MBL-AGT-BD04',
+      gpsLocation: '5.5583° N, 7.6333° E (Geotagged)',
+      syncTime: 'Sep 10, 4:45 PM',
+    },
+  },
+  {
+    id: 'ACT-003',
+    title: 'Isuochi Intensive Door-to-Door Household Sweep',
+    activityType: 'Door-to-Door Canvass',
+    lga: 'Umunneochi',
+    ward: 'Isuochi I',
+    venue: 'Nkwo Agu Market & Adjoining Village PUs',
+    date: 'Sep 15, 2027',
+    time: '8:30 AM - 6:00 PM',
+    reportingAgent: 'Barr. Ngozi Ibe (Agent ID: AGT-UM03)',
+    agentRole: 'Ward Mobilization Lead',
+    attendanceMobilized: 2980,
+    convincedVoters: 1220,
+    sentimentShift: '+5.2% Support Swing',
+    fieldFeedback: '35 mobile agents swept 162 households. Cleared opposition disinformation regarding polling unit movement.',
+    status: 'Completed & Synced',
+    mobileDeviceSync: {
+      deviceId: 'MBL-AGT-UM01',
+      gpsLocation: '5.9833° N, 7.4333° E (Geotagged)',
+      syncTime: 'Sep 15, 6:30 PM',
+    },
+  },
+  {
+    id: 'ACT-004',
+    title: 'Uturu University & Youth Tech Movement March',
+    activityType: 'Youth Sensitization',
+    lga: 'Isuikwuato',
+    ward: 'Uturu Ward 10',
+    venue: 'ABSU Main Gate to Uturu Roundabout',
+    date: 'Sep 16, 2027',
+    time: '1:00 PM - 5:30 PM',
+    reportingAgent: 'Comrade Obinna Okorafor (Agent ID: AGT-IS02)',
+    agentRole: 'Youth Field Director',
+    attendanceMobilized: 4100,
+    convincedVoters: 1650,
+    sentimentShift: '+7.3% Support Swing',
+    fieldFeedback: 'Mobile agents set up 4 verification stations; 1,650 students verified PVC polling unit assignments.',
+    status: 'Completed & Synced',
+    mobileDeviceSync: {
+      deviceId: 'MBL-AGT-IS10',
+      gpsLocation: '5.8333° N, 7.5000° E (Geotagged)',
+      syncTime: 'Sep 16, 6:05 PM',
+    },
+  },
+  {
+    id: 'ACT-005',
+    title: 'Arochukwu Traditional Elders & Clan Conclave',
+    activityType: 'Elders Council Consultation',
+    lga: 'Arochukwu',
+    ward: 'Aro North',
+    venue: 'Aro Historical Civic Pavilion, Arochukwu',
+    date: 'Sep 17, 2027',
+    time: '2:00 PM - 6:00 PM',
+    reportingAgent: 'Chief Emeka Madu (Agent ID: AGT-AR05)',
+    agentRole: 'PU Lead Agent',
+    attendanceMobilized: 1350,
+    convincedVoters: 980,
+    sentimentShift: '+4.9% Support Swing',
+    fieldFeedback: 'Council of 19 Village Heads unanimously endorsed the candidate security and heritage charter.',
+    status: 'Completed & Synced',
+    mobileDeviceSync: {
+      deviceId: 'MBL-AGT-AR05',
+      gpsLocation: '5.3833° N, 7.9167° E (Geotagged)',
+      syncTime: 'Sep 17, 6:40 PM',
+    },
+  },
+  {
+    id: 'ACT-006',
+    title: 'Isuikwuato Market Women Cooperative Outreach',
+    activityType: 'Market Women Outreach',
+    lga: 'Isuikwuato',
+    ward: 'Eluama Ward 3',
+    venue: 'Eluama Civic Square',
+    date: 'Sep 21, 2027',
+    time: '10:00 AM - 2:00 PM',
+    reportingAgent: 'Mrs. Chinyere Ndukwe (Agent ID: AGT-IS08)',
+    agentRole: 'Women Mobilization Agent',
+    attendanceMobilized: 3000,
+    convincedVoters: 0,
+    sentimentShift: 'In Progress',
+    fieldFeedback: 'Mobile field canvassers currently engaging traders at 14 cooperative booths.',
+    status: 'In Progress on Ground',
+    mobileDeviceSync: {
+      deviceId: 'MBL-AGT-IS08',
+      gpsLocation: '5.8120° N, 7.4890° E (Active)',
+      syncTime: 'Live Streaming Activity',
+    },
+  },
+];
+
+// ── Field Agents Directory by Polling Unit, Ward & LGA ──
+export const GROUND_FIELD_AGENTS: GroundFieldAgent[] = [
+  {
+    id: 'AGT-001',
+    name: 'Kalu Nnamdi',
+    role: 'PU Ground Agent',
+    lga: 'Ohafia',
+    ward: 'Ward 7 (Asaga/Ohafor)',
+    puAssigned: 'PU-0234 (Community Primary)',
+    phone: '+234 803 241 9811',
+    agentDeviceId: 'MBL-AGT-OH07',
+    mobileRegistrationStatus: 'Registered via Mobile App',
+    mobileAppStatus: 'Online / On Field',
+    lastCheckIn: '4 mins ago',
+    householdsContacted: 162,
+    votersPledged: 342,
+    activitiesConducted: 4,
+    coveragePct: 88,
+  },
+  {
+    id: 'AGT-002',
+    name: 'Ifeanyi Okoro',
+    role: 'PU Ground Agent',
+    lga: 'Ohafia',
+    ward: 'Ebem Ohafia',
+    puAssigned: 'PU-0311 (Ebem Town Hall)',
+    phone: '+234 805 119 7802',
+    agentDeviceId: 'MBL-AGT-OH02',
+    mobileRegistrationStatus: 'Registered via Mobile App',
+    mobileAppStatus: 'Online / On Field',
+    lastCheckIn: '15 mins ago',
+    householdsContacted: 198,
+    votersPledged: 412,
+    activitiesConducted: 3,
+    coveragePct: 91,
+  },
+  {
+    id: 'AGT-003',
+    name: 'Hon. Chinedu Okezie',
+    role: 'LGA Field Director',
+    lga: 'Bende',
+    ward: 'Ward 4 (Bende Central)',
+    puAssigned: 'PU-0187 (Town Hall Central)',
+    phone: '+234 802 334 5512',
+    agentDeviceId: 'MBL-AGT-BD04',
+    mobileRegistrationStatus: 'Registered via Mobile App',
+    mobileAppStatus: 'Online / On Field',
+    lastCheckIn: '12 mins ago',
+    householdsContacted: 195,
+    votersPledged: 428,
+    activitiesConducted: 6,
+    coveragePct: 93,
+  },
+  {
+    id: 'AGT-004',
+    name: 'Eze Sunday',
+    role: 'PU Ground Agent',
+    lga: 'Bende',
+    ward: 'Item Ward 3',
+    puAssigned: 'PU-0064 (Item Central Square)',
+    phone: '+234 809 678 1234',
+    agentDeviceId: 'MBL-AGT-BD03',
+    mobileRegistrationStatus: 'Registered via Mobile App',
+    mobileAppStatus: 'Online / On Field',
+    lastCheckIn: '5 mins ago',
+    householdsContacted: 188,
+    votersPledged: 445,
+    activitiesConducted: 4,
+    coveragePct: 95,
+  },
+  {
+    id: 'AGT-005',
+    name: 'Barr. Ngozi Ibe',
+    role: 'Ward Mobilization Lead',
+    lga: 'Umunneochi',
+    ward: 'Isuochi I',
+    puAssigned: 'PU-0089 (Lomara Primary)',
+    phone: '+234 803 911 2045',
+    agentDeviceId: 'MBL-AGT-UM01',
+    mobileRegistrationStatus: 'Registered via Mobile App',
+    mobileAppStatus: 'Online / On Field',
+    lastCheckIn: '18 mins ago',
+    householdsContacted: 135,
+    votersPledged: 245,
+    activitiesConducted: 4,
+    coveragePct: 84,
+  },
+  {
+    id: 'AGT-006',
+    name: 'Grace Kanu',
+    role: 'PU Ground Agent',
+    lga: 'Umunneochi',
+    ward: 'Isuochi II',
+    puAssigned: 'PU-0112 (Nkwo Agu)',
+    phone: '+234 802 819 4432',
+    agentDeviceId: 'MBL-AGT-UM02',
+    mobileRegistrationStatus: 'Registered via Mobile App',
+    mobileAppStatus: 'Standby',
+    lastCheckIn: '35 mins ago',
+    householdsContacted: 140,
+    votersPledged: 260,
+    activitiesConducted: 2,
+    coveragePct: 82,
+  },
+  {
+    id: 'AGT-007',
+    name: 'Comrade Obinna Okorafor',
+    role: 'Ward Mobilization Lead',
+    lga: 'Isuikwuato',
+    ward: 'Uturu Ward 10',
+    puAssigned: 'PU-0142 (Uturu Central)',
+    phone: '+234 806 720 1198',
+    agentDeviceId: 'MBL-AGT-IS10',
+    mobileRegistrationStatus: 'Registered via Mobile App',
+    mobileAppStatus: 'Active Syncing',
+    lastCheckIn: '8 mins ago',
+    householdsContacted: 148,
+    votersPledged: 295,
+    activitiesConducted: 3,
+    coveragePct: 85,
+  },
+  {
+    id: 'AGT-008',
+    name: 'Chief Emeka Madu',
+    role: 'PU Ground Agent',
+    lga: 'Arochukwu',
+    ward: 'Ututu Ward',
+    puAssigned: 'PU-0198 (Ututu Central)',
+    phone: '+234 813 440 9231',
+    agentDeviceId: 'MBL-AGT-AR05',
+    mobileRegistrationStatus: 'Registered via Mobile App',
+    mobileAppStatus: 'Online / On Field',
+    lastCheckIn: '2 mins ago',
+    householdsContacted: 182,
+    votersPledged: 395,
+    activitiesConducted: 3,
+    coveragePct: 93,
+  },
+];
+
+// ── Pre-Election Mock Elections ──
+export const MOCK_ELECTION_PU_DATA: MockElectionPUItem[] = [
+  {
+    id: 'MCK-01',
+    lga: 'Bende',
+    ward: 'Ward 4 (Bende Central)',
+    puId: 'PU-0187',
+    puName: 'Town Hall Bende Central',
+    pollRound: 'Mock Poll #3 (Pre-Election Straw Poll)',
+    sampleVoters: 450,
+    registeredVoters: 600,
+    dateConducted: 'Sep 14, 2027',
+    apcVotes: 320,
+    pdpVotes: 85,
+    lpVotes: 32,
+    apgaVotes: 13,
+    undecidedCount: 18,
+    projectedWinner: 'APC (Orji Uzor Kalu)',
+    leadMarginPct: '+52.2%',
+    swingTrajectory: '+4.8% post Agrarian Rally',
+  },
+  {
+    id: 'MCK-02',
+    lga: 'Ohafia',
+    ward: 'Ward 7 (Asaga/Ohafor)',
+    puId: 'PU-0234',
+    puName: 'Community Primary School, Asaga II',
+    pollRound: 'Mock Poll #3 (Pre-Election Straw Poll)',
+    sampleVoters: 410,
+    registeredVoters: 550,
+    dateConducted: 'Sep 15, 2027',
+    apcVotes: 265,
+    pdpVotes: 98,
+    lpVotes: 31,
+    apgaVotes: 16,
+    undecidedCount: 24,
+    projectedWinner: 'APC (Orji Uzor Kalu)',
+    leadMarginPct: '+40.7%',
+    swingTrajectory: '+6.1% post Town Hall',
+  },
+  {
+    id: 'MCK-03',
+    lga: 'Isuikwuato',
+    ward: 'Uturu Ward 10',
+    puId: 'PU-0142',
+    puName: 'Uturu Central Civic Hall',
+    pollRound: 'Mock Poll #3 (Pre-Election Straw Poll)',
+    sampleVoters: 390,
+    registeredVoters: 520,
+    dateConducted: 'Sep 16, 2027',
+    apcVotes: 242,
+    pdpVotes: 96,
+    lpVotes: 34,
+    apgaVotes: 18,
+    undecidedCount: 32,
+    projectedWinner: 'APC (Orji Uzor Kalu)',
+    leadMarginPct: '+37.4%',
+    swingTrajectory: '+7.3% post Youth March',
+  },
+  {
+    id: 'MCK-04',
+    lga: 'Umunneochi',
+    ward: 'Isuochi I',
+    puId: 'PU-0089',
+    puName: 'Lomara Primary School',
+    pollRound: 'Mock Poll #3 (Pre-Election Straw Poll)',
+    sampleVoters: 360,
+    registeredVoters: 480,
+    dateConducted: 'Sep 17, 2027',
+    apcVotes: 215,
+    pdpVotes: 104,
+    lpVotes: 28,
+    apgaVotes: 13,
+    undecidedCount: 42,
+    projectedWinner: 'APC (Orji Uzor Kalu)',
+    leadMarginPct: '+30.8%',
+    swingTrajectory: '+5.2% post Door-to-Door Sweep',
+  },
+  {
+    id: 'MCK-05',
+    lga: 'Arochukwu',
+    ward: 'Ututu Ward',
+    puId: 'PU-0198',
+    puName: 'Ututu Central Hall',
+    pollRound: 'Mock Poll #3 (Pre-Election Straw Poll)',
+    sampleVoters: 430,
+    registeredVoters: 580,
+    dateConducted: 'Sep 17, 2027',
+    apcVotes: 295,
+    pdpVotes: 92,
+    lpVotes: 26,
+    apgaVotes: 17,
+    undecidedCount: 22,
+    projectedWinner: 'APC (Orji Uzor Kalu)',
+    leadMarginPct: '+47.2%',
+    swingTrajectory: '+4.9% post Elders Conclave',
+  },
+];

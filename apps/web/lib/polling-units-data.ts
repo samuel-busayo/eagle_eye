@@ -295,6 +295,211 @@ export const ABIA_NORTH_PUS: PollingUnitAuditItem[] = [
   },
 ];
 
+export const TOTAL_DISTRICT_POLLING_UNITS = 1847;
+export const TOTAL_DISTRICT_BALLOTS_TALLIED = 405370;
+
+let _allPusCache: PollingUnitAuditItem[] | null = null;
+
+export function getAllAbiaNorthPUs(): PollingUnitAuditItem[] {
+  if (_allPusCache) return _allPusCache;
+
+  const result: PollingUnitAuditItem[] = [...ABIA_NORTH_PUS];
+  const sampleSum = ABIA_NORTH_PUS.reduce((acc, p) => acc + p.votes, 0);
+  const remainingCount = TOTAL_DISTRICT_POLLING_UNITS - ABIA_NORTH_PUS.length;
+  const remainingTargetVotes = TOTAL_DISTRICT_BALLOTS_TALLIED - sampleSum;
+
+  const lgas = [
+    {
+      name: 'Ohafia',
+      id: 'lga_ohafia',
+      wards: [
+        { name: 'Ward 1 (Isiama)', id: 'ward_oh_1' },
+        { name: 'Ward 2 (Ebem Ohafia I)', id: 'ward_oh_2' },
+        { name: 'Ward 3 (Ebem Ohafia II)', id: 'ward_oh_3' },
+        { name: 'Ward 4 (Ania)', id: 'ward_oh_4' },
+        { name: 'Ward 5 (Amaekpu)', id: 'ward_oh_5' },
+        { name: 'Ward 6 (Ohafor)', id: 'ward_oh_6' },
+        { name: 'Ward 7 (Asaga/Ohafor)', id: 'ward_oh_7' },
+        { name: 'Ward 8 (Abiriba I)', id: 'ward_oh_8' },
+        { name: 'Ward 9 (Abiriba II)', id: 'ward_oh_9' },
+        { name: 'Ward 10 (Nkporo I)', id: 'ward_oh_10' },
+        { name: 'Ward 11 (Nkporo II)', id: 'ward_oh_11' },
+      ],
+      poNames: ['Kalu Nnamdi', 'Awa Uduma', 'Idika Kalu', 'Ukoha Agwu', 'Nnanna Oji', 'Agwu Kalu', 'Uche Eke'],
+    },
+    {
+      name: 'Bende',
+      id: 'lga_bende',
+      wards: [
+        { name: 'Ward 1 (Bende South)', id: 'ward_bd_1' },
+        { name: 'Ward 2 (Bende North)', id: 'ward_bd_2' },
+        { name: 'Ward 3 (Bende Central)', id: 'ward_bd_3' },
+        { name: 'Ward 4 (Uzuakoli I)', id: 'ward_bd_4' },
+        { name: 'Ward 5 (Uzuakoli II)', id: 'ward_bd_5' },
+        { name: 'Ward 6 (Item A)', id: 'ward_bd_6' },
+        { name: 'Ward 7 (Item B)', id: 'ward_bd_7' },
+        { name: 'Ward 8 (Item C)', id: 'ward_bd_8' },
+        { name: 'Ward 9 (Alayi)', id: 'ward_bd_9' },
+        { name: 'Ward 10 (Ozuitem)', id: 'ward_bd_10' },
+        { name: 'Ward 11 (Umuhu)', id: 'ward_bd_11' },
+        { name: 'Ward 12 (Itumbauzo)', id: 'ward_bd_12' },
+        { name: 'Ward 13 (Ugwueke)', id: 'ward_bd_13' },
+      ],
+      poNames: ['Nwosu Emeka', 'Nwankwo Chidiebere', 'Okafor Peter', 'Chukwu David', 'Iro Nnamdi', 'Onwuka Sunday'],
+    },
+    {
+      name: 'Arochukwu',
+      id: 'lga_arochukwu',
+      wards: [
+        { name: 'Ward 1 (Arochukwu I)', id: 'ward_ar_1' },
+        { name: 'Ward 2 (Arochukwu II)', id: 'ward_ar_2' },
+        { name: 'Ward 3 (Aro North)', id: 'ward_ar_3' },
+        { name: 'Ward 4 (Aro South)', id: 'ward_ar_4' },
+        { name: 'Ward 5 (Ututu I)', id: 'ward_ar_5' },
+        { name: 'Ward 6 (Ututu II)', id: 'ward_ar_6' },
+        { name: 'Ward 7 (Ihechiowa I)', id: 'ward_ar_7' },
+        { name: 'Ward 8 (Ihechiowa II)', id: 'ward_ar_8' },
+        { name: 'Ward 9 (Isu)', id: 'ward_ar_9' },
+        { name: 'Ward 10 (Eleoha)', id: 'ward_ar_10' },
+      ],
+      poNames: ['Okoronkwo James', 'Ibe Uchenna', 'Okoro Moses', 'Kanu Blessing', 'Torti Ugochukwu', 'Ufere Obinna'],
+    },
+    {
+      name: 'Isuikwuato',
+      id: 'lga_isuikwuato',
+      wards: [
+        { name: 'Ward 1 (Isuikwuato I)', id: 'ward_is_1' },
+        { name: 'Ward 2 (Amaba / Ovim)', id: 'ward_is_2' },
+        { name: 'Ward 3 (Otikpo)', id: 'ward_is_3' },
+        { name: 'Ward 4 (Umuasua)', id: 'ward_is_4' },
+        { name: 'Ward 5 (Ikeagha I)', id: 'ward_is_5' },
+        { name: 'Ward 6 (Ikeagha II)', id: 'ward_is_6' },
+        { name: 'Ward 7 (Achara)', id: 'ward_is_7' },
+        { name: 'Ward 8 (Ezere)', id: 'ward_is_8' },
+        { name: 'Ward 9 (Oguduasa)', id: 'ward_is_9' },
+      ],
+      poNames: ['Ogbonna Sunday', 'Eze Chinyere', 'Onyeche Victor', 'Chima Emmanuel', 'Ihedioha Kingsley'],
+    },
+    {
+      name: 'Umunneochi',
+      id: 'lga_umunneochi',
+      wards: [
+        { name: 'Ward 1 (Nkwoagu)', id: 'ward_um_1' },
+        { name: 'Ward 2 (Umunneochi II)', id: 'ward_um_2' },
+        { name: 'Ward 3 (Lokpa I)', id: 'ward_um_3' },
+        { name: 'Ward 4 (Lokpa II)', id: 'ward_um_4' },
+        { name: 'Ward 5 (Lokpaukwu)', id: 'ward_um_5' },
+        { name: 'Ward 6 (Nneato I)', id: 'ward_um_6' },
+        { name: 'Ward 7 (Nneato II)', id: 'ward_um_7' },
+        { name: 'Ward 8 (Isuochi I)', id: 'ward_um_8' },
+        { name: 'Ward 9 (Isuochi II)', id: 'ward_um_9' },
+        { name: 'Ward 10 (Ngodo)', id: 'ward_um_10' },
+      ],
+      poNames: ['Okoli Ifeanyi', 'Ude Kenneth', 'Nwafor Jude', 'Chukwuma Paul', 'Onyema Stephen'],
+    },
+  ];
+
+  const venuePrefixes = [
+    'Community Primary School',
+    'Town Hall',
+    'Central School',
+    'Civic Centre',
+    'Village Square',
+    'Comprehensive High School',
+    'Maternity Clinic Premises',
+    'Customary Court Premises',
+    'Union Primary School',
+    'Market Square Open Space',
+    'Practising School',
+    'Eze Palace Square',
+    'Agricultural Extension Centre',
+    'St. Jude Primary School',
+  ];
+
+  const baseVotes = Math.floor(remainingTargetVotes / remainingCount);
+  let remainder = remainingTargetVotes - baseVotes * remainingCount;
+
+  for (let i = 0; i < remainingCount; i++) {
+    const unitIndex = i + 13;
+    const puId = `PU-${String(unitIndex).padStart(4, '0')}`;
+    const lgaIndex = i % lgas.length;
+    const currentLga = lgas[lgaIndex];
+    const wardIndex = Math.floor(i / lgas.length) % currentLga.wards.length;
+    const currentWard = currentLga.wards[wardIndex];
+    const venue = venuePrefixes[i % venuePrefixes.length];
+    const poName = currentLga.poNames[i % currentLga.poNames.length];
+    const poCode = `PO-${1000 + ((i * 17) % 8999)}`;
+
+    const variance = ((i * 37 + 11) % 71) - 35;
+    let extra = 0;
+    if (remainder > 0) {
+      extra = 1;
+      remainder--;
+    }
+    const votes = Math.max(120, baseVotes + variance + extra);
+    const registered = Math.round(votes * 1.85 + ((i * 19) % 80));
+    const accredited = votes + (i % 5 === 0 ? 2 : i % 7 === 0 ? 4 : 1);
+
+    const lpVotes = Math.round(votes * 0.432);
+    const apcVotes = Math.round(votes * 0.315);
+    const pdpVotes = Math.round(votes * 0.228);
+    const othVotes = Math.max(0, votes - (lpVotes + apcVotes + pdpVotes));
+
+    let status: 'reported' | 'verified' | 'delayed' | 'flagged' = 'verified';
+    let verified = true;
+    let ocrScore = 98.2 + Number(((i % 15) * 0.1).toFixed(1));
+    let flagReason: string | undefined;
+
+    const modStatus = i % 50;
+    if (modStatus === 13) {
+      status = 'flagged';
+      verified = false;
+      ocrScore = 93.4;
+      flagReason = 'Form EC8A barcode verification discrepancy against BVAS hash';
+    } else if (modStatus === 27) {
+      status = 'delayed';
+      verified = false;
+      ocrScore = 0;
+      flagReason = 'Field mesh network relay pending batch transmission';
+    } else if (modStatus % 6 === 0) {
+      status = 'reported';
+      verified = false;
+      ocrScore = 96.5;
+    }
+
+    const hour = 11 + Math.floor(i / 600);
+    const min = (i * 7) % 60;
+    const captureTime = `${hour}:${String(min).padStart(2, '0')}:15 PM`;
+
+    result.push({
+      id: puId,
+      name: `${venue}, ${currentWard.name.split(' (')[0]} Area`,
+      ward: currentWard.name,
+      wardId: currentWard.id,
+      lga: currentLga.name,
+      lgaId: currentLga.id,
+      status,
+      votes,
+      registeredVoters: registered,
+      bvasAccredited: accredited,
+      verified,
+      presidingOfficer: `${poName} (${poCode})`,
+      captureTime,
+      ocrScore: Math.min(99.8, ocrScore),
+      results: [
+        { party: 'LP', candidate: 'Nnamdi Iro Orji', votes: lpVotes, color: '#06B6D4' },
+        { party: 'APC', candidate: 'Orji Uzor Kalu', votes: apcVotes, color: '#3B82F6' },
+        { party: 'PDP', candidate: 'Mao Ohuabunwa', votes: pdpVotes, color: '#F5B72B' },
+        { party: 'OTH', candidate: 'Other Candidates', votes: othVotes, color: '#8B5CF6' },
+      ],
+      flagReason,
+    });
+  }
+
+  _allPusCache = result;
+  return result;
+}
+
 export function getPuEvidence(pu: PollingUnitAuditItem): ResultEvidenceData {
   const isFlagged = pu.status === 'flagged';
   const isDelayed = pu.status === 'delayed';

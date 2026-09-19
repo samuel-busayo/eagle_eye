@@ -1,8 +1,10 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
 import {
   ChevronRight,
+  ChevronLeft,
   FileText,
   Search,
   ShieldCheck,
@@ -15,24 +17,68 @@ import {
   RotateCcw,
   Sparkles,
 } from 'lucide-react';
-import { ABIA_NORTH_PUS, PollingUnitAuditItem, getPuEvidence } from '@/lib/polling-units-data';
+import {
+  ABIA_NORTH_PUS,
+  PollingUnitAuditItem,
+  getPuEvidence,
+  getAllAbiaNorthPUs,
+  TOTAL_DISTRICT_POLLING_UNITS,
+  TOTAL_DISTRICT_BALLOTS_TALLIED,
+} from '@/lib/polling-units-data';
 import { ResultEvidenceModal } from '@/components/results/ResultEvidenceModal';
 
 type FilterStatus = 'all' | 'reported' | 'verified' | 'delayed' | 'flagged';
 
-export default function ResultsPage() {
+function resolveLgaName(val: string | null): string {
+  if (!val) return 'all';
+  const clean = val.toLowerCase().replace('lga_', '');
+  if (clean.includes('ohafia')) return 'Ohafia';
+  if (clean.includes('bende')) return 'Bende';
+  if (clean.includes('arochukwu')) return 'Arochukwu';
+  if (clean.includes('isuikwuato')) return 'Isuikwuato';
+  if (clean.includes('umunneochi')) return 'Umunneochi';
+  return 'all';
+}
+
+function ResultsContent() {
+  const searchParams = useSearchParams();
+  const urlLga = useMemo(() => {
+    const raw =
+      searchParams.get('lga') ||
+      (searchParams.get('level') === 'lga' ? searchParams.get('id') : null) ||
+      searchParams.get('id');
+    return resolveLgaName(raw);
+  }, [searchParams]);
+
   const [selectedStatus, setSelectedStatus] = useState<FilterStatus>('all');
-  const [selectedLga, setSelectedLga] = useState<string>('all');
-  const [selectedWard, setSelectedWard] = useState<string | null>(null);
+  const [selectedLga, setSelectedLga] = useState<string>(urlLga);
+  const [selectedWard, setSelectedWard] = useState<string | null>(searchParams.get('ward'));
   const [searchTerm, setSearchTerm] = useState('');
-  const [selectedPu, setSelectedPu] = useState<PollingUnitAuditItem>(ABIA_NORTH_PUS[0]);
+  const [pus, setPus] = useState<PollingUnitAuditItem[]>(() => getAllAbiaNorthPUs());
+  const [selectedPu, setSelectedPu] = useState<PollingUnitAuditItem>(pus[0] || ABIA_NORTH_PUS[0]);
   const [isEvidenceOpen, setIsEvidenceOpen] = useState(false);
-  const [pus, setPus] = useState<PollingUnitAuditItem[]>(ABIA_NORTH_PUS);
   const [notification, setNotification] = useState<string | null>(null);
 
+  // Sync state if URL searchParams change
+  useEffect(() => {
+    if (urlLga !== 'all') {
+      setSelectedLga(urlLga);
+      setCurrentPage(1);
+    }
+    const wardParam = searchParams.get('ward');
+    if (wardParam) {
+      setSelectedWard(wardParam);
+      setCurrentPage(1);
+    }
+  }, [urlLga, searchParams]);
+
+  // Pagination state
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(12);
+  const [jumpInput, setJumpInput] = useState('');
+
   const lgaOptions = useMemo(() => {
-    const set = new Set(ABIA_NORTH_PUS.map((p) => p.lga));
-    return ['all', ...Array.from(set)];
+    return ['all', 'Ohafia', 'Bende', 'Arochukwu', 'Isuikwuato', 'Umunneochi'];
   }, []);
 
   const counts = useMemo(() => {
@@ -67,6 +113,80 @@ export default function ResultsPage() {
       return true;
     });
   }, [pus, selectedStatus, selectedLga, selectedWard, searchTerm]);
+
+  // Pagination calculations
+  const totalPages = Math.max(1, Math.ceil(filteredPus.length / pageSize));
+  const safePage = Math.min(currentPage, totalPages);
+
+  const paginatedPus = useMemo(() => {
+    const start = (safePage - 1) * pageSize;
+    return filteredPus.slice(start, start + pageSize);
+  }, [filteredPus, safePage, pageSize]);
+
+  const paginationRange = useMemo(() => {
+    if (totalPages <= 7) {
+      return Array.from({ length: totalPages }, (_, i) => i + 1);
+    }
+    if (safePage <= 4) {
+      return [1, 2, 3, 4, 5, '...', totalPages];
+    }
+    if (safePage >= totalPages - 3) {
+      return [1, '...', totalPages - 4, totalPages - 3, totalPages - 2, totalPages - 1, totalPages];
+    }
+    return [1, '...', safePage - 1, safePage, safePage + 1, '...', totalPages];
+  }, [totalPages, safePage]);
+
+  // Total votes & unit count per LGA for quick badges
+  const lgaVoteTotals = useMemo(() => {
+    const map: Record<string, { votes: number; units: number }> = {};
+    pus.forEach((p) => {
+      if (!map[p.lga]) map[p.lga] = { votes: 0, units: 0 };
+      map[p.lga].votes += p.votes;
+      map[p.lga].units += 1;
+    });
+    return map;
+  }, [pus]);
+
+  // Real-time aggregate collation statistics for the currently selected LGA (or District)
+  const currentScopeStats = useMemo(() => {
+    const scopePus = selectedLga === 'all' 
+      ? pus 
+      : pus.filter((p) => p.lga.toLowerCase() === selectedLga.toLowerCase());
+
+    const totalVotes = scopePus.reduce((sum, p) => sum + p.votes, 0);
+    const totalRegistered = scopePus.reduce((sum, p) => sum + p.registeredVoters, 0);
+    const totalAccredited = scopePus.reduce((sum, p) => sum + p.bvasAccredited, 0);
+
+    const partyMap: Record<string, { party: string; candidate: string; color: string; votes: number }> = {};
+    scopePus.forEach((pu) => {
+      pu.results.forEach((r) => {
+        if (!partyMap[r.party]) {
+          partyMap[r.party] = { party: r.party, candidate: r.candidate, color: r.color, votes: 0 };
+        }
+        partyMap[r.party].votes += r.votes;
+      });
+    });
+
+    const partyTallies = Object.values(partyMap).sort((a, b) => b.votes - a.votes);
+    const leader = partyTallies[0];
+    const leaderPct = totalVotes > 0 && leader ? ((leader.votes / totalVotes) * 100).toFixed(1) : '0';
+
+    const reportedCount = scopePus.filter((p) => p.status === 'reported' || p.status === 'verified').length;
+    const reportingPct = scopePus.length > 0 ? ((reportedCount / scopePus.length) * 100).toFixed(1) : '100';
+
+    return {
+      scopeName: selectedLga === 'all' ? 'Abia North Senatorial District' : `${selectedLga} Local Government Area`,
+      unitCount: scopePus.length,
+      totalVotes,
+      totalRegistered,
+      totalAccredited,
+      turnoutPct: totalRegistered > 0 ? ((totalVotes / totalRegistered) * 100).toFixed(1) : '0',
+      leader,
+      leaderPct,
+      partyTallies,
+      reportingPct,
+    };
+  }, [pus, selectedLga]);
 
   // Quick verify action from register
   const handleQuickVerify = (puId: string, e: React.MouseEvent) => {
@@ -189,6 +309,10 @@ export default function ResultsPage() {
             onClick={() => {
               setSelectedLga('all');
               setSelectedWard(null);
+              setCurrentPage(1);
+              if (typeof window !== 'undefined') {
+                window.history.replaceState(null, '', '/dashboard/results');
+              }
             }}
             className={`transition-all cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border text-xs sm:text-[13px] font-mono font-bold tracking-wide ${
               selectedLga === 'all'
@@ -226,34 +350,147 @@ export default function ResultsPage() {
           )}
         </div>
 
-        {/* Right: LGA Filter Pills */}
+        {/* Right: LGA Filter Pills with Live Vote Counts */}
         <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 text-xs">
           <span className="text-[11px] text-[#53627A] uppercase font-mono font-black tracking-wider mr-1.5">
             LGA:
           </span>
-          {lgaOptions.map((lga) => (
-            <button
-              key={lga}
-              type="button"
-              onClick={() => {
-                setSelectedLga(lga);
-                setSelectedWard(null);
-              }}
-              className={`inline-flex items-center justify-center font-bold leading-normal transition-all cursor-pointer select-none ${
-                selectedLga === lga
-                  ? 'bg-[#F5B72B] text-[#070B12] shadow-[0_0_14px_rgba(245,183,43,0.35)] font-black'
-                  : 'bg-[#111B2B] text-[#8B9AB5] hover:text-[#F3F6FC] hover:bg-[#162235] border border-[#1D304A]'
-              }`}
-              style={{
-                padding: '8px 16px',
-                borderRadius: '10px',
-                fontSize: '12px',
-                minHeight: '38px',
-              }}
-            >
-              {lga === 'all' ? 'All LGAs' : lga}
-            </button>
-          ))}
+          {lgaOptions.map((lga) => {
+            const isSelected = selectedLga === lga;
+            const votes = lga === 'all' ? TOTAL_DISTRICT_BALLOTS_TALLIED : lgaVoteTotals[lga]?.votes ?? 0;
+            const formattedVotes = votes >= 1000 ? `${(votes / 1000).toFixed(1)}k` : votes;
+
+            return (
+              <button
+                key={lga}
+                type="button"
+                onClick={() => {
+                  setSelectedLga(lga);
+                  setSelectedWard(null);
+                  setCurrentPage(1);
+                  if (typeof window !== 'undefined') {
+                    const newUrl = lga === 'all' ? '/dashboard/results' : `/dashboard/results?lga=${encodeURIComponent(lga)}`;
+                    window.history.replaceState(null, '', newUrl);
+                  }
+                }}
+                className={`inline-flex items-center gap-2 font-bold leading-normal transition-all cursor-pointer select-none ${
+                  isSelected
+                    ? 'bg-[#F5B72B] text-[#070B12] shadow-[0_0_16px_rgba(245,183,43,0.4)] font-black scale-[1.02]'
+                    : 'bg-[#111B2B] text-[#8B9AB5] hover:text-[#F3F6FC] hover:bg-[#162235] border border-[#1D304A]'
+                }`}
+                style={{
+                  padding: '8px 16px',
+                  borderRadius: '10px',
+                  fontSize: '12px',
+                  minHeight: '38px',
+                }}
+              >
+                <span>{lga === 'all' ? 'All LGAs' : lga}</span>
+                <span
+                  className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${
+                    isSelected ? 'bg-black/20 text-[#070B12] font-black' : 'bg-white/5 text-[#00E599]'
+                  }`}
+                >
+                  {formattedVotes}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Dynamic LGA Live Tally & Collation Intelligence Banner */}
+      <div
+        className="command-card flex flex-col md:flex-row md:items-center justify-between gap-6 animate-command-fade"
+        style={{
+          padding: '24px 30px',
+          borderRadius: '18px',
+          background: 'linear-gradient(135deg, rgba(14, 23, 38, 0.98) 0%, rgba(9, 15, 26, 0.98) 100%)',
+          borderLeft: '4px solid #F5B72B',
+          borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+          borderRight: '1px solid rgba(255, 255, 255, 0.08)',
+          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+          boxShadow: '0 12px 32px -6px rgba(0,0,0,0.6)',
+        }}
+      >
+        {/* Left: Scope title and large vote tally */}
+        <div className="flex flex-col sm:flex-row sm:items-center gap-6 lg:gap-8">
+          <div>
+            <div className="text-[11px] font-mono uppercase font-bold tracking-wider text-[#8B9AB5] flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#00E599] shadow-[0_0_8px_#00E599]" />
+              <span>{currentScopeStats.scopeName}</span>
+              <span className="text-[#53627A]">·</span>
+              <span className="text-[#00F0FF]">LIVE COLLATION TALLY</span>
+            </div>
+            <div className="flex items-baseline gap-3 mt-1.5">
+              <span className="text-3xl sm:text-4xl font-black font-mono-num text-[#F3F6FC] tracking-tight">
+                {currentScopeStats.totalVotes.toLocaleString()}
+              </span>
+              <span className="text-xs text-[#00E599] font-mono font-black uppercase tracking-wider">
+                Votes Tallied
+              </span>
+            </div>
+            <div className="text-xs text-[#8B9AB5] mt-1 flex items-center gap-2">
+              <span>{currentScopeStats.unitCount.toLocaleString()} Polling Units</span>
+              <span className="text-[#53627A]">•</span>
+              <span>{currentScopeStats.totalRegistered.toLocaleString()} registered voters ({currentScopeStats.turnoutPct}% turnout)</span>
+            </div>
+          </div>
+
+          {/* Collation Transmission Progress */}
+          <div className="border-l border-[#1D304A] pl-6 hidden sm:block">
+            <div className="text-[10px] font-mono text-[#53627A] uppercase font-bold tracking-wider">
+              Transmission Coverage
+            </div>
+            <div className="text-lg font-bold font-mono text-[#00F0FF] mt-0.5">
+              {currentScopeStats.reportingPct}% Complete
+            </div>
+            <div className="text-[11px] text-[#8B9AB5] mt-0.5">
+              All wards transmitting
+            </div>
+          </div>
+        </div>
+
+        {/* Right: Party Breakdown Bars in this LGA */}
+        <div className="flex-1 max-w-md w-full">
+          <div className="flex items-center justify-between text-xs mb-2 font-mono">
+            <span className="text-[#8B9AB5] text-[11px]">
+              Leading: <strong className="text-[#F3F6FC]">{currentScopeStats.leader?.party} ({currentScopeStats.leaderPct}%)</strong>
+            </span>
+            <span className="text-[#00E599] text-[11px] font-bold">
+              {currentScopeStats.leader?.votes.toLocaleString()} votes
+            </span>
+          </div>
+
+          {/* Multi-Party Stacked Bar */}
+          <div className="w-full h-3 bg-[#0D1624] rounded-full overflow-hidden flex shadow-inner border border-[#1D304A]">
+            {currentScopeStats.partyTallies.map((p) => {
+              const pct = currentScopeStats.totalVotes > 0 ? (p.votes / currentScopeStats.totalVotes) * 100 : 0;
+              return (
+                <div
+                  key={p.party}
+                  style={{ width: `${pct}%`, backgroundColor: p.color }}
+                  title={`${p.party}: ${p.votes.toLocaleString()} votes (${pct.toFixed(1)}%)`}
+                  className="transition-all duration-300"
+                />
+              );
+            })}
+          </div>
+
+          {/* Mini Legend */}
+          <div className="flex items-center justify-between mt-2.5 text-[10px] font-mono text-[#8B9AB5]">
+            {currentScopeStats.partyTallies.map((p) => {
+              const pct = currentScopeStats.totalVotes > 0 ? ((p.votes / currentScopeStats.totalVotes) * 100).toFixed(1) : '0';
+              return (
+                <div key={p.party} className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: p.color }} />
+                  <span>
+                    <strong className="text-[#F3F6FC]">{p.party}</strong>: {p.votes.toLocaleString()} ({pct}%)
+                  </span>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
 
@@ -265,58 +502,73 @@ export default function ResultsPage() {
         <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
-            onClick={() => setSelectedStatus('all')}
+            onClick={() => {
+              setSelectedStatus('all');
+              setCurrentPage(1);
+            }}
             className={`px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer flex items-center gap-2 leading-normal min-h-[40px] ${
               selectedStatus === 'all'
                 ? 'bg-[#294362] text-[#F3F6FC] ring-2 ring-[#00F0FF]/60 shadow-md'
                 : 'bg-[#111B2B] text-[#8B9AB5] hover:text-[#F3F6FC] border border-[#1D304A]'
             }`}
           >
-            <span>● ALL: {counts.all}</span>
+            <span>● ALL: {counts.all.toLocaleString()}</span>
           </button>
 
           <button
             type="button"
-            onClick={() => setSelectedStatus('reported')}
+            onClick={() => {
+              setSelectedStatus('reported');
+              setCurrentPage(1);
+            }}
             className={`status-pill status-pill-green transition-all cursor-pointer min-h-[40px] ${
               selectedStatus === 'reported' ? 'ring-2 ring-[#22C55E] scale-105 font-black' : 'opacity-85 hover:opacity-100'
             }`}
             style={{ padding: '8px 16px', fontSize: '11px' }}
           >
-            ● REPORTED: 445
+            ● REPORTED: {counts.reported.toLocaleString()}
           </button>
 
           <button
             type="button"
-            onClick={() => setSelectedStatus('verified')}
+            onClick={() => {
+              setSelectedStatus('verified');
+              setCurrentPage(1);
+            }}
             className={`status-pill status-pill-blue transition-all cursor-pointer min-h-[40px] ${
               selectedStatus === 'verified' ? 'ring-2 ring-[#3B82F6] scale-105 font-black' : 'opacity-85 hover:opacity-100'
             }`}
             style={{ padding: '8px 16px', fontSize: '11px' }}
           >
-            ● VERIFIED: 412
+            ● VERIFIED: {counts.verified.toLocaleString()}
           </button>
 
           <button
             type="button"
-            onClick={() => setSelectedStatus('delayed')}
+            onClick={() => {
+              setSelectedStatus('delayed');
+              setCurrentPage(1);
+            }}
             className={`status-pill status-pill-gold transition-all cursor-pointer min-h-[40px] ${
               selectedStatus === 'delayed' ? 'ring-2 ring-[#F5B72B] scale-105 font-black' : 'opacity-85 hover:opacity-100'
             }`}
             style={{ padding: '8px 16px', fontSize: '11px' }}
           >
-            ● DELAYED: 38
+            ● DELAYED: {counts.delayed.toLocaleString()}
           </button>
 
           <button
             type="button"
-            onClick={() => setSelectedStatus('flagged')}
+            onClick={() => {
+              setSelectedStatus('flagged');
+              setCurrentPage(1);
+            }}
             className={`status-pill status-pill-red transition-all cursor-pointer min-h-[40px] ${
               selectedStatus === 'flagged' ? 'ring-2 ring-[#EF4444] scale-105 font-black' : 'opacity-85 hover:opacity-100'
             }`}
             style={{ padding: '8px 16px', fontSize: '11px' }}
           >
-            ● FLAGGED: 2
+            ● FLAGGED: {counts.flagged.toLocaleString()}
           </button>
         </div>
 
@@ -328,13 +580,19 @@ export default function ResultsPage() {
               type="text"
               placeholder="Search PU, Ward, or LGA…"
               value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+              onChange={(e) => {
+                setSearchTerm(e.target.value);
+                setCurrentPage(1);
+              }}
               className="w-full pl-10 pr-8 py-2.5 rounded-xl bg-[#0D1624] border border-[#294362] text-xs text-[#F3F6FC] placeholder-[#53627A] focus:outline-none focus:border-[#00F0FF] transition-colors min-h-[40px]"
             />
             {searchTerm && (
               <button
                 type="button"
-                onClick={() => setSearchTerm('')}
+                onClick={() => {
+                  setSearchTerm('');
+                  setCurrentPage(1);
+                }}
                 className="absolute right-3 top-2.5 text-xs text-[#53627A] hover:text-[#F3F6FC] cursor-pointer"
               >
                 ✕
@@ -353,7 +611,7 @@ export default function ResultsPage() {
           background: '#0C1420',
         }}
       >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-[#1D304A]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-[#1D304A]">
           <div className="flex items-center gap-2.5">
             <FileText size={18} className="text-[#F5B72B]" />
             <h3 className="section-title text-sm tracking-wider text-[#F3F6FC] font-black">
@@ -370,17 +628,20 @@ export default function ResultsPage() {
           </div>
           <div className="flex items-center gap-3 text-xs text-[#8B9AB5]">
             <span>
-              Showing <strong className="text-[#F3F6FC] font-mono-num">{filteredPus.length}</strong> of{' '}
-              <span className="font-mono-num">{pus.length}</span> units in register
+              Showing <strong className="text-[#F3F6FC] font-mono-num">{filteredPus.length === 0 ? 0 : (safePage - 1) * pageSize + 1}–{Math.min(safePage * pageSize, filteredPus.length)}</strong> of{' '}
+              <strong className="text-[#F3F6FC] font-mono-num">{filteredPus.length.toLocaleString()}</strong> units in register{' '}
+              <span className="text-[#00F0FF] font-mono font-bold">(Page {safePage} of {totalPages})</span>
             </span>
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto relative">
           <table className="tactical-table">
             <thead>
               <tr>
-                <th>PU Code</th>
+                <th className="sticky left-0 bg-[#0C1420] z-20 border-r border-[#1D304A]/70 shadow-[4px_0_10px_rgba(0,0,0,0.6)]">
+                  PU Code
+                </th>
                 <th>Polling Unit Location</th>
                 <th>Ward</th>
                 <th>LGA</th>
@@ -402,6 +663,7 @@ export default function ResultsPage() {
                         setSelectedStatus('all');
                         setSelectedLga('all');
                         setSearchTerm('');
+                        setCurrentPage(1);
                       }}
                       className="ml-2 text-[#00F0FF] hover:underline font-bold"
                     >
@@ -410,7 +672,7 @@ export default function ResultsPage() {
                   </td>
                 </tr>
               ) : (
-                filteredPus.map((pu) => {
+                paginatedPus.map((pu) => {
                   let badgeClass = 'status-pill-green';
                   let label = 'REPORTED';
                   if (pu.status === 'verified') {
@@ -430,18 +692,24 @@ export default function ResultsPage() {
                     <tr
                       key={pu.id}
                       onClick={() => handleOpenEvidence(pu)}
-                      className={`cursor-pointer transition-colors ${
+                      className={`cursor-pointer transition-colors group ${
                         pu.status === 'flagged'
                           ? 'bg-[#EF4444]/5 hover:bg-[#EF4444]/10 border-l-2 border-l-[#EF4444]'
                           : 'hover:bg-[#111B2B]'
                       }`}
                     >
-                      {/* PU Code */}
-                      <td className="font-mono-num font-bold text-xs text-[#F5B72B]">
+                      {/* PU Code - Sticky left so it never disappears on horizontal scroll */}
+                      <td 
+                        className={`font-mono-num font-bold text-xs text-[#F5B72B] sticky left-0 z-10 border-r border-[#1D304A]/70 shadow-[4px_0_10px_rgba(0,0,0,0.6)] ${
+                          pu.status === 'flagged' 
+                            ? 'bg-[#151016]' 
+                            : 'bg-[#0C1420] group-hover:bg-[#111B2B]'
+                        }`}
+                      >
                         <div className="flex items-center gap-1.5">
                           <span>{pu.id}</span>
                           {pu.status === 'flagged' && (
-                            <AlertTriangle size={12} className="text-[#EF4444] animate-pulse" />
+                            <AlertTriangle size={12} className="text-[#EF4444] animate-pulse shrink-0" />
                           )}
                         </div>
                       </td>
@@ -460,7 +728,10 @@ export default function ResultsPage() {
                       <td className="text-xs text-[#8B9AB5]">{pu.ward}</td>
 
                       {/* LGA */}
-                      <td className="text-xs font-semibold text-[#F3F6FC]">{pu.lga}</td>
+                      <td className="text-xs font-semibold text-[#F3F6FC]">
+                        <div>{pu.lga}</div>
+                        <div className="text-[10px] text-[#53627A] font-mono font-normal">LGA Area</div>
+                      </td>
 
                       {/* Total Votes */}
                       <td className="font-mono-num font-bold text-xs text-[#F3F6FC]">
@@ -543,6 +814,126 @@ export default function ResultsPage() {
             </tbody>
           </table>
         </div>
+
+        {/* Luxury Pagination Controls Bar */}
+        <div 
+          className="mt-6 flex flex-col lg:flex-row items-center justify-between gap-4 pt-5 border-t border-[#1D304A]/80 select-none"
+        >
+          {/* Left: Summary and Page Size */}
+          <div className="flex flex-wrap items-center gap-4 text-xs text-[#8B9AB5]">
+            <span>
+              Showing <strong className="text-[#F3F6FC] font-mono-num">{filteredPus.length === 0 ? 0 : (safePage - 1) * pageSize + 1}–{Math.min(safePage * pageSize, filteredPus.length)}</strong> of{' '}
+              <strong className="text-[#F3F6FC] font-mono-num">{filteredPus.length.toLocaleString()}</strong> units
+            </span>
+
+            <div className="flex items-center gap-2 pl-3 border-l border-[#1D304A]">
+              <span className="text-[11px] text-[#53627A] uppercase font-bold tracking-wider">Per page:</span>
+              <div className="flex items-center gap-1">
+                {[12, 24, 50].map((size) => (
+                  <button
+                    key={size}
+                    type="button"
+                    onClick={() => {
+                      setPageSize(size);
+                      setCurrentPage(1);
+                    }}
+                    className={`px-2.5 py-1 rounded-md text-xs font-mono font-bold transition-all cursor-pointer ${
+                      pageSize === size
+                        ? 'bg-[#F5B72B] text-[#070B12] shadow-sm font-black'
+                        : 'bg-[#111B2B] text-[#8B9AB5] hover:text-[#F3F6FC] hover:bg-[#162235] border border-[#1D304A]'
+                    }`}
+                  >
+                    {size}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Page Navigation Buttons and Jump Input */}
+          <div className="flex flex-wrap items-center gap-2 justify-center">
+            <button
+              type="button"
+              disabled={safePage <= 1}
+              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+              className={`flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold transition-all border ${
+                safePage <= 1
+                  ? 'bg-[#0E1522]/50 text-[#404F69] border-[#1D304A]/40 cursor-not-allowed'
+                  : 'bg-[#111B2B] text-[#F3F6FC] border-[#1D304A] hover:border-[#F5B72B]/50 hover:bg-[#162235] cursor-pointer'
+              }`}
+              style={{ minHeight: '36px' }}
+            >
+              <ChevronLeft size={14} />
+              <span>Prev</span>
+            </button>
+
+            {/* Smart page numbers */}
+            <div className="flex items-center gap-1 font-mono text-xs">
+              {paginationRange.map((item, idx) => {
+                if (typeof item === 'string') {
+                  return (
+                    <span key={`dots-${idx}`} className="px-1.5 text-[#53627A] font-bold">
+                      …
+                    </span>
+                  );
+                }
+                return (
+                  <button
+                    key={item}
+                    type="button"
+                    onClick={() => setCurrentPage(item)}
+                    className={`min-w-[34px] h-[34px] px-2 rounded-lg flex items-center justify-center font-bold transition-all cursor-pointer ${
+                      safePage === item
+                        ? 'bg-[#F5B72B] text-[#070B12] shadow-[0_0_12px_rgba(245,183,43,0.35)] font-black'
+                        : 'bg-[#111B2B] text-[#8B9AB5] hover:text-[#F3F6FC] hover:bg-[#162235] border border-[#1D304A]'
+                    }`}
+                  >
+                    {item}
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              disabled={safePage >= totalPages}
+              onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+              className={`flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold transition-all border ${
+                safePage >= totalPages
+                  ? 'bg-[#0E1522]/50 text-[#404F69] border-[#1D304A]/40 cursor-not-allowed'
+                  : 'bg-[#111B2B] text-[#F3F6FC] border-[#1D304A] hover:border-[#F5B72B]/50 hover:bg-[#162235] cursor-pointer'
+              }`}
+              style={{ minHeight: '36px' }}
+            >
+              <span>Next</span>
+              <ChevronRight size={14} />
+            </button>
+
+            {/* Jump to page */}
+            <div className="flex items-center gap-1.5 pl-3 border-l border-[#1D304A] text-xs text-[#8B9AB5]">
+              <span className="text-[11px] text-[#53627A]">Go to:</span>
+              <input
+                type="number"
+                min={1}
+                max={totalPages}
+                placeholder={String(safePage)}
+                value={jumpInput}
+                onChange={(e) => setJumpInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    const p = parseInt(jumpInput, 10);
+                    if (!isNaN(p) && p >= 1 && p <= totalPages) {
+                      setCurrentPage(p);
+                      setJumpInput('');
+                    }
+                  }
+                }}
+                className="w-14 px-2 py-1 rounded bg-[#0D1624] border border-[#294362] text-xs font-mono text-[#F3F6FC] text-center focus:outline-none focus:border-[#00F0FF]"
+                style={{ height: '34px' }}
+              />
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Result Evidence Modal */}
@@ -552,5 +943,22 @@ export default function ResultsPage() {
         evidence={getPuEvidence(selectedPu)}
       />
     </div>
+  );
+}
+
+export default function ResultsPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex items-center justify-center min-h-[50vh] text-[#8B9AB5] font-mono text-sm">
+          <div className="flex items-center gap-3">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#00F0FF] animate-ping" />
+            <span>Loading Results Collation Register...</span>
+          </div>
+        </div>
+      }
+    >
+      <ResultsContent />
+    </Suspense>
   );
 }

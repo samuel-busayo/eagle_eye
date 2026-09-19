@@ -9,6 +9,7 @@ import {
   TrendingUp,
   ChevronRight,
   Shield,
+  Radio,
 } from 'lucide-react';
 import { QuickInsightItem } from '@/lib/mock-data';
 
@@ -16,6 +17,7 @@ interface QuickInsightsProps {
   insights: QuickInsightItem[];
   onItemClick?: (item: QuickInsightItem) => void;
   onViewDetailedReport?: () => void;
+  onViewSentimentReader?: () => void;
   className?: string;
 }
 
@@ -23,6 +25,7 @@ export function QuickInsights({
   insights,
   onItemClick,
   onViewDetailedReport,
+  onViewSentimentReader,
   className = '',
 }: QuickInsightsProps) {
   return (
@@ -148,19 +151,29 @@ export function QuickInsights({
         })}
       </div>
 
-      {/* View Detailed Report Button */}
+      {/* Quick Action Navigation Buttons */}
       <div
-        className="mt-3 pt-3 border-t border-white/[0.08] shrink-0"
+        className="mt-3 pt-3 border-t border-white/[0.08] shrink-0 flex flex-col sm:flex-row gap-2"
         style={{ padding: '8px 0 2px 0' }}
       >
         <button
           type="button"
-          onClick={onViewDetailedReport}
-          className="btn-soc-ghost w-full justify-center text-xs cursor-pointer hover:border-[#00F0FF]/50 gap-2 font-bold tracking-wide uppercase"
-          style={{ height: '42px', padding: '10px 20px', borderRadius: '10px' }}
+          onClick={onViewSentimentReader || (() => { if (typeof window !== 'undefined') window.location.href = '/dashboard/campaign'; })}
+          className="btn-soc-ghost flex-1 justify-center text-xs cursor-pointer hover:border-[#00F0FF]/60 hover:bg-[#00F0FF]/10 gap-2 font-bold tracking-wide uppercase text-[#00F0FF]"
+          style={{ height: '40px', padding: '8px 12px', borderRadius: '10px' }}
         >
-          <Shield size={14} className="text-[#00F0FF]" />
-          <span>Full Intelligence Advisory →</span>
+          <Radio size={14} className="text-[#00F0FF]" />
+          <span>Campaign & Sentiment →</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={onViewDetailedReport}
+          className="btn-soc-ghost flex-1 justify-center text-xs cursor-pointer hover:border-white/30 gap-2 font-bold tracking-wide uppercase text-[#8A9BB8]"
+          style={{ height: '40px', padding: '8px 12px', borderRadius: '10px' }}
+        >
+          <Shield size={14} className="text-[#8A9BB8]" />
+          <span>Full Advisory →</span>
         </button>
       </div>
     </div>
