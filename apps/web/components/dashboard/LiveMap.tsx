@@ -431,7 +431,7 @@ export function LiveMap({
                   {geoLevel === 'LGA'
                     ? `${totalReportingPUs > 0 ? lgas?.filter((l) => l.reportingPUs > 0).length : 0} / 5`
                     : geoLevel === 'Ward'
-                      ? `${totalReportingPUs} / 52`
+                      ? `${Math.min(52, Math.max(1, Math.round((districtReportingPct / 100) * 52)))} / 52`
                       : `${districtReportingPct}%`}
                 </span>
                 <span className="text-[11px] font-semibold text-[#8A9BB8]">
