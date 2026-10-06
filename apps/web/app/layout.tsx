@@ -26,17 +26,19 @@ export const metadata: Metadata = {
     'Live election results and campaign performance dashboard for Abia South District. Real-time reporting, ward-level analytics, and field agent activity for the 2027 campaign.',
   icons: {
     icon: [
-      { url: '/icon.png', type: 'image/png' },
+      { url: '/icon.png', sizes: '32x32', type: 'image/png' },
+      { url: '/icon.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icon.png', sizes: '512x512', type: 'image/png' },
     ],
     apple: [
-      { url: '/apple-icon.png', type: 'image/png' },
+      { url: '/apple-icon.png', sizes: '180x180', type: 'image/png' },
     ],
-    shortcut: '/icon.png',
+    shortcut: [{ url: '/icon.png', type: 'image/png' }],
   },
   openGraph: {
     title: 'Eagle Eye 2027 — Campaign Intelligence',
     description: 'Live election results and campaign performance dashboard for Abia South District.',
-    images: [{ url: '/logo.png', width: 1200, height: 630, alt: 'Eagle Eye 2027' }],
+    images: [{ url: '/logo.png', width: 1254, height: 1254, alt: 'Eagle Eye 2027 Logo' }],
     type: 'website',
   },
   twitter: {
