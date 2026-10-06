@@ -93,7 +93,7 @@ export async function login(email: string, password: string) {
       access_token: 'demo-director-token-' + Date.now(),
       user: {
         email: DEMO_EMAIL,
-        name: 'Chinedu Okafor',
+        name: 'Chiadikaobi Victor',
         role: 'director',
       },
     };

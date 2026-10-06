@@ -32,7 +32,7 @@ export function Header({ currentArea = 'Abia North', onToggleSidebar }: HeaderPr
   const [securityNotice, setSecurityNotice] = useState(false);
 
   useEffect(() => {
-    setUser(getUser() || { name: 'Chinedu Okafor', role: 'Campaign Director' });
+    setUser(getUser() || { name: 'Chiadikaobi Victor', role: 'Campaign Director' });
 
     const updateTime = () => {
       const now = new Date();

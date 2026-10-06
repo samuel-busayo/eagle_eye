@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
       access_token,
       user: {
         email: DEMO_EMAIL,
-        name: 'Chinedu Okafor',
+        name: 'Chiadikaobi Victor',
         role: 'director',
       },
     });
