@@ -52,6 +52,16 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${outfit.variable} ${jetbrainsMono.variable}`}>
+      <head>
+        {/* Evict stale localStorage user data before React hydrates.
+            If the stored name is an old placeholder, clear it so the
+            Header falls back to the correct value on next login. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var u=localStorage.getItem('eagle_user');if(u){var p=JSON.parse(u);if(p&&p.name==='Chinedu Okafor'){localStorage.removeItem('eagle_user');localStorage.removeItem('eagle_token');document.cookie='eagle_auth=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT';}}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="bg-eagle-bg text-eagle-text min-h-screen antialiased">{children}</body>
     </html>
   );
